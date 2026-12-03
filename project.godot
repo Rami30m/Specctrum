@@ -11,13 +11,21 @@ config_version=5
 [application]
 
 config/name="Gamejam2026"
+run/main_scene="uid://caocahtygjl8d"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://Assets/icon.svg"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[file_customization]
+
+folder_colors={
+"res://Scenes/": "red",
+"res://Scripts/": "green"
+}
 
 [physics]
 

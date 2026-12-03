@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://caf1jqrhj7qeq"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_seteq"]
+
+[node name="Level1" type="Node2D" unique_id=289507548]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1795436541]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=94788472]
+position = Vector2(1535, 665)
+shape = SubResource("WorldBoundaryShape2D_seteq")
