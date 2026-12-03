@@ -2,7 +2,7 @@ class_name TrainingDummy
 extends CharacterBody2D
 ## Test enemy. Receives knockback from the gust and damage from pebbles (later).
 
-@export var max_health := 5
+@export var max_health := 2
 @export var ground_friction := 1400.0
 @export var air_friction := 200.0
 

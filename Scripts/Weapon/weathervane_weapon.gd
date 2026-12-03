@@ -1,6 +1,11 @@
 class_name WeathervaneWeapon
 extends Node2D
-## Player's weathervane. Hold RMB to aim at the cursor, release to fire a gust.
+## Player's weathervane. Hold RMB to aim at the cursor, release to act.
+##
+## Action is picked by what is under the cursor when RMB is pressed:
+##   - any static object (StaticBody2D / TileMapLayer, within pickup_range) -> pull
+##     up a pebble, hold it while aiming, release to throw it (it ricochets, see Pebble).
+##   - anything else -> aim a gust, release to fire it.
 ##
 ## Gust contract (duck-typed, so the other programmer's scripts need no reference to this one):
 ##   - target.activate()                  -> level weathervanes / vortex switches
@@ -11,6 +16,10 @@ extends Node2D
 ## will point there whenever the player is not aiming.
 
 signal gust_fired(direction: Vector2)
+signal pebble_picked(pebble: Pebble)
+signal pebble_thrown(pebble: Pebble)
+
+enum Mode { IDLE, GUST, PEBBLE }
 
 @export var gust_range := 220.0
 @export_range(5.0, 180.0) var gust_cone_deg := 50.0
@@ -21,23 +30,50 @@ signal gust_fired(direction: Vector2)
 ## How fast the vane turns, in radians-ish per second (lerp weight).
 @export var turn_speed := 18.0
 
+@export_group("Pebbles")
+@export var pebble_scene: PackedScene = preload("res://Scenes/Weapon/pebble.tscn")
+## Max distance from the vane to the cursor for a pebble pickup.
+@export var pickup_range := 260.0
+## Physics layers checked for static objects under the cursor.
+@export_flags_2d_physics var source_mask := 1
+## How far in front of the vane the held pebble floats.
+@export var hold_distance := 34.0
+## Lerp weight for the pebble rising from the ground to the hold point.
+@export var hold_follow_speed := 14.0
+@export var show_trajectory := true
+## Length of each trajectory preview segment.
+@export var trajectory_length := 900.0
+
 ## Direction to point at while not aiming. Vector2.ZERO = keep current angle.
 var hint_direction := Vector2.ZERO
 var is_aiming := false
 
+var _mode := Mode.IDLE
+var _held: Pebble
+var _trajectory := PackedVector2Array()
 var _cooldown_left := 0.0
 var _flash_left := 0.0
 const FLASH_TIME := 0.15
+## Leniency radius for "is the cursor on a static object".
+const SOURCE_PICK_RADIUS := 8.0
+## Caps the preview between facing polished walls.
+const MAX_PREVIEW_SEGMENTS := 12
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
 		if event.pressed:
-			is_aiming = true
+			_begin_action()
 		elif is_aiming:
-			is_aiming = false
-			try_fire()
+			_end_action()
 		get_viewport().set_input_as_handled()
+
+
+func _notification(what: int) -> void:
+	# RMB released outside the window never arrives; drop the action instead of
+	# leaving a pebble stuck in the air.
+	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT or what == NOTIFICATION_EXIT_TREE:
+		_cancel_action()
 
 
 func _process(delta: float) -> void:
@@ -52,7 +88,45 @@ func _process(delta: float) -> void:
 	if want.length_squared() > 0.0001:
 		global_rotation = lerp_angle(global_rotation, want.angle(), clampf(turn_speed * delta, 0.0, 1.0))
 
+	if _mode == Mode.PEBBLE:
+		if is_instance_valid(_held):
+			_held.global_position = _held.global_position.lerp(
+				_hold_point(_held), clampf(hold_follow_speed * delta, 0.0, 1.0))
+			_update_trajectory()
+		else:
+			_held = null
+			_mode = Mode.IDLE
+			is_aiming = false
+
 	queue_redraw()
+
+
+func _begin_action() -> void:
+	_cancel_action()
+	is_aiming = true
+	if _find_static_under_cursor() and _spawn_pebble():
+		_mode = Mode.PEBBLE
+	else:
+		_mode = Mode.GUST
+
+
+func _end_action() -> void:
+	is_aiming = false
+	match _mode:
+		Mode.PEBBLE:
+			_throw_held()
+		Mode.GUST:
+			try_fire()
+	_mode = Mode.IDLE
+
+
+func _cancel_action() -> void:
+	if is_instance_valid(_held):
+		_held.queue_free()
+	_held = null
+	_trajectory.clear()
+	_mode = Mode.IDLE
+	is_aiming = false
 
 
 func try_fire() -> bool:
@@ -79,9 +153,7 @@ func _apply_gust(dir: Vector2) -> void:
 	query.collision_mask = gust_mask
 	query.collide_with_areas = true
 	query.collide_with_bodies = true
-	var holder := get_parent()
-	if holder is CollisionObject2D:
-		query.exclude = [holder.get_rid()]
+	query.exclude = _holder_exclude()
 
 	var half_cone := deg_to_rad(gust_cone_deg) * 0.5
 	var seen := {}
@@ -104,16 +176,142 @@ func _apply_gust(dir: Vector2) -> void:
 			target.call("apply_knockback", push_dir * gust_force * falloff)
 
 
+# --- Pebbles ---------------------------------------------------------------
+
+## Returns the static object under the cursor (pebbles can come from any), or null.
+func _find_static_under_cursor() -> Node:
+	var cursor := get_global_mouse_position()
+	if global_position.distance_to(cursor) > pickup_range:
+		return null
+	var shape := CircleShape2D.new()
+	shape.radius = SOURCE_PICK_RADIUS
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = shape
+	query.transform = Transform2D(0.0, cursor)
+	query.collision_mask = source_mask
+	query.collide_with_areas = false
+	query.collide_with_bodies = true
+	query.exclude = _holder_exclude()
+	for hit in get_world_2d().direct_space_state.intersect_shape(query, 8):
+		var body: Object = hit["collider"]
+		if body is StaticBody2D or body is TileMapLayer:
+			return body
+	return null
+
+
+func _spawn_pebble() -> bool:
+	var scene := pebble_scene
+	if scene == null:
+		push_warning("WeathervaneWeapon: no pebble scene set")
+		return false
+	var node := scene.instantiate()
+	var pebble := node as Pebble
+	if pebble == null:
+		push_warning("WeathervaneWeapon: pebble scene root must use pebble.gd")
+		node.free()
+		return false
+
+	# Pebbles live in the world, not under the (moving) player.
+	get_tree().current_scene.add_child(pebble)
+	# Spawn where the cursor touched the object; it then rises to the hold point.
+	pebble.global_position = get_global_mouse_position()
+	var holder := get_parent()
+	if holder is PhysicsBody2D:
+		pebble.add_collision_exception_with(holder)
+	_held = pebble
+	pebble_picked.emit(pebble)
+	return true
+
+
+func _throw_held() -> void:
+	_trajectory.clear()
+	if not is_instance_valid(_held):
+		_held = null
+		return
+	var pebble := _held
+	_held = null
+	# Snap to the hold point (clear of walls and the source surface) so a quick
+	# click-release never launches from inside the ground.
+	pebble.global_position = _hold_point(pebble)
+	var dir := get_global_mouse_position() - pebble.global_position
+	if dir.length_squared() < 1.0:
+		dir = _aim_dir()
+	global_rotation = (get_global_mouse_position() - global_position).angle()
+	pebble.launch(dir)
+	pebble_thrown.emit(pebble)
+
+
+func _aim_dir() -> Vector2:
+	var dir := (get_global_mouse_position() - global_position).normalized()
+	return dir if dir != Vector2.ZERO else Vector2.from_angle(global_rotation)
+
+
+## Point in front of the vane, pulled back if a wall is in the way.
+func _hold_point(pebble: Pebble) -> Vector2:
+	var dir := _aim_dir()
+	var target := global_position + dir * hold_distance
+	var query := PhysicsRayQueryParameters2D.create(global_position, target, pebble.collision_mask, _holder_exclude())
+	var hit := get_world_2d().direct_space_state.intersect_ray(query)
+	if hit:
+		target = hit["position"] - dir * (pebble.get_radius() + 1.0)
+	return target
+
+
+## Straight-line ricochet preview (ignores pebble gravity). Follows the same
+## bounce rules as Pebble: polished surfaces are free, others spend a chance.
+func _update_trajectory() -> void:
+	_trajectory.clear()
+	if not show_trajectory or not is_instance_valid(_held):
+		return
+	var from := _held.global_position
+	var dir := (get_global_mouse_position() - from).normalized()
+	if dir == Vector2.ZERO:
+		return
+	var space := get_world_2d().direct_space_state
+	var chances := _held.start_bounces
+	_trajectory.append(from)
+	for i in MAX_PREVIEW_SEGMENTS:
+		var query := PhysicsRayQueryParameters2D.create(from, from + dir * trajectory_length, _held.collision_mask, _holder_exclude())
+		var hit := space.intersect_ray(query)
+		if hit.is_empty():
+			_trajectory.append(from + dir * trajectory_length)
+			break
+		_trajectory.append(hit["position"])
+		var collider: Object = hit["collider"]
+		if collider and (collider.has_method("take_damage") or collider.has_method("on_pebble_hit")):
+			break
+		if not Pebble.is_polished(collider):
+			if chances <= 0:
+				break
+			chances -= 1
+		var n: Vector2 = hit["normal"]
+		dir = dir.bounce(n)
+		from = hit["position"] + n * 0.5
+
+
+func _holder_exclude() -> Array[RID]:
+	var holder := get_parent()
+	if holder is CollisionObject2D:
+		return [holder.get_rid()]
+	return []
+
+
 func _draw() -> void:
 	# Placeholder vane: arrow pointing along local +X.
 	draw_colored_polygon(PackedVector2Array([Vector2(28, 0), Vector2(14, -8), Vector2(14, 8)]), Color.WHITE)
 	draw_line(Vector2(-18, 0), Vector2(16, 0), Color.WHITE, 3.0)
 	draw_colored_polygon(PackedVector2Array([Vector2(-18, 0), Vector2(-26, -12), Vector2(-10, 0), Vector2(-26, 12)]), Color.LIGHT_GRAY)
 
-	if is_aiming or _flash_left > 0.0:
+	if _mode == Mode.GUST or _flash_left > 0.0:
 		var alpha := 0.12 if _flash_left <= 0.0 else 0.45 * (_flash_left / FLASH_TIME) + 0.1
 		var half := deg_to_rad(gust_cone_deg) * 0.5
 		var points := PackedVector2Array([Vector2.ZERO])
 		for i in 9:
 			points.append(Vector2.from_angle(lerpf(-half, half, i / 8.0)) * gust_range)
 		draw_colored_polygon(points, Color(0.7, 0.9, 1.0, alpha))
+
+	if _trajectory.size() >= 2:
+		var local := PackedVector2Array()
+		for p in _trajectory:
+			local.append(to_local(p))
+		draw_polyline(local, Color(1.0, 0.95, 0.7, 0.35), 2.0)

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bqtoppjpp2lfd"]
+[gd_scene format=3 uid="uid://dsspprvsa0qud"]
 
 [ext_resource type="Script" uid="uid://cmfck0eppwgqb" path="res://Scripts/Weapon/weathervane_weapon.gd" id="1_vane"]
 [ext_resource type="Script" uid="uid://8j67a8fsgxup" path="res://Scripts/Weapon/training_dummy.gd" id="2_dummy"]
@@ -31,6 +31,7 @@ script = ExtResource("1_vane")
 [node name="Dummy" type="CharacterBody2D" parent="." unique_id=1146157681]
 position = Vector2(500, 528)
 script = ExtResource("2_dummy")
+max_health = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Dummy" unique_id=2035551843]
 shape = SubResource("Shape_dummy")
