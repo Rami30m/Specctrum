@@ -10,7 +10,8 @@ extends Node2D
 ##       GRAB: while RMB is held the box is pulled toward the cursor by a capped force
 ##         (heavier boxes lag more). On release it keeps its current velocity, so a
 ##         fast mouse swing throws it. The holder passes through a held box.
-##     Range / line-of-sight are only checked when grabbing.
+##     Range / line-of-sight are only checked when grabbing. Only PhysicsBox or bodies
+##     in group "grabbable" can be flicked/grabbed (enemies are RigidBody2D too).
 ##   - any static object (StaticBody2D / TileMapLayer, within pickup_range) -> pull
 ##     up a pebble, hold it while aiming, release to throw it (it ricochets, see Pebble).
 ##   - anything else -> aim a gust, release to fire it.
@@ -90,6 +91,9 @@ enum RigidControl { FLICK, GRAB }
 @export_group("Grab")
 ## How hard the held body chases the cursor (higher = snappier).
 @export var grab_stiffness := 12.0
+## Radius around the cursor where the body is not pulled further in; it just
+## brakes to a stop, so it does not keep jittering toward the exact cursor point.
+@export var grab_deadzone := 24.0
 ## Max pull force. Max acceleration = this / mass, so heavy bodies lag behind.
 @export var grab_max_force := 6000.0
 ## Speed cap while held. Also caps the throw speed on release.
@@ -127,6 +131,8 @@ var _trajectory := PackedVector2Array()
 var _cooldown_left := 0.0
 var _flash_left := 0.0
 const FLASH_TIME := 0.15
+## Add a RigidBody2D to this group to make it grabbable without the PhysicsBox script.
+const GRABBABLE_GROUP := &"grabbable"
 ## Leniency radius for "is the cursor on a static object".
 const SOURCE_PICK_RADIUS := 8.0
 ## Caps the preview between facing polished walls.
@@ -358,6 +364,8 @@ func _find_rigid_under_cursor() -> RigidBody2D:
 		var body := hit["collider"] as RigidBody2D
 		if body == null or body.freeze:
 			continue
+		if not (body is PhysicsBox or body.is_in_group(GRABBABLE_GROUP)):
+			continue
 		if flick_require_line_of_sight and not _has_line_of_sight(body, cursor):
 			continue
 		var d := body.global_position.distance_squared_to(cursor)
@@ -375,7 +383,12 @@ func _physics_process(_delta: float) -> void:
 		return
 	var body := _grab_body
 	var to_cursor := get_global_mouse_position() - body.global_position
-	var want_vel := (to_cursor * grab_stiffness).limit_length(grab_max_speed)
+	# Pull only toward the edge of the deadzone; inside it the wanted velocity is 0.
+	var dist := to_cursor.length()
+	var pull := Vector2.ZERO
+	if dist > grab_deadzone:
+		pull = to_cursor / dist * (dist - grab_deadzone)
+	var want_vel := (pull * grab_stiffness).limit_length(grab_max_speed)
 	# Force toward the wanted velocity, scaled by mass but capped, so light bodies
 	# snap to the cursor and heavy ones swing behind it.
 	var force := ((want_vel - body.linear_velocity) * grab_stiffness * body.mass).limit_length(grab_max_force)
@@ -625,6 +638,8 @@ func _draw() -> void:
 		var to := to_local(get_global_mouse_position())
 		draw_dashed_line(from, to, Color(0.7, 0.9, 1.0, 0.5), 2.0, 8.0)
 		draw_circle(to, 4.0, Color(0.7, 0.9, 1.0, 0.7))
+		if grab_deadzone > 0.0:
+			draw_arc(to, grab_deadzone, 0.0, TAU, 32, Color(0.7, 0.9, 1.0, 0.25), 1.5)
 
 	if _trajectory.size() >= 2:
 		var local := PackedVector2Array()
