@@ -12,11 +12,17 @@ extends Node2D
 ##   - target.on_gust_hit(Vector2, int)   -> impulse and damage for susceptible targets
 ##   - target.apply_knockback(Vector2)    -> impulse for other pushable targets
 ##
+## Recoil: if the gust is fired at a solid static object (StaticBody2D / TileMapLayer)
+## within gust_range, the holder is launched the opposite way. The push goes through
+## the holder's MovementComponent (see MovementRecoil), or apply_knockback() if it
+## has none. Firing into empty air gives no recoil.
+##
 ## This script is the ONLY owner of its own rotation. Do not rotate this node from
 ## elsewhere: set `hint_direction` instead (e.g. toward the level objective) and it
 ## will point there whenever the player is not aiming.
 
 signal gust_fired(direction: Vector2)
+signal recoiled(impulse: Vector2)
 signal pebble_picked(pebble: Pebble)
 signal pebble_thrown(pebble: Pebble)
 
@@ -31,6 +37,14 @@ enum Mode { IDLE, GUST, PEBBLE }
 @export_flags_2d_physics var gust_mask := 1
 ## How fast the vane turns, in radians-ish per second (lerp weight).
 @export var turn_speed := 18.0
+
+@export_group("Recoil")
+## Launch speed when the solid object is point-blank.
+@export var recoil_force := 850.0
+## Fraction of recoil_force left when the object is at the edge of gust_range.
+@export_range(0.0, 1.0) var recoil_min_falloff := 0.45
+## Physics layers that count as solid for recoil.
+@export_flags_2d_physics var recoil_mask := 1
 
 @export_group("Pebbles")
 @export var pebble_scene: PackedScene = preload("res://Scenes/Weapon/pebble.tscn")
@@ -142,6 +156,7 @@ func try_fire() -> bool:
 		dir = Vector2.from_angle(global_rotation)
 	global_rotation = dir.angle()
 	_apply_gust(dir)
+	_apply_recoil(dir)
 	gust_fired.emit(dir)
 	return true
 
@@ -179,6 +194,67 @@ func _apply_gust(dir: Vector2) -> void:
 			target.call("on_gust_hit", impulse, gust_damage)
 		elif target.has_method("apply_knockback"):
 			target.call("apply_knockback", impulse)
+
+
+# --- Recoil ----------------------------------------------------------------
+
+## Launches the holder away from a solid object the gust was fired into.
+func _apply_recoil(dir: Vector2) -> void:
+	var query := PhysicsRayQueryParameters2D.create(
+		global_position, global_position + dir * gust_range, recoil_mask, _holder_exclude())
+	var hit := get_world_2d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return
+	var solid: Object = hit["collider"]
+	if not (solid is StaticBody2D or solid is TileMapLayer):
+		return
+	var dist := global_position.distance_to(hit["position"])
+	var falloff := lerpf(1.0, recoil_min_falloff, clampf(dist / gust_range, 0.0, 1.0))
+	var impulse := -dir * recoil_force * falloff
+
+	var holder := get_parent()
+	var mover := _find_movement_component(holder)
+	if mover != null:
+		_recoil_through_movement(mover, impulse)
+	elif holder != null and holder.has_method("apply_knockback"):
+		holder.call("apply_knockback", impulse)
+	else:
+		return
+	recoiled.emit(impulse)
+
+
+## Pirate-cannon style: the new push replaces the old one instead of stacking,
+## and an upward push cancels any fall (but does not add on top of a jump).
+func _recoil_through_movement(mover: MovementComponent, impulse: Vector2) -> void:
+	var recoil := mover.movement_sources.get("recoil") as MovementRecoil
+	if recoil == null:
+		recoil = MovementRecoil.new()
+		mover.add_source(recoil)
+
+	var gravity: MovementGravityJump = null
+	for s in mover.sources_array:
+		if s is MovementGravityJump:
+			gravity = s
+			break
+
+	if gravity != null:
+		# Vertical goes into the jump source so its gravity/floor/ceiling code shapes the arc.
+		if impulse.y < 0.0:
+			gravity.velocity.y = minf(gravity.velocity.y, impulse.y)
+		else:
+			gravity.velocity.y = maxf(gravity.velocity.y, impulse.y)
+		recoil.velocity = Vector2(impulse.x, 0.0)
+	else:
+		recoil.velocity = impulse
+
+
+func _find_movement_component(holder: Node) -> MovementComponent:
+	if holder == null:
+		return null
+	for child in holder.get_children():
+		if child is MovementComponent:
+			return child
+	return null
 
 
 # --- Pebbles ---------------------------------------------------------------

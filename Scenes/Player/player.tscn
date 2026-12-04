@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://b6258a7urak8f" path="res://Scenes/Player/MovementSource.gd" id="3_0u5uq"]
 [ext_resource type="Script" uid="uid://2wfav62rb0df" path="res://Scenes/Player/MovementVertical.gd" id="4_jlvik"]
 [ext_resource type="Script" uid="uid://l6d6gcr7iyx8" path="res://Scenes/Player/MovementSourceInput.gd" id="5_gk6dx"]
+[ext_resource type="Script" uid="uid://cq5q111pf1do1" path="res://Scripts/Weapon/recoil_source.gd" id="6_dd0ac"]
 
 [sub_resource type="Resource" id="Resource_4ntmi"]
 script = ExtResource("4_jlvik")
@@ -14,6 +15,10 @@ metadata/_custom_type_script = "uid://2wfav62rb0df"
 [sub_resource type="Resource" id="Resource_gwnis"]
 script = ExtResource("5_gk6dx")
 metadata/_custom_type_script = "uid://l6d6gcr7iyx8"
+
+[sub_resource type="Resource" id="Resource_0u5uq"]
+script = ExtResource("6_dd0ac")
+metadata/_custom_type_script = "uid://cq5q111pf1do1"
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_hvfyp"]
 
@@ -36,7 +41,7 @@ script = ExtResource("1_htcer")
 
 [node name="MovementComponent" type="Node" parent="." unique_id=237288264]
 script = ExtResource("2_dd0ac")
-source_templates = Array[ExtResource("3_0u5uq")]([SubResource("Resource_4ntmi"), SubResource("Resource_gwnis"), null])
+source_templates = Array[ExtResource("3_0u5uq")]([SubResource("Resource_4ntmi"), SubResource("Resource_gwnis"), SubResource("Resource_0u5uq")])
 metadata/_custom_type_script = "uid://nm3go3rrd1mj"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=930141276]

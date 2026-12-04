@@ -119,4 +119,5 @@ position = Vector2(668, 488)
 
 [node name="Weathervane" type="Node2D" parent="Player" unique_id=1267833158]
 script = ExtResource("3_1nhoc")
-turn_speed = 100.0
+hold_follow_speed = 100.0
+trajectory_length = 300.0
