@@ -25,6 +25,8 @@ size = Vector2(1152, 40)
 [sub_resource type="RectangleShape2D" id="Shape_pillar"]
 size = Vector2(40, 260)
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_i3ynx"]
+
 [node name="PebbleTest" type="Node2D" unique_id=1131989501]
 
 [node name="ReflectiveCrystal" type="StaticBody2D" parent="." unique_id=2039052193 groups=["polished"]]
@@ -127,28 +129,49 @@ trajectory_length = 300.0
 rigid_control = 1
 flick_use_range = false
 flick_require_line_of_sight = false
-grab_stiffness = 500.0
-grab_max_speed = 10000.0
+grab_deadzone = 50.0
+grab_max_force = 1000.0
+grab_ignore_gravity = false
 
 [node name="Boxes" type="Node" parent="." unique_id=1413146143]
 
 [node name="SmallLightBox" parent="Boxes" unique_id=1441894692 instance=ExtResource("4_box")]
 position = Vector2(240, 544)
-mass = 0.7
+mass = 0.2
 size = Vector2(32, 32)
 color = Color(0.78, 0.62, 0.4, 1)
-bounce = null
-friction = null
+momentum_per_damage = null
+damage_min_speed = null
+max_damage = null
+hit_cooldown = null
+hit_margin = null
+player_push_impulse = null
+player_push_force = null
+player_push_sideways_only = null
 
 [node name="MediumBox" parent="Boxes" unique_id=199563003 instance=ExtResource("4_box")]
 position = Vector2(320, 536)
-bounce = null
-friction = null
+mass = 0.75
+momentum_per_damage = null
+damage_min_speed = null
+max_damage = null
+hit_cooldown = null
+hit_margin = null
+player_push_impulse = null
+player_push_force = null
+player_push_sideways_only = null
 
 [node name="BigHeavyBox" parent="Boxes" unique_id=1084615 instance=ExtResource("4_box")]
 position = Vector2(420, 520)
-mass = 4.0
+mass = 2.0
+physics_material_override = SubResource("PhysicsMaterial_i3ynx")
 size = Vector2(80, 80)
 color = Color(0.45, 0.32, 0.22, 1)
-bounce = null
-friction = null
+momentum_per_damage = null
+damage_min_speed = null
+max_damage = null
+hit_cooldown = null
+hit_margin = null
+player_push_impulse = null
+player_push_force = null
+player_push_sideways_only = null
