@@ -53,6 +53,8 @@ enum RigidControl { FLICK, GRAB }
 @export var gust_cooldown := 0.4
 ## Physics layers the gust can hit (bodies and areas).
 @export_flags_2d_physics var gust_mask := 1
+## Layers checked for solid walls that block the gust from reaching things behind them.
+@export_flags_2d_physics var gust_sight_mask := 1
 ## How fast the vane turns, in radians-ish per second (lerp weight).
 @export var turn_speed := 18.0
 
@@ -162,6 +164,8 @@ const PEBBLE_SEARCH_RAYS := 32
 const PEBBLE_ARRIVE_DISTANCE := 6.0
 ## How far off the source surface a new pebble appears.
 const PEBBLE_SURFACE_OFFSET := 6.0
+## Max non-solid objects the gust sight ray looks past before giving up.
+const GUST_SIGHT_MAX_HITS := 8
 
 
 func _ready() -> void:
@@ -348,6 +352,8 @@ func _apply_gust(dir: Vector2) -> void:
 		var dist := to_target.length()
 		if dist > 0.001 and absf(dir.angle_to(to_target)) > half_cone:
 			continue
+		if _gust_blocked(target):
+			continue
 
 		if target.has_method("activate"):
 			target.call("activate")
@@ -358,6 +364,27 @@ func _apply_gust(dir: Vector2) -> void:
 			target.call("on_gust_hit", impulse, gust_damage)
 		elif target.has_method("apply_knockback"):
 			target.call("apply_knockback", impulse)
+
+
+## True if a solid object (StaticBody2D / TileMapLayer) sits between the vane and
+## the target. Movable things (boxes, enemies) in the way do not block the gust.
+func _gust_blocked(target: Node2D) -> bool:
+	var space := get_world_2d().direct_space_state
+	var exclude := _holder_exclude()
+	if target is CollisionObject2D:
+		exclude.append((target as CollisionObject2D).get_rid())
+	for i in GUST_SIGHT_MAX_HITS:
+		var query := PhysicsRayQueryParameters2D.create(
+			global_position, target.global_position, gust_sight_mask, exclude)
+		var hit := space.intersect_ray(query)
+		if hit.is_empty():
+			return false
+		var collider: Object = hit["collider"]
+		if collider is StaticBody2D or collider is TileMapLayer:
+			return true
+		# Something non-solid in the way: look past it.
+		exclude.append(hit["rid"])
+	return false
 
 
 # --- Recoil ----------------------------------------------------------------

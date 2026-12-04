@@ -50,6 +50,18 @@ shape = SubResource("Shape_crystal")
 color = Color(0.45, 0.75, 0.95, 1)
 polygon = PackedVector2Array(-30, -20, 30, -20, 30, 20, -30, 20)
 
+[node name="ReflectiveCrystal2" type="StaticBody2D" parent="." unique_id=450445074 groups=["player", "polished"]]
+position = Vector2(135, 248)
+rotation = 1.5707964
+scale = Vector2(0.5767525, 15.5999975)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ReflectiveCrystal2" unique_id=375783136]
+shape = SubResource("Shape_crystal")
+
+[node name="Visual" type="Polygon2D" parent="ReflectiveCrystal2" unique_id=1281680102]
+color = Color(0.45, 0.75, 0.95, 1)
+polygon = PackedVector2Array(-30, -20, 30, -20, 30, 20, -30, 20)
+
 [node name="Dummies" type="Node" parent="." unique_id=1366634441]
 
 [node name="Dummy" type="CharacterBody2D" parent="Dummies" unique_id=334354143]
@@ -152,6 +164,18 @@ shape = SubResource("Shape_pillar")
 color = Color(0.35, 0.35, 0.4, 1)
 polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
 
+[node name="Pillar3" type="StaticBody2D" parent="World" unique_id=1630480553]
+position = Vector2(-41.00003, 349)
+rotation = 1.5617987
+scale = Vector2(0.97196895, 1.3127408)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Pillar3" unique_id=2073409652]
+shape = SubResource("Shape_pillar")
+
+[node name="Visual" type="Polygon2D" parent="World/Pillar3" unique_id=1948368531]
+color = Color(0.35, 0.35, 0.4, 1)
+polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
+
 [node name="Door" parent="World" unique_id=1626747489 node_paths=PackedStringArray("buttons") instance=ExtResource("2_1nhoc")]
 z_index = -1
 position = Vector2(-200, 472)
@@ -160,14 +184,20 @@ buttons = [NodePath("../Button"), NodePath("../Button2")]
 
 [node name="Button" parent="World" unique_id=117814242 instance=ExtResource("3_h1sub")]
 z_index = -1
-position = Vector2(-156, 300.00003)
+position = Vector2(-152, 300.00003)
 scale = Vector2(0.26604488, 0.40263158)
 collision_layer = 1
 mode = 1
 
 [node name="Button2" parent="World" unique_id=1204861504 instance=ExtResource("3_h1sub")]
 z_index = -1
-position = Vector2(-156, 142.00002)
+position = Vector2(-156, 139)
+scale = Vector2(0.26604488, 0.40263158)
+collision_layer = 1
+
+[node name="Button3" parent="World" unique_id=1482667697 instance=ExtResource("3_h1sub")]
+z_index = -1
+position = Vector2(-156, 139)
 scale = Vector2(0.26604488, 0.40263158)
 collision_layer = 1
 
