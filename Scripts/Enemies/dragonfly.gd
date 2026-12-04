@@ -11,6 +11,7 @@ const RAM_SPEED := 540.0
 const RAM_DURATION := 0.8
 const RECOVERY_TIME := 0.9
 const KNOCKBACK_SPEED := 420.0
+const KNOCKBACK_DECELERATION := 900.0
 const FALL_DURATION := 0.75
 
 @export_range(1, 100) var max_health := 3
@@ -81,10 +82,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 					if is_zero_approx(side):
 						side = -1.0 if _ram_direction.x < 0.0 else 1.0
 					var push := Vector2(side, -0.45).normalized()
-					if body.has_method("apply_knockback"):
-						body.call("apply_knockback", push * KNOCKBACK_SPEED)
-					else:
-						body.velocity += push * KNOCKBACK_SPEED
+					_push_player(body, push * KNOCKBACK_SPEED)
 					if body.has_method("take_damage"):
 						body.call("take_damage", ram_damage)
 					state.apply_central_impulse(-push * 90.0 * mass)
@@ -106,3 +104,22 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 func _begin_recovery() -> void:
 	_phase = Phase.RECOVER
 	_time_left = RECOVERY_TIME
+
+
+func _push_player(target: CharacterBody2D, impulse: Vector2) -> void:
+	if target.has_method("apply_knockback"):
+		target.call("apply_knockback", impulse)
+		return
+	var movement := target.get_node_or_null("MovementComponent") as MovementComponent
+	if movement == null:
+		target.velocity += impulse
+		return
+
+	var source := MovementSource.new()
+	source.id = "dragonfly_ram_%d" % source.get_instance_id()
+	source.channel = MoveChannel.EXTERNAL
+	source.velocity = impulse
+	movement.add_source(source)
+	var decay := movement.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	decay.tween_property(source, "velocity", Vector2.ZERO, impulse.length() / KNOCKBACK_DECELERATION)
+	decay.tween_callback(movement.remove_source.bind(source.id))
