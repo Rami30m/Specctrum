@@ -3,6 +3,15 @@ extends Node2D
 ## Player's weathervane. Hold RMB to aim at the cursor, release to act.
 ##
 ## Action is picked by what is under the cursor when RMB is pressed:
+##   - an enemy or a level weathervane -> gust.
+##   - a movable prop (e.g. PhysicsBox, within flick_range) -> depends on rigid_control:
+##       FLICK: drag the mouse and release; the box gets an impulse in the drag
+##         direction. Longer drag = stronger (clamped at flick_max_drag). Same impulse
+##         for every box, so heavier boxes move less.
+##       GRAB: while RMB is held the box is pulled toward the cursor by a capped force
+##         (heavier boxes lag more). On release it keeps its current velocity, so a
+##         fast mouse swing throws it. The holder passes through a held box.
+##     Range / line-of-sight are only checked when grabbing.
 ##   - any static object (StaticBody2D / TileMapLayer, within pickup_range) -> pull
 ##     up a pebble, hold it while aiming, release to throw it (it ricochets, see Pebble).
 ##   - anything else -> aim a gust, release to fire it.
@@ -25,8 +34,13 @@ signal gust_fired(direction: Vector2)
 signal recoiled(impulse: Vector2)
 signal pebble_picked(pebble: Pebble)
 signal pebble_thrown(pebble: Pebble)
+signal flicked(body: RigidBody2D, impulse: Vector2)
+signal grabbed(body: RigidBody2D)
+signal released(body: RigidBody2D, velocity: Vector2)
 
-enum Mode { IDLE, GUST, PEBBLE }
+enum Mode { IDLE, GUST, PEBBLE, FLICK, GRAB }
+## What RMB does on a rigid body.
+enum RigidControl { FLICK, GRAB }
 
 @export var gust_range := 220.0
 @export_range(5.0, 180.0) var gust_cone_deg := 50.0
@@ -60,12 +74,60 @@ enum Mode { IDLE, GUST, PEBBLE }
 ## Length of each trajectory preview segment.
 @export var trajectory_length := 900.0
 
+@export_group("Rigid Bodies")
+## FLICK = drag and release for an impulse. GRAB = hold to pull it to the cursor.
+@export var rigid_control := RigidControl.FLICK
+
+@export_group("Flick")
+## If off, rigid bodies can be grabbed at any distance (flick_range is ignored).
+@export var flick_use_range := true
+## Max distance from the vane to the cursor to grab a rigid body.
+@export var flick_range := 260.0
+## If on, the body can only be grabbed when nothing blocks the line from the vane to it.
+@export var flick_require_line_of_sight := true
+## Physics layers that block line of sight (walls, other boxes...).
+@export_flags_2d_physics var flick_sight_mask := 1
+
+@export_group("Grab")
+## How hard the held body chases the cursor (higher = snappier).
+@export var grab_stiffness := 12.0
+## Max pull force. Max acceleration = this / mass, so heavy bodies lag behind.
+@export var grab_max_force := 6000.0
+## Speed cap while held. Also caps the throw speed on release.
+@export var grab_max_speed := 1400.0
+## Turn off gravity while held (otherwise heavy bodies may sag or not lift at all).
+@export var grab_ignore_gravity := true
+## Angular damp while held, so the body does not spin wildly. -1 = keep its own.
+@export var grab_angular_damp := 4.0
+## Impulse at full drag length. Velocity gained = impulse / body mass.
+@export var flick_max_impulse := 900.0
+## Drag length (world units) that gives full strength.
+@export var flick_max_drag := 160.0
+## Shorter drags are ignored on release (cancels the flick).
+@export var flick_min_drag := 8.0
+## Physics layers checked for rigid bodies under the cursor.
+@export_flags_2d_physics var flick_mask := 1
+
 ## Direction to point at while not aiming. Vector2.ZERO = keep current angle.
 var hint_direction := Vector2.ZERO
 var is_aiming := false
 
+@onready var _hints = preload("res://Scenes/UI/weapon_hints.tscn").instantiate()
+var _cursor_point := PhysicsPointQueryParameters2D.new()
+var _cursor_area := PhysicsShapeQueryParameters2D.new()
+
 var _mode := Mode.IDLE
 var _held: Pebble
+var _flick_body: RigidBody2D
+## Cursor position in screen space at press, so camera movement does not change the drag.
+var _flick_start_screen := Vector2.ZERO
+var _grab_body: RigidBody2D
+var _grab_saved_gravity := 1.0
+var _grab_saved_angular_damp := 0.0
+var _grab_saved_damp_mode := RigidBody2D.DAMP_MODE_COMBINE
+## Released bodies still ignoring the holder; the exception is removed once they
+## stop overlapping it, so the player is never stuck inside a dropped box.
+var _pending_exceptions: Array[RigidBody2D] = []
 var _trajectory := PackedVector2Array()
 var _cooldown_left := 0.0
 var _flash_left := 0.0
@@ -74,6 +136,15 @@ const FLASH_TIME := 0.15
 const SOURCE_PICK_RADIUS := 8.0
 ## Caps the preview between facing polished walls.
 const MAX_PREVIEW_SEGMENTS := 12
+
+
+func _ready() -> void:
+	_cursor_point.collide_with_areas = true
+	var radius := CircleShape2D.new()
+	radius.radius = SOURCE_PICK_RADIUS
+	_cursor_area.shape = radius
+	_hints.name = &"WeaponHints"
+	add_child(_hints)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -113,6 +184,14 @@ func _process(delta: float) -> void:
 			_held = null
 			_mode = Mode.IDLE
 			is_aiming = false
+	elif _mode == Mode.FLICK and not is_instance_valid(_flick_body):
+		_flick_body = null
+		_mode = Mode.IDLE
+		is_aiming = false
+	elif _mode == Mode.GRAB and not is_instance_valid(_grab_body):
+		_grab_body = null
+		_mode = Mode.IDLE
+		is_aiming = false
 
 	queue_redraw()
 
@@ -120,10 +199,18 @@ func _process(delta: float) -> void:
 func _begin_action() -> void:
 	_cancel_action()
 	is_aiming = true
-	if _find_static_under_cursor() and _spawn_pebble():
-		_mode = Mode.PEBBLE
-	else:
-		_mode = Mode.GUST
+	var target := _cursor_target()
+	_mode = _mode_for_target(target)
+	match _mode:
+		Mode.GRAB:
+			_start_grab(target as RigidBody2D)
+		Mode.FLICK:
+			_flick_body = target as RigidBody2D
+			_flick_start_screen = get_viewport().get_mouse_position()
+		Mode.PEBBLE:
+			if not _spawn_pebble():
+				_mode = Mode.GUST
+	_update_hint(_mode)
 
 
 func _end_action() -> void:
@@ -133,6 +220,10 @@ func _end_action() -> void:
 			_throw_held()
 		Mode.GUST:
 			try_fire()
+		Mode.FLICK:
+			_release_flick()
+		Mode.GRAB:
+			_release_grab()
 	_mode = Mode.IDLE
 
 
@@ -140,6 +231,8 @@ func _cancel_action() -> void:
 	if is_instance_valid(_held):
 		_held.queue_free()
 	_held = null
+	_flick_body = null
+	_release_grab()
 	_trajectory.clear()
 	_mode = Mode.IDLE
 	is_aiming = false
@@ -257,28 +350,185 @@ func _find_movement_component(holder: Node) -> MovementComponent:
 	return null
 
 
-# --- Pebbles ---------------------------------------------------------------
-
-## Returns the static object under the cursor (pebbles can come from any), or null.
-func _find_static_under_cursor() -> Node:
+## Both the idle cursor and the press use this pick. Wind needs no target.
+func _cursor_target() -> Node2D:
 	var cursor := get_global_mouse_position()
-	if global_position.distance_to(cursor) > pickup_range:
+	var distance := global_position.distance_to(cursor)
+	var can_move_prop := not flick_use_range or distance <= flick_range
+	var can_pick_pebble := pebble_scene != null and distance <= pickup_range
+	if not can_move_prop and not can_pick_pebble:
 		return null
-	var shape := CircleShape2D.new()
-	shape.radius = SOURCE_PICK_RADIUS
-	var query := PhysicsShapeQueryParameters2D.new()
-	query.shape = shape
-	query.transform = Transform2D(0.0, cursor)
-	query.collision_mask = source_mask
-	query.collide_with_areas = false
-	query.collide_with_bodies = true
-	query.exclude = _holder_exclude()
-	for hit in get_world_2d().direct_space_state.intersect_shape(query, 8):
-		var body: Object = hit["collider"]
+	var space := get_world_2d().direct_space_state
+	_cursor_point.position = cursor
+	_cursor_point.collision_mask = flick_mask | source_mask | gust_mask
+	_cursor_point.exclude = _holder_exclude()
+	var hits := space.intersect_point(_cursor_point, 16)
+	if hits.is_empty():
+		# Preserve the existing pickup tolerance around small props and ledges.
+		_cursor_area.transform = Transform2D(0.0, cursor)
+		_cursor_area.collision_mask = _cursor_point.collision_mask
+		_cursor_area.exclude = _cursor_point.exclude
+		hits = space.intersect_shape(_cursor_area, 16)
+	var best: RigidBody2D = null
+	var best_dist := INF
+	var terrain: Node2D = null
+	for hit in hits:
+		var body := hit["collider"] as Node2D
+		if body is CharacterBody2D or body.has_method("on_gust_hit") or body.has_method("activate"):
+			return null
 		if body is StaticBody2D or body is TileMapLayer:
-			return body
-	return null
+			if can_pick_pebble and (PhysicsServer2D.body_get_collision_layer(hit["rid"]) & source_mask) != 0:
+				terrain = body
+			continue
+		if not body is RigidBody2D or not can_move_prop or body.freeze or (body.collision_layer & flick_mask) == 0:
+			continue
+		if flick_require_line_of_sight and not _has_line_of_sight(body, cursor):
+			continue
+		var d := body.global_position.distance_squared_to(cursor)
+		if d < best_dist:
+			best = body
+			best_dist = d
+	if best != null:
+		return best
+	return terrain
 
+
+func _mode_for_target(target: Node2D) -> Mode:
+	if target is RigidBody2D:
+		return Mode.GRAB if rigid_control == RigidControl.GRAB else Mode.FLICK
+	return Mode.PEBBLE if target != null else Mode.GUST
+
+
+func _update_hint(mode: Mode) -> void:
+	match mode:
+		Mode.FLICK, Mode.GRAB:
+			_hints.set_action(&"object")
+		Mode.PEBBLE:
+			_hints.set_action(&"pebble")
+		_:
+			_hints.set_action(&"wind")
+
+
+# --- Grab ------------------------------------------------------------------
+
+func _physics_process(_delta: float) -> void:
+	if _mode == Mode.IDLE:
+		_update_hint(_mode_for_target(_cursor_target()))
+	_update_pending_exceptions()
+	if _mode != Mode.GRAB or not is_instance_valid(_grab_body):
+		return
+	var body := _grab_body
+	var to_cursor := get_global_mouse_position() - body.global_position
+	var want_vel := (to_cursor * grab_stiffness).limit_length(grab_max_speed)
+	# Force toward the wanted velocity, scaled by mass but capped, so light bodies
+	# snap to the cursor and heavy ones swing behind it.
+	var force := ((want_vel - body.linear_velocity) * grab_stiffness * body.mass).limit_length(grab_max_force)
+	body.sleeping = false
+	body.apply_central_force(force)
+	if body.linear_velocity.length() > grab_max_speed:
+		body.linear_velocity = body.linear_velocity.limit_length(grab_max_speed)
+
+
+func _start_grab(body: RigidBody2D) -> void:
+	_grab_body = body
+	_grab_saved_gravity = body.gravity_scale
+	_grab_saved_angular_damp = body.angular_damp
+	_grab_saved_damp_mode = body.angular_damp_mode
+	if grab_ignore_gravity:
+		body.gravity_scale = 0.0
+	if grab_angular_damp >= 0.0:
+		body.angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+		body.angular_damp = grab_angular_damp
+	var holder := get_parent() as PhysicsBody2D
+	if holder != null:
+		_pending_exceptions.erase(body)
+		body.add_collision_exception_with(holder)
+		holder.add_collision_exception_with(body)
+	body.sleeping = false
+	grabbed.emit(body)
+
+
+## Lets go of the held body. It keeps its current velocity (no extra impulse).
+func _release_grab() -> void:
+	var body := _grab_body
+	_grab_body = null
+	if not is_instance_valid(body):
+		return
+	body.gravity_scale = _grab_saved_gravity
+	body.angular_damp = _grab_saved_angular_damp
+	body.angular_damp_mode = _grab_saved_damp_mode
+	if get_parent() is PhysicsBody2D and not _pending_exceptions.has(body):
+		_pending_exceptions.append(body)
+	released.emit(body, body.linear_velocity)
+
+
+func _update_pending_exceptions() -> void:
+	if _pending_exceptions.is_empty():
+		return
+	var holder := get_parent() as PhysicsBody2D
+	for body in _pending_exceptions.duplicate():
+		if not is_instance_valid(body):
+			_pending_exceptions.erase(body)
+		elif holder == null or not _overlaps(body, holder):
+			if holder != null:
+				body.remove_collision_exception_with(holder)
+				holder.remove_collision_exception_with(body)
+			_pending_exceptions.erase(body)
+
+
+func _overlaps(body: CollisionObject2D, other: CollisionObject2D) -> bool:
+	var space := get_world_2d().direct_space_state
+	for child in body.get_children():
+		var cs := child as CollisionShape2D
+		if cs == null or cs.shape == null or cs.disabled:
+			continue
+		var query := PhysicsShapeQueryParameters2D.new()
+		query.shape = cs.shape
+		query.transform = cs.global_transform
+		query.collision_mask = other.collision_layer
+		var exclude: Array[RID] = [body.get_rid()]
+		query.exclude = exclude
+		for hit in space.intersect_shape(query, 8):
+			if hit["collider"] == other:
+				return true
+	return false
+
+
+## True if a ray from the vane reaches the body (its center or the grab point)
+## without hitting anything else first.
+func _has_line_of_sight(body: RigidBody2D, grab_point: Vector2) -> bool:
+	var space := get_world_2d().direct_space_state
+	for target in [body.global_position, grab_point]:
+		var query := PhysicsRayQueryParameters2D.create(
+			global_position, target, flick_sight_mask | body.collision_layer, _holder_exclude())
+		var hit := space.intersect_ray(query)
+		if hit.is_empty() or hit["collider"] == body:
+			return true
+	return false
+
+
+## Drag since RMB press, in world units, clamped to flick_max_drag.
+func _flick_drag() -> Vector2:
+	var screen_delta := get_viewport().get_mouse_position() - _flick_start_screen
+	var drag := get_canvas_transform().affine_inverse().basis_xform(screen_delta)
+	return drag.limit_length(flick_max_drag)
+
+
+func _release_flick() -> void:
+	var body := _flick_body
+	_flick_body = null
+	if not is_instance_valid(body):
+		return
+	var drag := _flick_drag()
+	if drag.length() < flick_min_drag:
+		return
+	var impulse := drag / flick_max_drag * flick_max_impulse
+	body.sleeping = false
+	body.apply_central_impulse(impulse)
+	flicked.emit(body, impulse)
+
+
+# --- Pebbles ---------------------------------------------------------------
 
 func _spawn_pebble() -> bool:
 	var scene := pebble_scene
@@ -391,8 +641,33 @@ func _draw() -> void:
 			points.append(Vector2.from_angle(lerpf(-half, half, i / 8.0)) * gust_range)
 		draw_colored_polygon(points, Color(0.7, 0.9, 1.0, alpha))
 
+	if _mode == Mode.FLICK and is_instance_valid(_flick_body):
+		_draw_flick_arrow()
+	elif _mode == Mode.GRAB and is_instance_valid(_grab_body):
+		var from := to_local(_grab_body.global_position)
+		var to := to_local(get_global_mouse_position())
+		draw_dashed_line(from, to, Color(0.7, 0.9, 1.0, 0.5), 2.0, 8.0)
+		draw_circle(to, 4.0, Color(0.7, 0.9, 1.0, 0.7))
+
 	if _trajectory.size() >= 2:
 		var local := PackedVector2Array()
 		for p in _trajectory:
 			local.append(to_local(p))
 		draw_polyline(local, Color(1.0, 0.95, 0.7, 0.35), 2.0)
+
+
+## Arrow from the grabbed body along the drag. Brighter = stronger.
+func _draw_flick_arrow() -> void:
+	var drag := _flick_drag()
+	var from := _flick_body.global_position
+	var strength := drag.length() / flick_max_drag
+	var col := Color(1.0, 0.95, 0.7).lerp(Color(1.0, 0.45, 0.25), strength)
+	draw_circle(to_local(from), 5.0, col)
+	if drag.length() < flick_min_drag:
+		return
+	var tip := from + drag
+	var dir := drag.normalized()
+	var side := dir.orthogonal() * 7.0
+	draw_line(to_local(from), to_local(tip - dir * 10.0), col, 3.0)
+	draw_colored_polygon(PackedVector2Array([
+		to_local(tip), to_local(tip - dir * 14.0 + side), to_local(tip - dir * 14.0 - side)]), col)

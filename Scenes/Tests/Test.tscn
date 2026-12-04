@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://8j67a8fsgxup" path="res://Scripts/Weapon/training_dummy.gd" id="1_4dwok"]
 [ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://Scenes/Player/player.tscn" id="2_i3ynx"]
 [ext_resource type="Script" uid="uid://cmfck0eppwgqb" path="res://Scripts/Weapon/weathervane_weapon.gd" id="3_1nhoc"]
+[ext_resource type="PackedScene" path="res://Scenes/World/physics_box.tscn" id="4_box"]
 
 [sub_resource type="RectangleShape2D" id="Shape_crystal"]
 size = Vector2(60, 40)
@@ -65,7 +66,8 @@ polygon = PackedVector2Array(-16, -32, 16, -32, 16, 32, -16, 32)
 [node name="World" type="Node" parent="." unique_id=850484399]
 
 [node name="Floor" type="StaticBody2D" parent="World" unique_id=1146571327]
-position = Vector2(0, 560)
+position = Vector2(-741.99994, 560)
+scale = Vector2(1.6470369, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Floor" unique_id=1382840572]
 shape = SubResource("Shape_floor")
@@ -75,7 +77,7 @@ color = Color(0.25, 0.25, 0.3, 1)
 polygon = PackedVector2Array(0, 0, 1152, 0, 1152, 88, 0, 88)
 
 [node name="LeftWall" type="StaticBody2D" parent="World" unique_id=409852042]
-position = Vector2(20, 300)
+position = Vector2(-721, 300)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall" unique_id=125739526]
 shape = SubResource("Shape_wall")
@@ -96,6 +98,7 @@ polygon = PackedVector2Array(-20, -300, 20, -300, 20, 300, -20, 300)
 
 [node name="Ceiling" type="StaticBody2D" parent="World" unique_id=975707409]
 position = Vector2(576, 20)
+scale = Vector2(2.2799988, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ceiling" unique_id=1651758298]
 shape = SubResource("Shape_ceiling")
@@ -115,9 +118,37 @@ color = Color(0.35, 0.35, 0.4, 1)
 polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
 
 [node name="Player" parent="." unique_id=1554694858 instance=ExtResource("2_i3ynx")]
-position = Vector2(668, 488)
+position = Vector2(107, 488)
 
 [node name="Weathervane" type="Node2D" parent="Player" unique_id=1267833158]
 script = ExtResource("3_1nhoc")
 hold_follow_speed = 100.0
 trajectory_length = 300.0
+rigid_control = 1
+flick_use_range = false
+flick_require_line_of_sight = false
+grab_stiffness = 500.0
+grab_max_speed = 10000.0
+
+[node name="Boxes" type="Node" parent="." unique_id=1413146143]
+
+[node name="SmallLightBox" parent="Boxes" unique_id=1441894692 instance=ExtResource("4_box")]
+position = Vector2(240, 544)
+mass = 0.7
+size = Vector2(32, 32)
+color = Color(0.78, 0.62, 0.4, 1)
+bounce = null
+friction = null
+
+[node name="MediumBox" parent="Boxes" unique_id=199563003 instance=ExtResource("4_box")]
+position = Vector2(320, 536)
+bounce = null
+friction = null
+
+[node name="BigHeavyBox" parent="Boxes" unique_id=1084615 instance=ExtResource("4_box")]
+position = Vector2(420, 520)
+mass = 4.0
+size = Vector2(80, 80)
+color = Color(0.45, 0.32, 0.22, 1)
+bounce = null
+friction = null
