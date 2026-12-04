@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://blljp1ysoawb4" path="res://Scripts/Player/Player.gd" id="1_uvnfx"]
 [ext_resource type="Script" uid="uid://cns8ws4ect2gd" path="res://Scripts/Player/MovementComponent.gd" id="2_a3d8c"]
-[ext_resource type="Script" uid="uid://cmfck0eppwgqb" path="res://Scripts/Weapon/weathervane_weapon.gd" id="3_xpcdj"]
-[ext_resource type="Texture2D" uid="uid://bsq5kxqqpq1kp" path="res://Assets/Resources/BasicLightGradient.tres" id="4_mtuoh"]
+[ext_resource type="Script" uid="uid://cmfck0eppwgqb" path="res://Scripts/Weapon/weathervane_weapon.gd" id="2_xpcdj"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_hvfyp"]
 
@@ -49,19 +48,12 @@ drag_top_margin = 0.1
 drag_right_margin = 0.1
 drag_bottom_margin = 0.1
 
-[node name="Weathervane" type="Node2D" parent="." unique_id=1805429133]
-script = ExtResource("3_xpcdj")
+[node name="Weathervane" type="Node2D" parent="." unique_id=1631294661]
+position = Vector2(27, 0)
+script = ExtResource("2_xpcdj")
 hold_follow_speed = 100.0
 trajectory_length = 300.0
 rigid_control = 1
 grab_deadzone = 50.0
 grab_max_force = 1000.0
 grab_ignore_gravity = false
-
-[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=1780452183]
-scale = Vector2(5, 5)
-color = Color(0.7293924, 0.7664173, 0.4195545, 1)
-energy = 0.3
-shadow_enabled = true
-shadow_color = Color(0, 0, 0, 1)
-texture = ExtResource("4_mtuoh")
