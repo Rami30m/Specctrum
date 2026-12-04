@@ -14,6 +14,10 @@ extends RigidBody2D
 ##   before contact; the box then ignores their collision, bounces off on its own and
 ##   deals damage = floor(mass * speed toward the enemy / momentum_per_damage).
 ##   Works for thrown, flicked and held boxes.
+## - Players (CharacterBody2D in group "player") nudge the box when they walk into
+##   it: an impulse on first touch, then a small force while they keep pushing.
+##   move_and_slide() never pushes rigid bodies, so the box reads the player's
+##   slide collisions itself.
 
 signal hit_enemy(enemy: Node2D, damage: int)
 
@@ -42,6 +46,15 @@ signal hit_enemy(enemy: Node2D, damage: int)
 ## Extra hitbox size around the box, so enemies are found just before they touch it.
 @export var hit_margin := 4.0
 
+@export_group("Player Push")
+## Impulse when a player first bumps into the box. Heavier boxes move less.
+@export var player_push_impulse := 120.0
+## Force each physics frame while the player keeps walking into it. 0 = off.
+@export var player_push_force := 400.0
+## Ignore pushes from above/below (standing on the box or hitting it from under).
+@export var player_push_sideways_only := true
+
+var _player_touching := false
 var _hit_shape: RectangleShape2D
 ## Enemies whose collision with this box is currently off. Restored once apart.
 var _ignored := {}
@@ -92,6 +105,7 @@ func _physics_process(delta: float) -> void:
 		if _cooldowns[enemy] <= 0.0 or not is_instance_valid(enemy):
 			_cooldowns.erase(enemy)
 	_restore_separated()
+	_update_player_push()
 	# Sweep the hitbox along this frame's motion so fast throws cannot skip past.
 	for enemy in _enemies_in_hitbox(linear_velocity * delta):
 		if _ignored.has(enemy):
@@ -120,6 +134,33 @@ func _hit(enemy: Node2D) -> void:
 	_cooldowns[enemy] = hit_cooldown
 	enemy.call("take_damage", damage)
 	hit_enemy.emit(enemy, damage)
+
+
+func _update_player_push() -> void:
+	var push_dir := Vector2.ZERO
+	for node in get_tree().get_nodes_in_group(&"player"):
+		var player := node as CharacterBody2D
+		if player == null:
+			continue
+		for i in player.get_slide_collision_count():
+			var col := player.get_slide_collision(i)
+			if col.get_collider() != self:
+				continue
+			# Normal points from the box to the player; push the other way.
+			var dir := -col.get_normal()
+			if player_push_sideways_only and absf(dir.y) > 0.7:
+				continue
+			push_dir += dir
+	if push_dir == Vector2.ZERO:
+		_player_touching = false
+		return
+	push_dir = push_dir.normalized()
+	sleeping = false
+	if not _player_touching:
+		apply_central_impulse(push_dir * player_push_impulse)
+	elif player_push_force > 0.0:
+		apply_central_force(push_dir * player_push_force)
+	_player_touching = true
 
 
 ## Turns collision back on for ignored enemies that no longer touch the hitbox.
