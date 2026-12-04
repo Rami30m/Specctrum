@@ -18,10 +18,23 @@ extends RigidBody2D
 	set(value):
 		color = value
 		queue_redraw()
+## How much speed is kept when hitting walls/floor (0 = dead stop, 1 = no loss).
+@export_range(0.0, 1.0) var bounce := 0.45
+## Surface friction. Low = slides and skids, high = grips and tumbles.
+@export_range(0.0, 1.0) var friction := 0.4
 
 
 func _ready() -> void:
 	_apply_size()
+	if Engine.is_editor_hint():
+		return
+	# Built at runtime (not saved in the scene) so each box keeps its own values.
+	var mat := PhysicsMaterial.new()
+	mat.bounce = bounce
+	mat.friction = friction
+	physics_material_override = mat
+	# Fast throws would otherwise tunnel through thin walls.
+	continuous_cd = RigidBody2D.CCD_MODE_CAST_SHAPE
 
 
 func apply_knockback(impulse: Vector2) -> void:

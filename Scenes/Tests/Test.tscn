@@ -128,7 +128,7 @@ rigid_control = 1
 flick_use_range = false
 flick_require_line_of_sight = false
 grab_stiffness = 500.0
-grab_max_speed = 20000.0
+grab_max_speed = 10000.0
 
 [node name="Boxes" type="Node" parent="." unique_id=1413146143]
 
@@ -137,12 +137,18 @@ position = Vector2(240, 544)
 mass = 0.7
 size = Vector2(32, 32)
 color = Color(0.78, 0.62, 0.4, 1)
+bounce = null
+friction = null
 
 [node name="MediumBox" parent="Boxes" unique_id=199563003 instance=ExtResource("4_box")]
 position = Vector2(320, 536)
+bounce = null
+friction = null
 
 [node name="BigHeavyBox" parent="Boxes" unique_id=1084615 instance=ExtResource("4_box")]
 position = Vector2(420, 520)
 mass = 4.0
 size = Vector2(80, 80)
 color = Color(0.45, 0.32, 0.22, 1)
+bounce = null
+friction = null
