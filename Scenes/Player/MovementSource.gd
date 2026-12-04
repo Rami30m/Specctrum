@@ -19,7 +19,5 @@ var priority: int:
 func get_velocity(delta) -> Vector2:
 	return velocity
 	
-
-	
 func nulify() -> void:
 	velocity = Vector2.ZERO

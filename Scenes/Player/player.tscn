@@ -31,7 +31,7 @@ size = Vector2(32, 64)
 radius = 32.0
 height = 129.37
 
-[node name="Node2D" type="CharacterBody2D" unique_id=1554694858]
+[node name="Player" type="CharacterBody2D" unique_id=1554694858]
 script = ExtResource("1_htcer")
 
 [node name="MovementComponent" type="Node" parent="." unique_id=237288264]
@@ -46,12 +46,17 @@ texture = SubResource("NoiseTexture2D_7yq8d")
 visible = false
 sprite_frames = SubResource("SpriteFrames_7yq8d")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=339032176]
+[node name="SquareCollision" type="CollisionShape2D" parent="." unique_id=339032176]
 shape = SubResource("RectangleShape2D_7yq8d")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=754142892]
+[node name="SphereCollision" type="CollisionShape2D" parent="." unique_id=754142892]
 visible = false
 shape = SubResource("CapsuleShape2D_7yq8d")
 disabled = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=747324586]
+position_smoothing_speed = 20.0
+drag_left_margin = 0.1
+drag_top_margin = 0.1
+drag_right_margin = 0.1
+drag_bottom_margin = 0.1

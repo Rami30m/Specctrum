@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bh1iebg6ky4hl"]
 
-[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://Scenes/Player/player.tscn" id="1_hea08"]
-[ext_resource type="Script" uid="uid://cmfck0eppwgqb" path="res://Scripts/Weapon/weathervane_weapon.gd" id="1_vane"]
-[ext_resource type="Script" uid="uid://8j67a8fsgxup" path="res://Scripts/Weapon/training_dummy.gd" id="2_dummy"]
+[ext_resource type="Script" uid="uid://8j67a8fsgxup" path="res://Scripts/Weapon/training_dummy.gd" id="1_4dwok"]
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://Scenes/Player/player.tscn" id="2_i3ynx"]
+[ext_resource type="Script" uid="uid://cmfck0eppwgqb" path="res://Scripts/Weapon/weathervane_weapon.gd" id="3_1nhoc"]
 
 [sub_resource type="RectangleShape2D" id="Shape_crystal"]
 size = Vector2(60, 40)
@@ -27,7 +27,8 @@ size = Vector2(40, 260)
 [node name="PebbleTest" type="Node2D" unique_id=1131989501]
 
 [node name="ReflectiveCrystal" type="StaticBody2D" parent="." unique_id=2039052193 groups=["polished"]]
-position = Vector2(130, 540)
+position = Vector2(607, 261)
+scale = Vector2(1, 15.5999975)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ReflectiveCrystal" unique_id=1305321039]
 shape = SubResource("Shape_crystal")
@@ -40,7 +41,7 @@ polygon = PackedVector2Array(-30, -20, 30, -20, 30, 20, -30, 20)
 
 [node name="Dummy" type="CharacterBody2D" parent="Dummies" unique_id=334354143]
 position = Vector2(800, 528)
-script = ExtResource("2_dummy")
+script = ExtResource("1_4dwok")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Dummies/Dummy" unique_id=1405172301]
 shape = SubResource("Shape_dummy")
@@ -51,7 +52,7 @@ polygon = PackedVector2Array(-16, -32, 16, -32, 16, 32, -16, 32)
 
 [node name="Dummy2" type="CharacterBody2D" parent="Dummies" unique_id=2079351130]
 position = Vector2(500, 527)
-script = ExtResource("2_dummy")
+script = ExtResource("1_4dwok")
 metadata/_custom_type_script = "uid://8j67a8fsgxup"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Dummies/Dummy2" unique_id=463424634]
@@ -113,9 +114,9 @@ shape = SubResource("Shape_pillar")
 color = Color(0.35, 0.35, 0.4, 1)
 polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
 
-[node name="Player" parent="." unique_id=1554694858 instance=ExtResource("1_hea08")]
+[node name="Player" parent="." unique_id=1554694858 instance=ExtResource("2_i3ynx")]
 position = Vector2(668, 488)
 
 [node name="Weathervane" type="Node2D" parent="Player" unique_id=1267833158]
-script = ExtResource("1_vane")
-gust_range = 500.0
+script = ExtResource("3_1nhoc")
+turn_speed = 100.0
