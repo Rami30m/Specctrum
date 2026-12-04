@@ -11,14 +11,17 @@ config_version=5
 [application]
 
 config/name="Gamejam2026"
-run/main_scene="uid://c017jgmgnx68u"
+run/main_scene="uid://bh1iebg6ky4hl"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://Assets/icon.svg"
 
 [display]
 
+window/size/viewport_width=1500
+window/size/viewport_height=1000
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/vsync/vsync_mode=0
 
 [file_customization]
 
