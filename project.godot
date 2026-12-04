@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Gamejam2026"
-run/main_scene="uid://bh1iebg6ky4hl"
+run/main_scene="uid://cug1s38gxxe0a"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://Assets/icon.svg"
 
