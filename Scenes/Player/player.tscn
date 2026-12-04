@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://ckudr8chj1kgo"]
+
+[ext_resource type="Script" uid="uid://dl20fgu0afmne" path="res://Scenes/Player/Player.gd" id="1_htcer"]
+[ext_resource type="Script" uid="uid://nm3go3rrd1mj" path="res://Scenes/Player/MovementComponent.gd" id="2_dd0ac"]
+[ext_resource type="Script" uid="uid://b6258a7urak8f" path="res://Scenes/Player/MovementSource.gd" id="3_0u5uq"]
+[ext_resource type="Script" uid="uid://2wfav62rb0df" path="res://Scenes/Player/MovementVertical.gd" id="4_jlvik"]
+[ext_resource type="Script" uid="uid://l6d6gcr7iyx8" path="res://Scenes/Player/MovementSourceInput.gd" id="5_gk6dx"]
+
+[sub_resource type="Resource" id="Resource_4ntmi"]
+script = ExtResource("4_jlvik")
+jump_buffer = 0.3
+metadata/_custom_type_script = "uid://2wfav62rb0df"
+
+[sub_resource type="Resource" id="Resource_gwnis"]
+script = ExtResource("5_gk6dx")
+metadata/_custom_type_script = "uid://l6d6gcr7iyx8"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_hvfyp"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7yq8d"]
+width = 32
+height = 64
+noise = SubResource("FastNoiseLite_hvfyp")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7yq8d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7yq8d"]
+size = Vector2(32, 64)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7yq8d"]
+radius = 32.0
+height = 129.37
+
+[node name="Player" type="CharacterBody2D" unique_id=1554694858 groups=["player"]]
+script = ExtResource("1_htcer")
+
+[node name="MovementComponent" type="Node" parent="." unique_id=237288264]
+script = ExtResource("2_dd0ac")
+source_templates = Array[ExtResource("3_0u5uq")]([SubResource("Resource_4ntmi"), SubResource("Resource_gwnis"), null])
+metadata/_custom_type_script = "uid://nm3go3rrd1mj"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=930141276]
+texture = SubResource("NoiseTexture2D_7yq8d")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2093814427]
+visible = false
+sprite_frames = SubResource("SpriteFrames_7yq8d")
+
+[node name="SquareCollision" type="CollisionShape2D" parent="." unique_id=339032176]
+shape = SubResource("RectangleShape2D_7yq8d")
+
+[node name="SphereCollision" type="CollisionShape2D" parent="." unique_id=754142892]
+visible = false
+shape = SubResource("CapsuleShape2D_7yq8d")
+disabled = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=747324586]
+position_smoothing_speed = 20.0
+drag_left_margin = 0.1
+drag_top_margin = 0.1
+drag_right_margin = 0.1
+drag_bottom_margin = 0.1

@@ -1,34 +1,115 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://Scenes/Tests/player_dummy.tscn" id="1_player"]
-[ext_resource type="PackedScene" path="res://Scenes/Enemies/dragonfly.tscn" id="2_dragonfly"]
+[ext_resource type="Script" path="res://Scripts/Tests/dragonfly_test.gd" id="1_arena"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/dragonfly.tscn" id="3_dragonfly"]
+[ext_resource type="Script" path="res://Scripts/Weapon/weathervane_weapon.gd" id="4_vane"]
 
-[sub_resource type="WorldBoundaryShape2D" id="Shape_boundary"]
+[sub_resource type="RectangleShape2D" id="Shape_wall"]
+size = Vector2(20, 120)
+
+[sub_resource type="RectangleShape2D" id="Shape_block"]
+size = Vector2(48, 48)
+
+[sub_resource type="WorldBoundaryShape2D" id="Shape_death"]
 
 [node name="DragonflyTest" type="Node2D"]
+script = ExtResource("1_arena")
 
-[node name="Arena" type="StaticBody2D" parent="."]
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -1
 
-[node name="Floor" type="CollisionShape2D" parent="Arena"]
-position = Vector2(0, 475)
-shape = SubResource("Shape_boundary")
+[node name="Backdrop" type="ColorRect" parent="Background"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.075, 0.092, 0.12, 1)
 
-[node name="LeftWall" type="CollisionShape2D" parent="Arena"]
-position = Vector2(12, 0)
-rotation = 1.5707963
-shape = SubResource("Shape_boundary")
+[node name="Island" type="StaticBody2D" parent="."]
 
-[node name="RightWall" type="CollisionShape2D" parent="Arena"]
-position = Vector2(1140, 0)
-rotation = -1.5707963
-shape = SubResource("Shape_boundary")
+[node name="Collision" type="CollisionPolygon2D" parent="Island"]
+polygon = PackedVector2Array(165, 395, 985, 395, 967, 426, 870, 448, 770, 442, 688, 486, 540, 461, 418, 473, 289, 447, 194, 437)
 
-[node name="Visual" type="Polygon2D" parent="Arena"]
-color = Color(0.22, 0.26, 0.30, 1)
-polygon = PackedVector2Array(0, 0, 12, 0, 12, 475, 1140, 475, 1140, 0, 1152, 0, 1152, 648, 0, 648)
+[node name="Rock" type="Polygon2D" parent="Island"]
+color = Color(0.27, 0.3, 0.36, 1)
+polygon = PackedVector2Array(165, 395, 985, 395, 967, 426, 870, 448, 770, 442, 688, 486, 540, 461, 418, 473, 289, 447, 194, 437)
 
-[node name="Player" parent="." instance=ExtResource("1_player")]
-position = Vector2(245, 443)
+[node name="Surface" type="Line2D" parent="Island"]
+points = PackedVector2Array(165, 395, 985, 395)
+width = 3.0
+default_color = Color(0.55, 0.6, 0.66, 1)
 
-[node name="Dragonfly" parent="." instance=ExtResource("2_dragonfly")]
-position = Vector2(700, 400)
+[node name="RicochetWall" type="StaticBody2D" parent="." groups=["polished"]]
+position = Vector2(216, 245)
+
+[node name="Collision" type="CollisionShape2D" parent="RicochetWall"]
+shape = SubResource("Shape_wall")
+
+[node name="Visual" type="Polygon2D" parent="RicochetWall"]
+color = Color(0.35, 0.70, 0.80, 1)
+polygon = PackedVector2Array(-10, -60, 10, -60, 10, 60, -10, 60)
+
+[node name="FarWall" type="StaticBody2D" parent="." groups=["polished"]]
+position = Vector2(945, 188)
+
+[node name="Collision" type="CollisionShape2D" parent="FarWall"]
+shape = SubResource("Shape_wall")
+
+[node name="Visual" type="Polygon2D" parent="FarWall"]
+color = Color(0.35, 0.70, 0.80, 1)
+polygon = PackedVector2Array(-10, -60, 10, -60, 10, 60, -10, 60)
+
+[node name="RicochetBlock" type="StaticBody2D" parent="." groups=["polished"]]
+position = Vector2(518, 371)
+
+[node name="Collision" type="CollisionShape2D" parent="RicochetBlock"]
+shape = SubResource("Shape_block")
+
+[node name="Visual" type="Polygon2D" parent="RicochetBlock"]
+color = Color(0.35, 0.70, 0.80, 1)
+polygon = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+
+[node name="AngledBlock" type="StaticBody2D" parent="." groups=["polished"]]
+position = Vector2(682, 196)
+rotation = 0.7853982
+
+[node name="Collision" type="CollisionShape2D" parent="AngledBlock"]
+shape = SubResource("Shape_block")
+
+[node name="Visual" type="Polygon2D" parent="AngledBlock"]
+color = Color(0.35, 0.70, 0.80, 1)
+polygon = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+
+[node name="DeathZone" type="Area2D" parent="."]
+position = Vector2(0, 555)
+collision_layer = 0
+monitorable = false
+
+[node name="Collision" type="CollisionShape2D" parent="DeathZone"]
+shape = SubResource("Shape_death")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(336, 362)
+
+[node name="Weathervane" type="Node2D" parent="Player"]
+script = ExtResource("4_vane")
+turn_speed = 100.0
+
+[node name="Dragonfly" parent="." instance=ExtResource("3_dragonfly")]
+position = Vector2(842, 320)
+
+[node name="DevHUD" type="CanvasLayer" parent="."]
+
+[node name="PlayerHP" type="Label" parent="DevHUD"]
+offset_left = 20.0
+offset_top = 12.0
+mouse_filter = 2
+theme_override_constants/outline_size = 4
+
+[node name="DragonflyHP" type="Label" parent="DevHUD"]
+offset_left = 20.0
+offset_top = 40.0
+mouse_filter = 2
+theme_override_constants/outline_size = 4
+
+[connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]

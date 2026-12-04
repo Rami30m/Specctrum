@@ -1,4 +1,4 @@
-class_name MoveChannel
+extends RefCounted
 
 enum {
 	INPUT    = 1 << 0,

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dcm2nm5k2k5rw"]
+
+[ext_resource type="Script" uid="uid://bmd36jnnnmjhm" path="res://Scripts/Weapon/pebble.gd" id="1_pebble"]
+
+[sub_resource type="CircleShape2D" id="Shape_pebble"]
+radius = 6.0
+
+[node name="Pebble" type="CharacterBody2D" unique_id=1042625701]
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("1_pebble")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=555232707]
+shape = SubResource("Shape_pebble")
