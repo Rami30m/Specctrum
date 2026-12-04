@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://caocahtygjl8d"]
 
-[ext_resource type="PackedScene" uid="uid://b1xma8l3cndry" path="res://Scenes/Character/player_character.tscn" id="1_s0gyx"]
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://Scenes/Player/player.tscn" id="1_s0gyx"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/dragonfly.tscn" id="2_dragonfly"]
 
 [sub_resource type="Gradient" id="Gradient_b1lj4"]
@@ -29,8 +29,6 @@ shape = SubResource("WorldBoundaryShape2D_s0gyx")
 
 [node name="PlayerCharacter" parent="." unique_id=1806428720 instance=ExtResource("1_s0gyx")]
 position = Vector2(115, -74)
-
-[node name="Camera2D" type="Camera2D" parent="PlayerCharacter" unique_id=274087715]
 
 [node name="Dragonfly" parent="." instance=ExtResource("2_dragonfly")]
 position = Vector2(465, 485)

@@ -1,0 +1,170 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0001.png" id="BaseColor_0001"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0001.png" id="Normal_0001"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0002.png" id="BaseColor_0002"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0002.png" id="Normal_0002"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0003.png" id="BaseColor_0003"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0003.png" id="Normal_0003"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0004.png" id="BaseColor_0004"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0004.png" id="Normal_0004"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0005.png" id="BaseColor_0005"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0005.png" id="Normal_0005"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0006.png" id="BaseColor_0006"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0006.png" id="Normal_0006"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0007.png" id="BaseColor_0007"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0007.png" id="Normal_0007"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0008.png" id="BaseColor_0008"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0008.png" id="Normal_0008"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0009.png" id="BaseColor_0009"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0009.png" id="Normal_0009"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0010.png" id="BaseColor_0010"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0010.png" id="Normal_0010"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0011.png" id="BaseColor_0011"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0011.png" id="Normal_0011"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0012.png" id="BaseColor_0012"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0012.png" id="Normal_0012"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0013.png" id="BaseColor_0013"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0013.png" id="Normal_0013"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0014.png" id="BaseColor_0014"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0014.png" id="Normal_0014"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0015.png" id="BaseColor_0015"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0015.png" id="Normal_0015"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0016.png" id="BaseColor_0016"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0016.png" id="Normal_0016"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0017.png" id="BaseColor_0017"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0017.png" id="Normal_0017"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0018.png" id="BaseColor_0018"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0018.png" id="Normal_0018"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0019.png" id="BaseColor_0019"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0019.png" id="Normal_0019"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0020.png" id="BaseColor_0020"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0020.png" id="Normal_0020"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0021.png" id="BaseColor_0021"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0021.png" id="Normal_0021"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0022.png" id="BaseColor_0022"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0022.png" id="Normal_0022"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/BaseColor/0023.png" id="BaseColor_0023"]
+[ext_resource type="Texture2D" path="res://Assets/Idle/Normal/0023.png" id="Normal_0023"]
+
+[sub_resource type="CanvasTexture" id="Frame_0001"]
+diffuse_texture = ExtResource("BaseColor_0001")
+normal_texture = ExtResource("Normal_0001")
+
+[sub_resource type="CanvasTexture" id="Frame_0002"]
+diffuse_texture = ExtResource("BaseColor_0002")
+normal_texture = ExtResource("Normal_0002")
+
+[sub_resource type="CanvasTexture" id="Frame_0003"]
+diffuse_texture = ExtResource("BaseColor_0003")
+normal_texture = ExtResource("Normal_0003")
+
+[sub_resource type="CanvasTexture" id="Frame_0004"]
+diffuse_texture = ExtResource("BaseColor_0004")
+normal_texture = ExtResource("Normal_0004")
+
+[sub_resource type="CanvasTexture" id="Frame_0005"]
+diffuse_texture = ExtResource("BaseColor_0005")
+normal_texture = ExtResource("Normal_0005")
+
+[sub_resource type="CanvasTexture" id="Frame_0006"]
+diffuse_texture = ExtResource("BaseColor_0006")
+normal_texture = ExtResource("Normal_0006")
+
+[sub_resource type="CanvasTexture" id="Frame_0007"]
+diffuse_texture = ExtResource("BaseColor_0007")
+normal_texture = ExtResource("Normal_0007")
+
+[sub_resource type="CanvasTexture" id="Frame_0008"]
+diffuse_texture = ExtResource("BaseColor_0008")
+normal_texture = ExtResource("Normal_0008")
+
+[sub_resource type="CanvasTexture" id="Frame_0009"]
+diffuse_texture = ExtResource("BaseColor_0009")
+normal_texture = ExtResource("Normal_0009")
+
+[sub_resource type="CanvasTexture" id="Frame_0010"]
+diffuse_texture = ExtResource("BaseColor_0010")
+normal_texture = ExtResource("Normal_0010")
+
+[sub_resource type="CanvasTexture" id="Frame_0011"]
+diffuse_texture = ExtResource("BaseColor_0011")
+normal_texture = ExtResource("Normal_0011")
+
+[sub_resource type="CanvasTexture" id="Frame_0012"]
+diffuse_texture = ExtResource("BaseColor_0012")
+normal_texture = ExtResource("Normal_0012")
+
+[sub_resource type="CanvasTexture" id="Frame_0013"]
+diffuse_texture = ExtResource("BaseColor_0013")
+normal_texture = ExtResource("Normal_0013")
+
+[sub_resource type="CanvasTexture" id="Frame_0014"]
+diffuse_texture = ExtResource("BaseColor_0014")
+normal_texture = ExtResource("Normal_0014")
+
+[sub_resource type="CanvasTexture" id="Frame_0015"]
+diffuse_texture = ExtResource("BaseColor_0015")
+normal_texture = ExtResource("Normal_0015")
+
+[sub_resource type="CanvasTexture" id="Frame_0016"]
+diffuse_texture = ExtResource("BaseColor_0016")
+normal_texture = ExtResource("Normal_0016")
+
+[sub_resource type="CanvasTexture" id="Frame_0017"]
+diffuse_texture = ExtResource("BaseColor_0017")
+normal_texture = ExtResource("Normal_0017")
+
+[sub_resource type="CanvasTexture" id="Frame_0018"]
+diffuse_texture = ExtResource("BaseColor_0018")
+normal_texture = ExtResource("Normal_0018")
+
+[sub_resource type="CanvasTexture" id="Frame_0019"]
+diffuse_texture = ExtResource("BaseColor_0019")
+normal_texture = ExtResource("Normal_0019")
+
+[sub_resource type="CanvasTexture" id="Frame_0020"]
+diffuse_texture = ExtResource("BaseColor_0020")
+normal_texture = ExtResource("Normal_0020")
+
+[sub_resource type="CanvasTexture" id="Frame_0021"]
+diffuse_texture = ExtResource("BaseColor_0021")
+normal_texture = ExtResource("Normal_0021")
+
+[sub_resource type="CanvasTexture" id="Frame_0022"]
+diffuse_texture = ExtResource("BaseColor_0022")
+normal_texture = ExtResource("Normal_0022")
+
+[sub_resource type="CanvasTexture" id="Frame_0023"]
+diffuse_texture = ExtResource("BaseColor_0023")
+normal_texture = ExtResource("Normal_0023")
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("Frame_0001")},
+{"duration": 1.0, "texture": SubResource("Frame_0002")},
+{"duration": 1.0, "texture": SubResource("Frame_0003")},
+{"duration": 1.0, "texture": SubResource("Frame_0004")},
+{"duration": 1.0, "texture": SubResource("Frame_0005")},
+{"duration": 1.0, "texture": SubResource("Frame_0006")},
+{"duration": 1.0, "texture": SubResource("Frame_0007")},
+{"duration": 1.0, "texture": SubResource("Frame_0008")},
+{"duration": 1.0, "texture": SubResource("Frame_0009")},
+{"duration": 1.0, "texture": SubResource("Frame_0010")},
+{"duration": 1.0, "texture": SubResource("Frame_0011")},
+{"duration": 1.0, "texture": SubResource("Frame_0012")},
+{"duration": 1.0, "texture": SubResource("Frame_0013")},
+{"duration": 1.0, "texture": SubResource("Frame_0014")},
+{"duration": 1.0, "texture": SubResource("Frame_0015")},
+{"duration": 1.0, "texture": SubResource("Frame_0016")},
+{"duration": 1.0, "texture": SubResource("Frame_0017")},
+{"duration": 1.0, "texture": SubResource("Frame_0018")},
+{"duration": 1.0, "texture": SubResource("Frame_0019")},
+{"duration": 1.0, "texture": SubResource("Frame_0020")},
+{"duration": 1.0, "texture": SubResource("Frame_0021")},
+{"duration": 1.0, "texture": SubResource("Frame_0022")},
+{"duration": 1.0, "texture": SubResource("Frame_0023")}],
+"loop": true,
+"name": &"idle",
+"speed": 12.0
+}]

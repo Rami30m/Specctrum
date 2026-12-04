@@ -212,6 +212,8 @@ func _begin_action() -> void:
 			_start_grab(target as RigidBody2D)
 		Mode.FLICK:
 			_flick_body = target as RigidBody2D
+			if _flick_body is PhysicsBox:
+				(_flick_body as PhysicsBox).cancel_throw()
 			_flick_start_screen = get_viewport().get_mouse_position()
 		Mode.PEBBLE:
 			if not _spawn_pebble():
@@ -229,7 +231,7 @@ func _end_action() -> void:
 		Mode.FLICK:
 			_release_flick()
 		Mode.GRAB:
-			_release_grab()
+			_release_grab(true)
 	_mode = Mode.IDLE
 
 
@@ -444,6 +446,8 @@ func _physics_process(_delta: float) -> void:
 
 func _start_grab(body: RigidBody2D) -> void:
 	_grab_body = body
+	if body is PhysicsBox:
+		(body as PhysicsBox).cancel_throw()
 	_grab_saved_gravity = body.gravity_scale
 	_grab_saved_angular_damp = body.angular_damp
 	_grab_saved_damp_mode = body.angular_damp_mode
@@ -462,7 +466,7 @@ func _start_grab(body: RigidBody2D) -> void:
 
 
 ## Lets go of the held body. It keeps its current velocity (no extra impulse).
-func _release_grab() -> void:
+func _release_grab(player_released := false) -> void:
 	var body := _grab_body
 	_grab_body = null
 	if not is_instance_valid(body):
@@ -470,6 +474,8 @@ func _release_grab() -> void:
 	body.gravity_scale = _grab_saved_gravity
 	body.angular_damp = _grab_saved_angular_damp
 	body.angular_damp_mode = _grab_saved_damp_mode
+	if player_released and body is PhysicsBox:
+		(body as PhysicsBox).begin_throw(body.linear_velocity)
 	if get_parent() is PhysicsBody2D and not _pending_exceptions.has(body):
 		_pending_exceptions.append(body)
 	released.emit(body, body.linear_velocity)
@@ -538,6 +544,8 @@ func _release_flick() -> void:
 	var impulse := drag / flick_max_drag * flick_max_impulse
 	body.sleeping = false
 	body.apply_central_impulse(impulse)
+	if body is PhysicsBox:
+		(body as PhysicsBox).begin_throw(impulse / body.mass)
 	flicked.emit(body, impulse)
 
 
@@ -641,10 +649,9 @@ func _holder_exclude() -> Array[RID]:
 
 
 func _draw() -> void:
-	# Placeholder vane: arrow pointing along local +X.
-	draw_colored_polygon(PackedVector2Array([Vector2(28, 0), Vector2(14, -8), Vector2(14, 8)]), Color.WHITE)
-	draw_line(Vector2(-18, 0), Vector2(16, 0), Color.WHITE, 3.0)
-	draw_colored_polygon(PackedVector2Array([Vector2(-18, 0), Vector2(-26, -12), Vector2(-10, 0), Vector2(-26, 12)]), Color.LIGHT_GRAY)
+	# The weapon is visible in the character art. Keep the directional cue outside it.
+	if is_aiming or hint_direction != Vector2.ZERO:
+		draw_colored_polygon(PackedVector2Array([Vector2(48, 0), Vector2(40, -4), Vector2(40, 4)]), Color.WHITE)
 
 	if _mode == Mode.GUST or _flash_left > 0.0:
 		var alpha := 0.12 if _flash_left <= 0.0 else 0.45 * (_flash_left / FLASH_TIME) + 0.1

@@ -138,6 +138,7 @@ grab_ignore_gravity = false
 [node name="SmallLightBox" parent="Boxes" unique_id=1441894692 instance=ExtResource("4_box")]
 position = Vector2(240, 544)
 mass = 0.2
+throw_damage = 1
 size = Vector2(32, 32)
 color = Color(0.78, 0.62, 0.4, 1)
 
@@ -148,11 +149,7 @@ mass = 0.75
 [node name="BigHeavyBox" parent="Boxes" unique_id=1084615 instance=ExtResource("4_box")]
 position = Vector2(420, 520)
 mass = 2.0
+throw_damage = 3
 physics_material_override = SubResource("PhysicsMaterial_i3ynx")
 size = Vector2(80, 80)
 color = Color(0.45, 0.32, 0.22, 1)
-momentum_per_damage = null
-damage_min_speed = null
-max_damage = null
-hit_cooldown = null
-hit_margin = null

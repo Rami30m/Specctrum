@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/golem.gd" id="1_golem"]
+
+[sub_resource type="PhysicsMaterial" id="Material_stone"]
+friction = 0.0
+
+[sub_resource type="RectangleShape2D" id="Shape_body"]
+size = Vector2(56, 64)
+
+[sub_resource type="CircleShape2D" id="Shape_aggro"]
+radius = 260.0
+
+[sub_resource type="RectangleShape2D" id="Shape_melee"]
+size = Vector2(80, 60)
+
+[node name="Golem" type="RigidBody2D" groups=["pebble_immune"]]
+mass = 2.5
+physics_material_override = SubResource("Material_stone")
+lock_rotation = true
+can_sleep = false
+max_contacts_reported = 8
+script = ExtResource("1_golem")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape_body")
+
+[node name="StoneBody" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-27,-17, -15,-22, -13,-30, -5,-32, 9,-32, 15,-28, 16,-21, 25,-18, 28,-7, 25,10, 18,12, 17,30, 3,32, 1,16, -3,16, -7,32, -21,31, -19,12, -26,9, -28,2)
+color = Color(0.41, 0.45, 0.48, 1)
+
+[node name="Brow" type="Polygon2D" parent="StoneBody"]
+polygon = PackedVector2Array(-15,-21, -11,-29, 6,-31, 14,-27, 12,-22, 1,-23, -5,-21)
+color = Color(0.65, 0.68, 0.68, 1)
+
+[node name="Eyes" type="Line2D" parent="StoneBody"]
+points = PackedVector2Array(-9,-18, -1,-16, 9,-18)
+width = 2.5
+default_color = Color(1, 0.72, 0.32, 1)
+
+[node name="Shoulder" type="Polygon2D" parent="StoneBody"]
+polygon = PackedVector2Array(-27,-16, -16,-21, -8,-13, -14,-5, -26,-7)
+color = Color(0.55, 0.59, 0.61, 1)
+
+[node name="Crack" type="Line2D" parent="StoneBody"]
+points = PackedVector2Array(19,-13, 9,-3, 12,2, 5,10)
+width = 2.0
+default_color = Color(0.22, 0.25, 0.29, 1)
+
+[node name="AggroArea" type="Area2D" parent="."]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AggroArea"]
+shape = SubResource("Shape_aggro")
+
+[node name="AttackArea" type="Area2D" parent="."]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+shape = SubResource("Shape_melee")

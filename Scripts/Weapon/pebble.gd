@@ -126,7 +126,8 @@ func _try_hit_target(collider: Object) -> bool:
 		collider.call("on_pebble_hit", self)
 		hit = true
 	if collider.has_method("take_damage"):
-		collider.call("take_damage", damage)
+		if not (collider is Node and collider.is_in_group(&"pebble_immune")):
+			collider.call("take_damage", damage)
 		hit = true
 	if hit:
 		hit_target.emit(collider)

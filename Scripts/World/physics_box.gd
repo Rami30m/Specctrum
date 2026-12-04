@@ -11,9 +11,7 @@ extends RigidBody2D
 ##   Pebbles can NOT be pulled from it (only StaticBody2D / TileMapLayer give pebbles).
 ## - Enemies (anything with take_damage() not in group "player") are never pushed by
 ##   the box. A slightly bigger hitbox, swept along the box's motion, spots them just
-##   before contact; the box then ignores their collision, bounces off on its own and
-##   deals damage = floor(mass * speed toward the enemy / momentum_per_damage).
-##   Works for thrown, flicked and held boxes.
+##   before contact. It bounces off and deals its size tier's damage once per throw.
 ## - Players (CharacterBody2D in group "player") nudge the box when they walk into
 ##   it: an impulse on first touch, then a small force while they keep pushing.
 ##   move_and_slide() never pushes rigid bodies, so the box reads the player's
@@ -35,14 +33,9 @@ signal hit_enemy(enemy: Node2D, damage: int)
 @export_range(0.0, 1.0) var friction := 0.4
 
 @export_group("Damage")
-## Momentum (mass * speed) needed per point of damage.
-## Example with 500: mass 1 at 600 px/s = 1, at 1200 px/s = 2; mass 4 at 300 px/s = 2.
-@export var momentum_per_damage := 500.0
-## Below this speed toward the enemy there is no damage (box only bounces off).
-@export var damage_min_speed := 200.0
-@export var max_damage := 5
-## Seconds before the same enemy can be damaged again by this box.
-@export var hit_cooldown := 0.4
+@export_enum("Small:1", "Medium:2", "Large:3") var throw_damage: int = 2
+## Slower releases count as setting the box down.
+@export var min_throw_speed := 60.0
 ## Extra hitbox size around the box, so enemies are found just before they touch it.
 @export var hit_margin := 4.0
 
@@ -58,8 +51,7 @@ var _player_touching := false
 var _hit_shape: RectangleShape2D
 ## Enemies whose collision with this box is currently off. Restored once apart.
 var _ignored := {}
-## Enemy -> seconds left before it can be damaged again.
-var _cooldowns := {}
+var _thrown := false
 
 
 func _ready() -> void:
@@ -73,9 +65,19 @@ func _ready() -> void:
 	physics_material_override = mat
 	# Fast throws would otherwise tunnel through thin walls.
 	continuous_cd = RigidBody2D.CCD_MODE_CAST_SHAPE
+	max_contacts_reported = 4
+
+
+func begin_throw(launch_velocity: Vector2) -> void:
+	_thrown = launch_velocity.length() >= min_throw_speed
+
+
+func cancel_throw() -> void:
+	_thrown = false
 
 
 func apply_knockback(impulse: Vector2) -> void:
+	cancel_throw()
 	sleeping = false
 	apply_central_impulse(impulse)
 
@@ -97,13 +99,15 @@ func _apply_size() -> void:
 
 # --- Enemy hits ------------------------------------------------------------
 
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	# A box at rest loses the throw even if someone moves it again later.
+	if _thrown and state.get_contact_count() > 0 and state.linear_velocity.length() < min_throw_speed:
+		cancel_throw()
+
+
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint() or _hit_shape == null:
 		return
-	for enemy in _cooldowns.keys():
-		_cooldowns[enemy] -= delta
-		if _cooldowns[enemy] <= 0.0 or not is_instance_valid(enemy):
-			_cooldowns.erase(enemy)
 	_restore_separated()
 	_update_player_push()
 	# Sweep the hitbox along this frame's motion so fast throws cannot skip past.
@@ -126,14 +130,11 @@ func _hit(enemy: Node2D) -> void:
 		return
 	# Bounce off like a wall: flip the part of the velocity that points at the enemy.
 	linear_velocity -= n * closing * (1.0 + bounce)
-	if closing < damage_min_speed or _cooldowns.has(enemy):
+	if not _thrown:
 		return
-	var damage := mini(floori(mass * closing / momentum_per_damage), max_damage)
-	if damage <= 0:
-		return
-	_cooldowns[enemy] = hit_cooldown
-	enemy.call("take_damage", damage)
-	hit_enemy.emit(enemy, damage)
+	cancel_throw()
+	enemy.call("take_damage", throw_damage)
+	hit_enemy.emit(enemy, throw_damage)
 
 
 func _update_player_push() -> void:
@@ -155,6 +156,7 @@ func _update_player_push() -> void:
 		_player_touching = false
 		return
 	push_dir = push_dir.normalized()
+	cancel_throw()
 	sleeping = false
 	if not _player_touching:
 		apply_central_impulse(push_dir * player_push_impulse)
