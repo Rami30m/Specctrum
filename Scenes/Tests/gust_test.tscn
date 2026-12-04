@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bqtoppjpp2lfd"]
+
+[ext_resource type="Script" uid="uid://cmfck0eppwgqb" path="res://Scripts/Weapon/weathervane_weapon.gd" id="1_vane"]
+[ext_resource type="Script" uid="uid://8j67a8fsgxup" path="res://Scripts/Weapon/training_dummy.gd" id="2_dummy"]
+[ext_resource type="Script" uid="uid://bt74ekkp51qe6" path="res://Scripts/Tests/activate_stub.gd" id="3_stub"]
+
+[sub_resource type="WorldBoundaryShape2D" id="Shape_floor"]
+
+[sub_resource type="RectangleShape2D" id="Shape_dummy"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Shape_stub"]
+size = Vector2(40, 40)
+
+[node name="GustTest" type="Node2D" unique_id=1324782884]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1704237391]
+position = Vector2(0, 560)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1166311713]
+shape = SubResource("Shape_floor")
+
+[node name="Visual" type="Polygon2D" parent="Floor" unique_id=298121979]
+color = Color(0.25, 0.25, 0.3, 1)
+polygon = PackedVector2Array(0, 0, 1152, 0, 1152, 88, 0, 88)
+
+[node name="Weathervane" type="Node2D" parent="." unique_id=395090404]
+position = Vector2(300, 470)
+script = ExtResource("1_vane")
+
+[node name="Dummy" type="CharacterBody2D" parent="." unique_id=1146157681]
+position = Vector2(500, 528)
+script = ExtResource("2_dummy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dummy" unique_id=2035551843]
+shape = SubResource("Shape_dummy")
+
+[node name="Visual" type="Polygon2D" parent="Dummy" unique_id=722395295]
+color = Color(0.85, 0.55, 0.3, 1)
+polygon = PackedVector2Array(-16, -32, 16, -32, 16, 32, -16, 32)
+
+[node name="VortexSwitchStub" type="Area2D" parent="." unique_id=561313168]
+position = Vector2(400, 330)
+script = ExtResource("3_stub")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VortexSwitchStub" unique_id=637109661]
+shape = SubResource("Shape_stub")
+
+[node name="Visual" type="Polygon2D" parent="VortexSwitchStub" unique_id=1408253714]
+color = Color(0.6, 0.6, 0.7, 1)
+polygon = PackedVector2Array(-20, -20, 20, -20, 20, 20, -20, 20)

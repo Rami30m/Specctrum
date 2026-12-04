@@ -10,10 +10,23 @@ var zone_bonuses: Dictionary = {}
 
 
 func _physics_process(delta: float) -> void:
+<<<<<<< HEAD
 	var direction := Input.get_axis("ui_left", "ui_right")
 
 	if is_zero_approx(direction):
 		velocity.x = move_toward(velocity.x, 0.0, deceleration * delta)
+=======
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	if Input.is_action_just_pressed("Jump") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	var direction := Input.get_axis("MoveLeft", "MoveRight")
+
+	if direction:
+		velocity.x = direction * SPEED
+>>>>>>> 5c86d4dc6165eaffd18a89561ca8324dd1d77f2e
 	else:
 		var bonus := 0.0
 		for zone_bonus in zone_bonuses.values():

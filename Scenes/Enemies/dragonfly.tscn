@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cja84qq67pm42"]
+
+[ext_resource type="Script" uid="uid://dn2jrfk8omk7j" path="res://Scripts/Enemies/dragonfly.gd" id="1_dragonfly"]
+
+[sub_resource type="RectangleShape2D" id="Shape_body"]
+size = Vector2(44, 18)
+
+[sub_resource type="CircleShape2D" id="Shape_aggro"]
+radius = 260.0
+
+[node name="Dragonfly" type="RigidBody2D" unique_id=2063202092]
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+max_contacts_reported = 8
+linear_damp_mode = 1
+linear_damp = 0.6
+script = ExtResource("1_dragonfly")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=588803584]
+shape = SubResource("Shape_body")
+
+[node name="GreyBox" type="Polygon2D" parent="." unique_id=243734529]
+color = Color(0.55, 0.55, 0.55, 1)
+polygon = PackedVector2Array(-22, -9, 22, -9, 22, 9, -22, 9)
+
+[node name="AggroArea" type="Area2D" parent="." unique_id=1862947498]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AggroArea" unique_id=1587357131]
+shape = SubResource("Shape_aggro")
