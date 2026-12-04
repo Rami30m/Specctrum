@@ -38,7 +38,7 @@ scale = Vector2(0.46, 0.46)
 sprite_frames = ExtResource("7_idle")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.12802495
+frame_progress = 0.051410858
 script = ExtResource("8_sprite")
 
 [node name="SquareCollision" type="CollisionShape2D" parent="." unique_id=339032176]
@@ -58,7 +58,6 @@ drag_bottom_margin = 0.1
 [node name="Weathervane" type="Node2D" parent="." unique_id=1631294661]
 script = ExtResource("2_xpcdj")
 hold_follow_speed = 100.0
-trajectory_length = 300.0
 rigid_control = 1
 grab_deadzone = 50.0
 grab_max_force = 1000.0
