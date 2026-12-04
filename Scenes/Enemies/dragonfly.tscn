@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cja84qq67pm42"]
 
 [ext_resource type="Script" uid="uid://dn2jrfk8omk7j" path="res://Scripts/Enemies/dragonfly.gd" id="1_dragonfly"]
+[ext_resource type="SpriteFrames" path="res://Scenes/Enemies/dragonfly_animations.tres" id="2_animations"]
 
 [sub_resource type="RectangleShape2D" id="Shape_body"]
 size = Vector2(44, 18)
@@ -21,9 +22,14 @@ script = ExtResource("1_dragonfly")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=588803584]
 shape = SubResource("Shape_body")
 
-[node name="GreyBox" type="Polygon2D" parent="." unique_id=243734529]
-color = Color(0.55, 0.55, 0.55, 1)
-polygon = PackedVector2Array(-22, -9, 22, -9, 22, 9, -22, 9)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=243734529]
+light_mask = 3
+visibility_layer = 3
+position = Vector2(0, -5)
+scale = Vector2(0.27, 0.27)
+sprite_frames = ExtResource("2_animations")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="AggroArea" type="Area2D" parent="." unique_id=1862947498]
 collision_layer = 0

@@ -24,6 +24,7 @@ const BYPASS_SPEED := 180.0
 @onready var health := max_health
 @onready var _home := global_position
 @onready var _aggro: Area2D = $AggroArea
+@onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var _phase := Phase.WANDER
 var _time_left := 0.0
@@ -31,6 +32,17 @@ var _wander_target := Vector2.ZERO
 var _ram_direction := Vector2.RIGHT
 var _bypass_target := Vector2.ZERO
 var _obstacle_hit := KinematicCollision2D.new()
+
+
+func _physics_process(_delta: float) -> void:
+	var animation := &"attack" if _phase == Phase.RAM else &"idle"
+	if _sprite.animation != animation:
+		_sprite.play(animation)
+	if _phase == Phase.RAM:
+		if not is_zero_approx(_ram_direction.x):
+			_sprite.flip_h = _ram_direction.x < 0.0
+	elif absf(linear_velocity.x) > 1.0:
+		_sprite.flip_h = linear_velocity.x < 0.0
 
 
 func apply_knockback(impulse: Vector2) -> void:
