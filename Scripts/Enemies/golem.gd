@@ -2,6 +2,8 @@ extends RigidBody2D
 
 signal health_changed(current: int, maximum: int)
 
+const EnemyKnockback := preload("res://Scripts/Enemies/enemy_knockback.gd")
+
 @export_range(1, 100) var max_health := 5
 @export var walk_speed := 48.0
 @export var walk_acceleration := 210.0
@@ -42,6 +44,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 			direction = 0.0
 			if _attack_cooldown <= 0.0:
 				_attack_cooldown = attack_interval
+				EnemyKnockback.push_away(target, x, _patrol_direction)
 				target.take_damage(melee_damage)
 		else:
 			direction = signf(target.global_position.x - x)
@@ -69,9 +72,13 @@ func on_gust_hit(impulse: Vector2, damage: int) -> void:
 	take_damage(damage)
 
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int, from_player := true) -> void:
 	if amount <= 0 or health == 0:
 		return
+	if from_player:
+		var target := _player_in(_melee)
+		if target != null:
+			EnemyKnockback.push_away(target, global_position.x, _patrol_direction)
 	health = maxi(0, health - amount)
 	health_changed.emit(health, max_health)
 	if health == 0:
@@ -79,7 +86,7 @@ func take_damage(amount: int) -> void:
 
 
 func die() -> void:
-	take_damage(health)
+	take_damage(health, false)
 
 
 func _draw() -> void:
