@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://cug1s38gxxe0a"]
+[gd_scene format=4 uid="uid://cfjmhqe81v757"]
 
 [ext_resource type="Texture2D" uid="uid://bsq5kxqqpq1kp" path="res://Assets/Resources/BasicLightGradient.tres" id="1_kri6y"]
 [ext_resource type="Material" uid="uid://cmbcfxlkxxnwq" path="res://addons/TileMapDual/ghost_material.tres" id="2_4d3fe"]
@@ -453,11 +453,13 @@ explosiveness = 0.13
 process_material = SubResource("ParticleProcessMaterial_sri71")
 
 [node name="Lights5" type="PointLight2D" parent="." unique_id=1981748155]
+light_mask = 2
+visibility_layer = 0
 position = Vector2(1440, -224.00002)
 rotation = -2.107528
 scale = Vector2(2.5, 2.5)
 color = Color(0.844638, 0.5308914, 0.24911416, 1)
-shadow_enabled = true
+energy = 16.0
 shadow_color = Color(0, 0, 0, 1)
 texture = SubResource("GradientTexture2D_n5ptj")
 
