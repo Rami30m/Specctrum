@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://c017jgmgnx68u"]
 
 [ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://Scenes/Player/player.tscn" id="1_player"]
-[ext_resource type="Script" uid="uid://cmfck0eppwgqb" path="res://Scripts/Weapon/weathervane_weapon.gd" id="2_weapon"]
 [ext_resource type="PackedScene" path="res://Scenes/World/wind_vane.tscn" id="3_vane"]
 [ext_resource type="Script" uid="uid://c7u0p36rq2utb" path="res://Scripts/Tests/wind_tunnel_test.gd" id="4_test"]
 
@@ -85,9 +84,12 @@ duration = 6.0
 [node name="Player" parent="." unique_id=761662230 instance=ExtResource("1_player")]
 position = Vector2(144, 367)
 
-[node name="Weathervane" type="Node2D" parent="Player" unique_id=1026605249]
-script = ExtResource("2_weapon")
+[node name="Weathervane" parent="Player" index="5"]
+position = Vector2(0, 0)
 turn_speed = 100.0
+hold_follow_speed = 14.0
+trajectory_length = 900.0
+rigid_control = 0
 
 [node name="DeathZone" type="Area2D" parent="." unique_id=1422252642]
 position = Vector2(0, 665)
@@ -106,3 +108,5 @@ theme_override_constants/outline_size = 4
 text = "Направь порыв на стрелку флюгера (ПКМ) и войди в поток."
 
 [connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]
+
+[editable path="Player"]

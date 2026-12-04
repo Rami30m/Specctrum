@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://Scripts/Tests/enemy_test.gd" id="1_test"]
 [ext_resource type="PackedScene" path="res://Scenes/Player/player.tscn" id="2_player"]
-[ext_resource type="Script" path="res://Scripts/Weapon/weathervane_weapon.gd" id="3_weapon"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/golem.tscn" id="4_golem"]
 [ext_resource type="PackedScene" path="res://Scenes/World/physics_box.tscn" id="5_box"]
 
@@ -54,9 +53,13 @@ position = Vector2(330, 395)
 [node name="Camera2D" parent="Player" index="4"]
 zoom = Vector2(1.5, 1.5)
 
-[node name="Weathervane" type="Node2D" parent="Player"]
-script = ExtResource("3_weapon")
-rigid_control = 1
+[node name="Weathervane" parent="Player" index="5"]
+position = Vector2(0, 0)
+hold_follow_speed = 14.0
+trajectory_length = 900.0
+grab_deadzone = 24.0
+grab_max_force = 6000.0
+grab_ignore_gravity = true
 
 [node name="SmallBox" parent="." instance=ExtResource("5_box")]
 position = Vector2(410, 411)

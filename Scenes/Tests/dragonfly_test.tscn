@@ -3,7 +3,6 @@
 [ext_resource type="Script" path="res://Scripts/Tests/enemy_test.gd" id="1_arena"]
 [ext_resource type="PackedScene" path="res://Scenes/Player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/dragonfly.tscn" id="3_dragonfly"]
-[ext_resource type="Script" path="res://Scripts/Weapon/weathervane_weapon.gd" id="4_vane"]
 
 [sub_resource type="RectangleShape2D" id="Shape_wall"]
 size = Vector2(20, 120)
@@ -93,9 +92,12 @@ shape = SubResource("Shape_death")
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(336, 362)
 
-[node name="Weathervane" type="Node2D" parent="Player"]
-script = ExtResource("4_vane")
+[node name="Weathervane" parent="Player" index="5"]
+position = Vector2(0, 0)
 turn_speed = 100.0
+hold_follow_speed = 14.0
+trajectory_length = 900.0
+rigid_control = 0
 
 [node name="Dragonfly" parent="." instance=ExtResource("3_dragonfly")]
 position = Vector2(842, 320)
@@ -115,3 +117,5 @@ mouse_filter = 2
 theme_override_constants/outline_size = 4
 
 [connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]
+
+[editable path="Player"]
