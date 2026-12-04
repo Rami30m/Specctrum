@@ -10,8 +10,19 @@
 size = Vector2(32, 64)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7yq8d"]
-radius = 32.0
-height = 129.37
+radius = 15.0
+height = 62.0
+
+[sub_resource type="Gradient" id="Gradient_57lp3"]
+offsets = PackedFloat32Array(0.024096385, 0.45747125, 0.73103446)
+colors = PackedColorArray(1, 1, 1, 1, 0.1584155, 0.1584155, 0.1584155, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_htcer"]
+gradient = SubResource("Gradient_57lp3")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
 
 [node name="Player" type="CharacterBody2D" unique_id=1554694858 groups=["player"]]
 script = ExtResource("1_uvnfx")
@@ -20,20 +31,22 @@ script = ExtResource("1_uvnfx")
 script = ExtResource("2_a3d8c")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2093814427]
+light_mask = 3
+visibility_layer = 3
 position = Vector2(0, -10)
 scale = Vector2(0.46, 0.46)
 sprite_frames = ExtResource("7_animations")
 animation = &"idle"
 autoplay = "idle"
+frame_progress = 0.12802495
 script = ExtResource("8_sprite")
 
 [node name="SquareCollision" type="CollisionShape2D" parent="." unique_id=339032176]
+visible = false
 shape = SubResource("RectangleShape2D_7yq8d")
 
 [node name="SphereCollision" type="CollisionShape2D" parent="." unique_id=754142892]
-visible = false
 shape = SubResource("CapsuleShape2D_7yq8d")
-disabled = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=747324586]
 position_smoothing_speed = 20.0
@@ -43,7 +56,6 @@ drag_right_margin = 0.1
 drag_bottom_margin = 0.1
 
 [node name="Weathervane" type="Node2D" parent="." unique_id=1631294661]
-position = Vector2(27, 0)
 script = ExtResource("2_xpcdj")
 hold_follow_speed = 100.0
 trajectory_length = 300.0
@@ -51,3 +63,25 @@ rigid_control = 1
 grab_deadzone = 50.0
 grab_max_force = 1000.0
 grab_ignore_gravity = false
+
+[node name="NormalLight" type="PointLight2D" parent="." unique_id=508054489]
+light_mask = 0
+visibility_layer = 0
+rotation = -2.107528
+scale = Vector2(2.5, 2.5)
+energy = 1.19
+range_item_cull_mask = 2
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 1)
+shadow_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_htcer")
+
+[node name="Lights" type="PointLight2D" parent="." unique_id=1461728749]
+visible = false
+position = Vector2(26, -16)
+rotation = -2.107528
+scale = Vector2(2.5, 2.5)
+energy = 0.3
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 1)
+texture = SubResource("GradientTexture2D_htcer")

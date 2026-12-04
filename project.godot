@@ -34,6 +34,11 @@ folder_colors={
 "res://Scripts/": "green"
 }
 
+[global_group]
+
+polished=""
+player=""
+
 [input]
 
 a={
