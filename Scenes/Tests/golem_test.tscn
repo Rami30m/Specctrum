@@ -1,8 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://buu0efkqci42r"]
 
-[ext_resource type="Script" path="res://Scripts/Tests/enemy_test.gd" id="1_test"]
-[ext_resource type="PackedScene" path="res://Scenes/Player/player.tscn" id="2_player"]
+[ext_resource type="Script" uid="uid://bsql75qs5esox" path="res://Scripts/Tests/enemy_test.gd" id="1_test"]
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://Scenes/Player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/golem.tscn" id="4_golem"]
+[ext_resource type="PackedScene" path="res://Scenes/World/teleporter.tscn" id="5_7jp20"]
 [ext_resource type="PackedScene" path="res://Scenes/World/physics_box.tscn" id="5_box"]
 
 [sub_resource type="RectangleShape2D" id="Shape_island"]
@@ -10,91 +11,93 @@ size = Vector2(1000, 64)
 
 [sub_resource type="WorldBoundaryShape2D" id="Shape_death"]
 
-[node name="GolemTest" type="Node2D"]
+[node name="GolemTest" type="Node2D" unique_id=935922740]
 script = ExtResource("1_test")
 enemy_path = NodePath("Golem")
 enemy_name = "Голем"
 
-[node name="Background" type="CanvasLayer" parent="."]
+[node name="Background" type="CanvasLayer" parent="." unique_id=861021864]
 layer = -1
 
-[node name="Backdrop" type="ColorRect" parent="Background"]
+[node name="Backdrop" type="ColorRect" parent="Background" unique_id=2028114566]
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.15, 0.18, 0.22, 1)
 
-[node name="Island" type="StaticBody2D" parent="."]
+[node name="Island" type="StaticBody2D" parent="." unique_id=374013711]
 position = Vector2(520, 460)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Island"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Island" unique_id=353361216]
 shape = SubResource("Shape_island")
 
-[node name="Stone" type="Polygon2D" parent="Island"]
-polygon = PackedVector2Array(-500,-32, 500,-32, 500,32, -500,32)
+[node name="Stone" type="Polygon2D" parent="Island" unique_id=285003852]
 color = Color(0.26, 0.29, 0.33, 1)
+polygon = PackedVector2Array(-500, -32, 500, -32, 500, 32, -500, 32)
 
-[node name="Surface" type="Line2D" parent="Island"]
-points = PackedVector2Array(-500,-32, 500,-32)
+[node name="Surface" type="Line2D" parent="Island" unique_id=1155019002]
+points = PackedVector2Array(-500, -32, 500, -32)
 width = 3.0
 default_color = Color(0.56, 0.61, 0.62, 1)
 
-[node name="DeathZone" type="Area2D" parent="."]
+[node name="DeathZone" type="Area2D" parent="." unique_id=914388300]
 position = Vector2(0, 610)
 collision_layer = 0
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone" unique_id=466606051]
 shape = SubResource("Shape_death")
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
+[node name="Player" parent="." unique_id=1650922660 instance=ExtResource("2_player")]
 position = Vector2(330, 395)
 
-[node name="Camera2D" parent="Player" index="4"]
+[node name="Camera2D" parent="Player" index="4" unique_id=747324586]
 zoom = Vector2(1.5, 1.5)
 
-[node name="Weathervane" parent="Player" index="5"]
-position = Vector2(0, 0)
-hold_follow_speed = 14.0
-trajectory_length = 900.0
+[node name="Weathervane" parent="Player" index="5" unique_id=1631294661]
 grab_deadzone = 24.0
 grab_max_force = 6000.0
 grab_ignore_gravity = true
 
-[node name="SmallBox" parent="." instance=ExtResource("5_box")]
+[node name="SmallBox" parent="." unique_id=1383270553 instance=ExtResource("5_box")]
 position = Vector2(410, 411)
-size = Vector2(32, 32)
 mass = 0.2
-throw_damage = 1
+size = Vector2(32, 32)
 color = Color(0.77, 0.62, 0.43, 1)
+throw_damage = 1
 
-[node name="MediumBox" parent="." instance=ExtResource("5_box")]
+[node name="MediumBox" parent="." unique_id=236803972 instance=ExtResource("5_box")]
 position = Vector2(256, 403)
 mass = 0.75
 
-[node name="LargeBox" parent="." instance=ExtResource("5_box")]
+[node name="LargeBox" parent="." unique_id=400398843 instance=ExtResource("5_box")]
 position = Vector2(152, 387)
-size = Vector2(80, 80)
 mass = 2.0
-throw_damage = 3
+size = Vector2(80, 80)
 color = Color(0.49, 0.35, 0.25, 1)
+throw_damage = 3
 
-[node name="Golem" parent="." instance=ExtResource("4_golem")]
+[node name="Golem" parent="." unique_id=1833642077 instance=ExtResource("4_golem")]
 position = Vector2(633, 395)
 
-[node name="DevHUD" type="CanvasLayer" parent="."]
+[node name="DevHUD" type="CanvasLayer" parent="." unique_id=899059848]
 
-[node name="PlayerHP" type="Label" parent="DevHUD"]
+[node name="PlayerHP" type="Label" parent="DevHUD" unique_id=1940529489]
 offset_left = 20.0
 offset_top = 12.0
-mouse_filter = 2
 theme_override_constants/outline_size = 4
 
-[node name="EnemyHP" type="Label" parent="DevHUD"]
+[node name="EnemyHP" type="Label" parent="DevHUD" unique_id=2015432262]
 offset_left = 20.0
 offset_top = 40.0
-mouse_filter = 2
 theme_override_constants/outline_size = 4
+
+[node name="Teleporter" parent="." unique_id=320621029 instance=ExtResource("5_7jp20")]
+position = Vector2(75, 375)
+portal_id = &"d"
+target_scene = "uid://cfjmhqe81v757"
+target_portal_id = &"c"
 
 [connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]
 

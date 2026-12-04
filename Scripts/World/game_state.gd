@@ -1,0 +1,73 @@
+extends Node
+## Autoload "GameState". In memory only: resets when the game closes.
+## Carries player health between scenes and remembers the last checkpoint.
+## Hooks the Player from outside, so Player.gd needs no changes.
+
+signal checkpoint_changed
+## For UI. Emitted when a player spawns and whenever its health changes.
+signal player_health_changed(current: int, maximum: int)
+
+## -1 = nothing carried over; the player keeps its default (max_health).
+## Teleporting keeps this value. Only death resets it (respawn at full health).
+var health := -1
+## Last checkpoint touched, in any scene. Empty = none yet.
+var checkpoint_scene := ""
+var checkpoint_id: StringName = &""
+
+
+func _ready() -> void:
+	get_tree().node_added.connect(_on_node_added)
+	# The first scene enters the tree before autoloads are ready, so node_added missed it.
+	for node in get_tree().get_nodes_in_group(&"player"):
+		_on_node_added(node)
+
+
+func set_checkpoint(scene_path: String, id: StringName) -> void:
+	checkpoint_scene = scene_path
+	checkpoint_id = id
+	checkpoint_changed.emit()
+
+
+func is_checkpoint(scene_path: String, id: StringName) -> bool:
+	return checkpoint_scene == scene_path and checkpoint_id == id
+
+
+func find_player() -> Player:
+	for node in get_tree().get_nodes_in_group(&"player"):
+		if node is Player:
+			return node
+	return null
+
+
+func current_scene_path() -> String:
+	var scene := get_tree().current_scene
+	return scene.scene_file_path if scene else ""
+
+
+func _on_node_added(node: Node) -> void:
+	if node is Player and not node.is_node_ready():
+		node.ready.connect(_hook_player.bind(node), CONNECT_ONE_SHOT)
+
+
+# Runs right after Player._ready (which resets health to max_health) and before
+# the parent scene's _ready, so scene scripts already see the carried-over health.
+func _hook_player(player: Player) -> void:
+	if health > 0:
+		# Set directly: emitting health_changed would play the get-hit animation.
+		player.health = mini(health, player.max_health)
+	player.health_changed.connect(_on_player_health_changed)
+	player.died.connect(_on_player_died)
+	player_health_changed.emit(player.health, player.max_health)
+
+
+func _on_player_health_changed(current: int, maximum: int) -> void:
+	health = current
+	player_health_changed.emit(current, maximum)
+
+
+func _on_player_died() -> void:
+	health = -1  # Respawn at full health.
+	if checkpoint_scene.is_empty():
+		TeleportManager.travel(current_scene_path(), &"")
+	else:
+		TeleportManager.travel(checkpoint_scene, checkpoint_id)
