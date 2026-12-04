@@ -459,7 +459,6 @@ position = Vector2(1440, -224.00002)
 rotation = -2.107528
 scale = Vector2(2.5, 2.5)
 color = Color(0.844638, 0.5308914, 0.24911416, 1)
-energy = 16.0
 shadow_color = Color(0, 0, 0, 1)
 texture = SubResource("GradientTexture2D_n5ptj")
 
@@ -530,5 +529,5 @@ scale = Vector2(5, 5)
 texture = SubResource("CanvasTexture_8h4de")
 
 [node name="Player" parent="." unique_id=1554694858 instance=ExtResource("5_jcebb")]
-position = Vector2(255.99994, -640)
+position = Vector2(130, -453)
 scale = Vector2(0.99999994, 0.99999994)
