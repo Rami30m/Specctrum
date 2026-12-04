@@ -3,26 +3,27 @@
 [ext_resource type="Script" uid="uid://c8fts1dpfkj2b" path="res://Scripts/World/door.gd" id="1_s0flh"]
 
 [sub_resource type="Gradient" id="Gradient_s0flh"]
-offsets = PackedFloat32Array(0.556, 1)
+offsets = PackedFloat32Array(0.416, 0.52, 0.744, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.33122015, 0.33122015, 0.33122015, 1, 0.3565217, 0.3565217, 0.3565217, 1, 1, 1, 1, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_5uwve"]
+frequency = 0.1565
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5uwve"]
+width = 64
+height = 128
 noise = SubResource("FastNoiseLite_5uwve")
 color_ramp = SubResource("Gradient_s0flh")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(34, 86.66667)
+size = Vector2(64, 128)
 
 [node name="Door" type="StaticBody2D" unique_id=1626747489]
 collision_mask = 0
 script = ExtResource("1_s0flh")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1640586429]
-scale = Vector2(0.1, 0.256)
 texture = SubResource("NoiseTexture2D_5uwve")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=556402307]
-position = Vector2(0.49999952, 0)
-scale = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_xrivr")
