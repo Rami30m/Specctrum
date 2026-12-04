@@ -48,9 +48,9 @@ signal hit_enemy(enemy: Node2D, damage: int)
 
 @export_group("Player Push")
 ## Impulse when a player first bumps into the box. Heavier boxes move less.
-@export var player_push_impulse := 120.0
+@export var player_push_impulse := 5
 ## Force each physics frame while the player keeps walking into it. 0 = off.
-@export var player_push_force := 400.0
+@export var player_push_force := 3
 ## Ignore pushes from above/below (standing on the box or hitting it from under).
 @export var player_push_sideways_only := true
 

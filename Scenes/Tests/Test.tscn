@@ -140,26 +140,10 @@ position = Vector2(240, 544)
 mass = 0.2
 size = Vector2(32, 32)
 color = Color(0.78, 0.62, 0.4, 1)
-momentum_per_damage = null
-damage_min_speed = null
-max_damage = null
-hit_cooldown = null
-hit_margin = null
-player_push_impulse = null
-player_push_force = null
-player_push_sideways_only = null
 
 [node name="MediumBox" parent="Boxes" unique_id=199563003 instance=ExtResource("4_box")]
 position = Vector2(320, 536)
 mass = 0.75
-momentum_per_damage = null
-damage_min_speed = null
-max_damage = null
-hit_cooldown = null
-hit_margin = null
-player_push_impulse = null
-player_push_force = null
-player_push_sideways_only = null
 
 [node name="BigHeavyBox" parent="Boxes" unique_id=1084615 instance=ExtResource("4_box")]
 position = Vector2(420, 520)
@@ -172,6 +156,3 @@ damage_min_speed = null
 max_damage = null
 hit_cooldown = null
 hit_margin = null
-player_push_impulse = null
-player_push_force = null
-player_push_sideways_only = null
