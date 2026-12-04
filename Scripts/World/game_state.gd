@@ -4,6 +4,8 @@ extends Node
 ## Hooks the Player from outside, so Player.gd needs no changes.
 
 signal checkpoint_changed
+## For UI. Emitted only when the player walks into a Checkpoint (not on teleport arrival or respawn).
+signal checkpoint_reached
 ## For UI. Emitted when a player spawns and whenever its health changes.
 signal player_health_changed(current: int, maximum: int)
 
@@ -18,8 +20,13 @@ var checkpoint_id: StringName = &""
 func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
 	# The first scene enters the tree before autoloads are ready, so node_added missed it.
-	for node in get_tree().get_nodes_in_group(&"player"):
-		_on_node_added(node)
+	_scan(get_tree().root)
+
+
+func _scan(node: Node) -> void:
+	_on_node_added(node)
+	for child in node.get_children():
+		_scan(child)
 
 
 func set_checkpoint(scene_path: String, id: StringName) -> void:
@@ -47,6 +54,18 @@ func current_scene_path() -> String:
 func _on_node_added(node: Node) -> void:
 	if node is Player and not node.is_node_ready():
 		node.ready.connect(_hook_player.bind(node), CONNECT_ONE_SHOT)
+	elif EnemyHealthBar.should_attach(node):
+		# Deferred: can't add children while the enemy is still entering the tree.
+		_attach_enemy_bar.call_deferred(node)
+
+
+func _attach_enemy_bar(enemy: Node) -> void:
+	if not is_instance_valid(enemy) or not enemy.is_inside_tree() \
+			or not EnemyHealthBar.should_attach(enemy):
+		return
+	var bar := EnemyHealthBar.new()
+	bar.name = "HealthBar"
+	enemy.add_child(bar)
 
 
 # Runs right after Player._ready (which resets health to max_health) and before

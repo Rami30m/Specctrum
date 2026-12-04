@@ -51,6 +51,7 @@ func on_player_arrived(_player: Player) -> void:
 func _on_body_entered(body: Node) -> void:
 	if body is Player and not _active:
 		GameState.set_checkpoint(GameState.current_scene_path(), checkpoint_id)
+		GameState.checkpoint_reached.emit()
 
 
 func _refresh() -> void:
