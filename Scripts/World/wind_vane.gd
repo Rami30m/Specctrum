@@ -53,13 +53,8 @@ func _on_body_entered(body: Node2D) -> void:
 	var movement := body.get_node_or_null("MovementComponent") as MovementComponent
 	if movement == null:
 		return
-	var wind := MovementSource.new()
+	var wind := WindTunnelMotion.new()
 	wind.id = _source_id()
-	wind.channel = MoveChannel.EXTERNAL
-	# Suspend gravity while carried and clear stored falling speed before release.
-	wind.priority = 1
-	wind.blocks = MoveChannel.VERTICAL
-	wind.nullifyes = MoveChannel.VERTICAL
 	wind.velocity = global_transform.x.normalized() * wind_speed
 	movement.add_source(wind)
 	_riders[body] = movement

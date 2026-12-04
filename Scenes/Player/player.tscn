@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://blljp1ysoawb4" path="res://Scripts/Player/Player.gd" id="1_uvnfx"]
 [ext_resource type="Script" uid="uid://cns8ws4ect2gd" path="res://Scripts/Player/MovementComponent.gd" id="2_a3d8c"]
 [ext_resource type="Script" uid="uid://cmfck0eppwgqb" path="res://Scripts/Weapon/weathervane_weapon.gd" id="2_xpcdj"]
-[ext_resource type="SpriteFrames" path="res://Scenes/Player/player_idle.tres" id="7_idle"]
+[ext_resource type="SpriteFrames" path="res://Scenes/Player/player_animations.tres" id="7_animations"]
 [ext_resource type="Script" path="res://Scenes/Player/player_sprite.gd" id="8_sprite"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7yq8d"]
@@ -22,7 +22,7 @@ script = ExtResource("2_a3d8c")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2093814427]
 position = Vector2(0, -10)
 scale = Vector2(0.46, 0.46)
-sprite_frames = ExtResource("7_idle")
+sprite_frames = ExtResource("7_animations")
 animation = &"idle"
 autoplay = "idle"
 script = ExtResource("8_sprite")
