@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://bh1iebg6ky4hl"]
 
 [ext_resource type="Script" uid="uid://8j67a8fsgxup" path="res://Scripts/Weapon/training_dummy.gd" id="1_4dwok"]
+[ext_resource type="PackedScene" uid="uid://xwc6hm5qp4h4" path="res://Scenes/World/door.tscn" id="2_1nhoc"]
 [ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://Scenes/Player/player.tscn" id="2_i3ynx"]
 [ext_resource type="Script" uid="uid://cmfck0eppwgqb" path="res://Scripts/Weapon/weathervane_weapon.gd" id="3_1nhoc"]
+[ext_resource type="PackedScene" uid="uid://ctjar18s5vgpa" path="res://Scenes/World/button.tscn" id="3_h1sub"]
+[ext_resource type="PackedScene" path="res://Scenes/World/physics_box.tscn" id="4_box"]
 
 [sub_resource type="RectangleShape2D" id="Shape_crystal"]
 size = Vector2(60, 40)
@@ -23,6 +26,8 @@ size = Vector2(1152, 40)
 
 [sub_resource type="RectangleShape2D" id="Shape_pillar"]
 size = Vector2(40, 260)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_i3ynx"]
 
 [node name="PebbleTest" type="Node2D" unique_id=1131989501]
 
@@ -65,7 +70,8 @@ polygon = PackedVector2Array(-16, -32, 16, -32, 16, 32, -16, 32)
 [node name="World" type="Node" parent="." unique_id=850484399]
 
 [node name="Floor" type="StaticBody2D" parent="World" unique_id=1146571327]
-position = Vector2(0, 560)
+position = Vector2(-741.99994, 560)
+scale = Vector2(1.6470369, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Floor" unique_id=1382840572]
 shape = SubResource("Shape_floor")
@@ -75,12 +81,23 @@ color = Color(0.25, 0.25, 0.3, 1)
 polygon = PackedVector2Array(0, 0, 1152, 0, 1152, 88, 0, 88)
 
 [node name="LeftWall" type="StaticBody2D" parent="World" unique_id=409852042]
-position = Vector2(20, 300)
+position = Vector2(-721, 300)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall" unique_id=125739526]
 shape = SubResource("Shape_wall")
 
 [node name="Visual" type="Polygon2D" parent="World/LeftWall" unique_id=1700737332]
+color = Color(0.35, 0.35, 0.4, 1)
+polygon = PackedVector2Array(-20, -300, 20, -300, 20, 300, -20, 300)
+
+[node name="LeftWall2" type="StaticBody2D" parent="World" unique_id=1594755375]
+position = Vector2(-198.99998, 208)
+scale = Vector2(1.2308644, 0.5712563)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall2" unique_id=759868765]
+shape = SubResource("Shape_wall")
+
+[node name="Visual" type="Polygon2D" parent="World/LeftWall2" unique_id=599670700]
 color = Color(0.35, 0.35, 0.4, 1)
 polygon = PackedVector2Array(-20, -300, 20, -300, 20, 300, -20, 300)
 
@@ -96,6 +113,7 @@ polygon = PackedVector2Array(-20, -300, 20, -300, 20, 300, -20, 300)
 
 [node name="Ceiling" type="StaticBody2D" parent="World" unique_id=975707409]
 position = Vector2(576, 20)
+scale = Vector2(2.2799988, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ceiling" unique_id=1651758298]
 shape = SubResource("Shape_ceiling")
@@ -114,9 +132,64 @@ shape = SubResource("Shape_pillar")
 color = Color(0.35, 0.35, 0.4, 1)
 polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
 
+[node name="Pillar2" type="StaticBody2D" parent="World" unique_id=515077348]
+position = Vector2(-144, 184)
+rotation = 1.5617987
+scale = Vector2(0.88767946, 0.48421085)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Pillar2" unique_id=1438766940]
+shape = SubResource("Shape_pillar")
+
+[node name="Visual" type="Polygon2D" parent="World/Pillar2" unique_id=1033104562]
+color = Color(0.35, 0.35, 0.4, 1)
+polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
+
+[node name="Door" parent="World" unique_id=1626747489 node_paths=PackedStringArray("buttons") instance=ExtResource("2_1nhoc")]
+z_index = -1
+position = Vector2(-200, 472)
+scale = Vector2(0.91405344, 1.450738)
+buttons = [NodePath("../Button"), NodePath("../Button2")]
+
+[node name="Button" parent="World" unique_id=117814242 instance=ExtResource("3_h1sub")]
+z_index = -1
+position = Vector2(-156, 300.00003)
+scale = Vector2(0.26604488, 0.40263158)
+collision_layer = 1
+mode = 1
+
+[node name="Button2" parent="World" unique_id=1204861504 instance=ExtResource("3_h1sub")]
+z_index = -1
+position = Vector2(-156, 142.00002)
+scale = Vector2(0.26604488, 0.40263158)
+collision_layer = 1
+
 [node name="Player" parent="." unique_id=1554694858 instance=ExtResource("2_i3ynx")]
-position = Vector2(668, 488)
+position = Vector2(-16, 488)
 
 [node name="Weathervane" type="Node2D" parent="Player" unique_id=1267833158]
 script = ExtResource("3_1nhoc")
-turn_speed = 100.0
+hold_follow_speed = 100.0
+trajectory_length = 300.0
+rigid_control = 1
+grab_deadzone = 50.0
+grab_max_force = 1000.0
+grab_ignore_gravity = false
+
+[node name="Boxes" type="Node" parent="." unique_id=1413146143]
+
+[node name="SmallLightBox" parent="Boxes" unique_id=1441894692 instance=ExtResource("4_box")]
+position = Vector2(-152, 536)
+mass = 0.2
+size = Vector2(32, 32)
+color = Color(0.78, 0.62, 0.4, 1)
+
+[node name="MediumBox" parent="Boxes" unique_id=199563003 instance=ExtResource("4_box")]
+position = Vector2(320, 536)
+mass = 0.75
+
+[node name="BigHeavyBox" parent="Boxes" unique_id=1084615 instance=ExtResource("4_box")]
+position = Vector2(420, 520)
+mass = 2.0
+physics_material_override = SubResource("PhysicsMaterial_i3ynx")
+size = Vector2(80, 80)
+color = Color(0.45, 0.32, 0.22, 1)

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ctjar18s5vgpa"]
+
+[ext_resource type="Texture2D" uid="uid://dr8l5yjxjkjbt" path="res://Assets/icon.svg" id="1_3xwrg"]
+[ext_resource type="Script" uid="uid://d1qfl8fpjpive" path="res://Scripts/World/button.gd" id="1_u6go3"]
+[ext_resource type="Script" path="res://Scripts/World/button_hitbox.gd" id="2_hitbox"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wi6ju"]
+radius = 64.00781
+
+[node name="Button" type="Area2D" unique_id=117814242]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_u6go3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1607024205]
+texture = ExtResource("1_3xwrg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=156677681]
+shape = SubResource("CircleShape2D_wi6ju")
+
+[node name="HitBox" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("2_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("CircleShape2D_wi6ju")

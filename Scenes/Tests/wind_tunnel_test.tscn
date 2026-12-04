@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://c017jgmgnx68u"]
+
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://Scenes/Player/player.tscn" id="1_player"]
+[ext_resource type="Script" uid="uid://cmfck0eppwgqb" path="res://Scripts/Weapon/weathervane_weapon.gd" id="2_weapon"]
+[ext_resource type="PackedScene" path="res://Scenes/World/wind_vane.tscn" id="3_vane"]
+[ext_resource type="Script" uid="uid://c7u0p36rq2utb" path="res://Scripts/Tests/wind_tunnel_test.gd" id="4_test"]
+
+[sub_resource type="WorldBoundaryShape2D" id="Shape_death"]
+
+[node name="WindTunnelTest" type="Node2D" unique_id=1255036564]
+script = ExtResource("4_test")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=519056900]
+layer = -1
+visible = false
+
+[node name="Backdrop" type="ColorRect" parent="Background" unique_id=1171208737]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.075, 0.092, 0.12, 1)
+
+[node name="StartIsland" type="StaticBody2D" parent="." unique_id=1270353191]
+position = Vector2(40, 400)
+
+[node name="Collision" type="CollisionPolygon2D" parent="StartIsland" unique_id=666173151]
+polygon = PackedVector2Array(0, 0, 365, 0, 347, 32, 282, 54, 232, 49, 180, 83, 134, 60, 77, 64, 20, 37)
+
+[node name="Rock" type="Polygon2D" parent="StartIsland" unique_id=1130828465]
+color = Color(0.27, 0.3, 0.36, 1)
+polygon = PackedVector2Array(0, 0, 365, 0, 347, 32, 282, 54, 232, 49, 180, 83, 134, 60, 77, 64, 20, 37)
+
+[node name="Ledge" type="Line2D" parent="StartIsland" unique_id=49343050]
+points = PackedVector2Array(0, 0, 365, 0)
+width = 3.0
+default_color = Color(0.55, 0.6, 0.66, 1)
+
+[node name="MiddleIsland" type="StaticBody2D" parent="." unique_id=927982169]
+position = Vector2(780, 400)
+
+[node name="Collision" type="CollisionPolygon2D" parent="MiddleIsland" unique_id=199672977]
+polygon = PackedVector2Array(0, 0, 345, 0, 318, 43, 259, 52, 201, 80, 156, 55, 112, 66, 51, 46, 17, 33)
+
+[node name="Rock" type="Polygon2D" parent="MiddleIsland" unique_id=86013090]
+color = Color(0.27, 0.3, 0.36, 1)
+polygon = PackedVector2Array(0, 0, 345, 0, 318, 43, 259, 52, 201, 80, 156, 55, 112, 66, 51, 46, 17, 33)
+
+[node name="Ledge" type="Line2D" parent="MiddleIsland" unique_id=1365223153]
+points = PackedVector2Array(0, 0, 345, 0)
+width = 3.0
+default_color = Color(0.55, 0.6, 0.66, 1)
+
+[node name="UpperIsland" type="StaticBody2D" parent="." unique_id=529388762]
+position = Vector2(1065, 126)
+
+[node name="Collision" type="CollisionPolygon2D" parent="UpperIsland" unique_id=2088181643]
+polygon = PackedVector2Array(0, 0, 330, 0, 307, 32, 253, 48, 171, 41, 120, 72, 79, 54, 28, 37)
+
+[node name="Rock" type="Polygon2D" parent="UpperIsland" unique_id=949496191]
+color = Color(0.27, 0.3, 0.36, 1)
+polygon = PackedVector2Array(0, 0, 330, 0, 307, 32, 253, 48, 171, 41, 120, 72, 79, 54, 28, 37)
+
+[node name="Ledge" type="Line2D" parent="UpperIsland" unique_id=441141801]
+position = Vector2(13, -110)
+rotation = 0.004633979
+points = PackedVector2Array(0, 0, 330, 0)
+width = 3.0
+default_color = Color(0.55, 0.6, 0.66, 1)
+
+[node name="HorizontalVane" parent="." unique_id=1687951594 instance=ExtResource("3_vane")]
+position = Vector2(300, 364)
+tunnel_length = 575.0
+tunnel_width = 108.0
+wind_speed = 400.0
+duration = 6.0
+
+[node name="VerticalVane" parent="." unique_id=506088115 instance=ExtResource("3_vane")]
+position = Vector2(1005, 364)
+rotation = -1.5707963
+tunnel_length = 365.0
+tunnel_width = 144.0
+wind_speed = 340.0
+duration = 6.0
+
+[node name="Player" parent="." unique_id=761662230 instance=ExtResource("1_player")]
+position = Vector2(144, 367)
+
+[node name="Weathervane" type="Node2D" parent="Player" unique_id=1026605249]
+script = ExtResource("2_weapon")
+turn_speed = 100.0
+
+[node name="DeathZone" type="Area2D" parent="." unique_id=1422252642]
+position = Vector2(0, 665)
+collision_layer = 0
+monitorable = false
+
+[node name="Collision" type="CollisionShape2D" parent="DeathZone" unique_id=1273993496]
+shape = SubResource("Shape_death")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1294508625]
+
+[node name="Controls" type="Label" parent="HUD" unique_id=1033523855]
+offset_left = 20.0
+offset_top = 14.0
+theme_override_constants/outline_size = 4
+text = "Направь порыв на стрелку флюгера (ПКМ) и войди в поток."
+
+[connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]
