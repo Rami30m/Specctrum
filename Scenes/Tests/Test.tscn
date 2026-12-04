@@ -3,9 +3,11 @@
 [ext_resource type="Script" uid="uid://8j67a8fsgxup" path="res://Scripts/Weapon/training_dummy.gd" id="1_4dwok"]
 [ext_resource type="PackedScene" uid="uid://xwc6hm5qp4h4" path="res://Scenes/World/door.tscn" id="2_1nhoc"]
 [ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://Scenes/Player/player.tscn" id="2_i3ynx"]
-[ext_resource type="Script" uid="uid://cmfck0eppwgqb" path="res://Scripts/Weapon/weathervane_weapon.gd" id="3_1nhoc"]
 [ext_resource type="PackedScene" uid="uid://ctjar18s5vgpa" path="res://Scenes/World/button.tscn" id="3_h1sub"]
 [ext_resource type="PackedScene" path="res://Scenes/World/physics_box.tscn" id="4_box"]
+[ext_resource type="PackedScene" path="res://Scenes/World/enemy_spawner.tscn" id="7_x6grr"]
+[ext_resource type="Script" uid="uid://d1026moibiyi5" path="res://Scripts/World/spawn_entry.gd" id="8_svan6"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/golem.tscn" id="9_4y0yu"]
 
 [sub_resource type="RectangleShape2D" id="Shape_crystal"]
 size = Vector2(60, 40)
@@ -29,9 +31,15 @@ size = Vector2(40, 260)
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_i3ynx"]
 
+[sub_resource type="Resource" id="Resource_x6grr"]
+script = ExtResource("8_svan6")
+scene = ExtResource("9_4y0yu")
+count = 2
+metadata/_custom_type_script = "uid://d1026moibiyi5"
+
 [node name="PebbleTest" type="Node2D" unique_id=1131989501]
 
-[node name="ReflectiveCrystal" type="StaticBody2D" parent="." unique_id=2039052193 groups=["polished"]]
+[node name="ReflectiveCrystal" type="StaticBody2D" parent="." unique_id=2039052193 groups=["player", "polished"]]
 position = Vector2(607, 261)
 scale = Vector2(1, 15.5999975)
 
@@ -39,6 +47,18 @@ scale = Vector2(1, 15.5999975)
 shape = SubResource("Shape_crystal")
 
 [node name="Visual" type="Polygon2D" parent="ReflectiveCrystal" unique_id=1808604945]
+color = Color(0.45, 0.75, 0.95, 1)
+polygon = PackedVector2Array(-30, -20, 30, -20, 30, 20, -30, 20)
+
+[node name="ReflectiveCrystal2" type="StaticBody2D" parent="." unique_id=450445074 groups=["player", "polished"]]
+position = Vector2(135, 248)
+rotation = 1.5707964
+scale = Vector2(0.5767525, 15.5999975)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ReflectiveCrystal2" unique_id=375783136]
+shape = SubResource("Shape_crystal")
+
+[node name="Visual" type="Polygon2D" parent="ReflectiveCrystal2" unique_id=1281680102]
 color = Color(0.45, 0.75, 0.95, 1)
 polygon = PackedVector2Array(-30, -20, 30, -20, 30, 20, -30, 20)
 
@@ -144,6 +164,18 @@ shape = SubResource("Shape_pillar")
 color = Color(0.35, 0.35, 0.4, 1)
 polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
 
+[node name="Pillar3" type="StaticBody2D" parent="World" unique_id=1630480553]
+position = Vector2(-41.00003, 349)
+rotation = 1.5617987
+scale = Vector2(0.97196895, 1.3127408)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Pillar3" unique_id=2073409652]
+shape = SubResource("Shape_pillar")
+
+[node name="Visual" type="Polygon2D" parent="World/Pillar3" unique_id=1948368531]
+color = Color(0.35, 0.35, 0.4, 1)
+polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
+
 [node name="Door" parent="World" unique_id=1626747489 node_paths=PackedStringArray("buttons") instance=ExtResource("2_1nhoc")]
 z_index = -1
 position = Vector2(-200, 472)
@@ -152,37 +184,31 @@ buttons = [NodePath("../Button"), NodePath("../Button2")]
 
 [node name="Button" parent="World" unique_id=117814242 instance=ExtResource("3_h1sub")]
 z_index = -1
-position = Vector2(-156, 300.00003)
+position = Vector2(-152, 300.00003)
 scale = Vector2(0.26604488, 0.40263158)
 collision_layer = 1
 mode = 1
 
 [node name="Button2" parent="World" unique_id=1204861504 instance=ExtResource("3_h1sub")]
 z_index = -1
-position = Vector2(-156, 142.00002)
+position = Vector2(-156, 139)
 scale = Vector2(0.26604488, 0.40263158)
 collision_layer = 1
 
-[node name="Player" parent="." unique_id=1554694858 instance=ExtResource("2_i3ynx")]
-position = Vector2(-16, 488)
-
-[node name="Weathervane2" type="Node2D" parent="Player" unique_id=1267833158]
-script = ExtResource("3_1nhoc")
-hold_follow_speed = 100.0
-trajectory_length = 300.0
-rigid_control = 1
-grab_deadzone = 50.0
-grab_max_force = 1000.0
-grab_ignore_gravity = false
+[node name="Button3" parent="World" unique_id=1482667697 instance=ExtResource("3_h1sub")]
+z_index = -1
+position = Vector2(-156, 139)
+scale = Vector2(0.26604488, 0.40263158)
+collision_layer = 1
 
 [node name="Boxes" type="Node" parent="." unique_id=1413146143]
 
 [node name="SmallLightBox" parent="Boxes" unique_id=1441894692 instance=ExtResource("4_box")]
 position = Vector2(-152, 536)
 mass = 0.2
-throw_damage = 1
 size = Vector2(32, 32)
 color = Color(0.78, 0.62, 0.4, 1)
+throw_damage = 1
 
 [node name="MediumBox" parent="Boxes" unique_id=199563003 instance=ExtResource("4_box")]
 position = Vector2(320, 536)
@@ -191,7 +217,23 @@ mass = 0.75
 [node name="BigHeavyBox" parent="Boxes" unique_id=1084615 instance=ExtResource("4_box")]
 position = Vector2(420, 520)
 mass = 2.0
-throw_damage = 3
 physics_material_override = SubResource("PhysicsMaterial_i3ynx")
 size = Vector2(80, 80)
 color = Color(0.45, 0.32, 0.22, 1)
+throw_damage = 3
+
+[node name="Player" parent="." unique_id=1554694858 instance=ExtResource("2_i3ynx")]
+position = Vector2(-16, 488)
+
+[node name="Spawners" type="Node" parent="." unique_id=1245712794]
+
+[node name="EnemySpawner" parent="Spawners" unique_id=1776369443 instance=ExtResource("7_x6grr")]
+position = Vector2(-464, 305)
+scale = Vector2(7.559995, 4.0400023)
+entries = Array[ExtResource("8_svan6")]([SubResource("Resource_x6grr")])
+metadata/_edit_lock_ = true
+
+[node name="Entry0_0" type="Marker2D" parent="Spawners/EnemySpawner" unique_id=433682429]
+
+[node name="Entry0_1" type="Marker2D" parent="Spawners/EnemySpawner" unique_id=1126237229]
+position = Vector2(1.4550276, -33.91087)
