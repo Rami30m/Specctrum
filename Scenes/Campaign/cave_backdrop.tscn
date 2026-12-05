@@ -1,17 +1,19 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bb3lr0t46ncbu"]
 
-[ext_resource type="Shader" path="res://Scenes/Campaign/cave_backdrop.gdshader" id="1"]
-[ext_resource type="Script" path="res://Scripts/Campaign/cave_backdrop.gd" id="2"]
+[ext_resource type="Shader" uid="uid://bck0x4ugg3pbv" path="res://Scenes/Campaign/cave_backdrop.gdshader" id="1"]
+[ext_resource type="Script" uid="uid://crp3vrhv5oc36" path="res://Scripts/Campaign/cave_backdrop.gd" id="2"]
 
 [sub_resource type="ShaderMaterial" id="Cavern"]
 resource_local_to_scene = true
 shader = ExtResource("1")
+shader_parameter/camera_position = Vector2(0, 0)
+shader_parameter/deep_cavern = false
 
-[node name="CaveBackdrop" type="CanvasLayer"]
+[node name="CaveBackdrop" type="CanvasLayer" unique_id=1216835371]
 layer = -10
 script = ExtResource("2")
 
-[node name="Field" type="ColorRect" parent="."]
+[node name="Field" type="ColorRect" parent="." unique_id=1305241651]
 material = SubResource("Cavern")
 anchors_preset = 15
 anchor_right = 1.0

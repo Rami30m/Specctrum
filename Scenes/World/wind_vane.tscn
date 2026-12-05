@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" path="res://Scripts/World/wind_vane.gd" id="1_wind"]
 [ext_resource type="Script" path="res://Scripts/World/wind_vane_visual.gd" id="2_visual"]
+[ext_resource type="PackedScene" path="res://Scenes/Particles/surgebase.tscn" id="3_surge"]
+[ext_resource type="PackedScene" path="res://Scenes/Particles/wind.tscn" id="4_wind"]
+
+[sub_resource type="CanvasItemMaterial" id="WindGlow"]
+light_mode = 1
 
 [sub_resource type="CircleShape2D" id="Shape_receiver"]
 radius = 20.0
@@ -22,6 +27,7 @@ shape = SubResource("Shape_receiver")
 [node name="Tunnel" type="Area2D" parent="."]
 collision_layer = 0
 collision_mask = 1
+monitoring = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tunnel"]
@@ -30,6 +36,16 @@ shape = SubResource("Shape_tunnel")
 
 [node name="Visual" type="Node2D" parent="."]
 script = ExtResource("2_visual")
+
+[node name="SurgeBase" parent="Visual" instance=ExtResource("3_surge")]
+material = SubResource("WindGlow")
+emitting = false
+local_coords = true
+
+[node name="Wind" parent="Visual" instance=ExtResource("4_wind")]
+material = SubResource("WindGlow")
+emitting = false
+local_coords = true
 
 [node name="Timer" type="Timer" parent="."]
 process_callback = 0

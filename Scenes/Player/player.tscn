@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://f010yd8u62y2" path="res://Scripts/Player/MovementSource.gd" id="3_jlvik"]
 [ext_resource type="Script" uid="uid://o500y026w35" path="res://Scripts/Player/MovementSourceInput.gd" id="4_gk6dx"]
 [ext_resource type="Script" uid="uid://cj5x5o1byoxhc" path="res://Scripts/Player/MovementVertical.gd" id="5_jhyir"]
+[ext_resource type="PackedScene" uid="uid://cpg04aigf8vuo" path="res://Scenes/Particles/hair (2).tscn" id="6_74mp2"]
 [ext_resource type="SpriteFrames" uid="uid://bu8bdt75wcri0" path="res://Scenes/Player/player_animations.tres" id="7_animations"]
 [ext_resource type="Script" uid="uid://uga57hg5rlqg" path="res://Scenes/Player/player_sprite.gd" id="8_sprite"]
 [ext_resource type="PackedScene" uid="uid://bvn306qq07tky" path="res://Scenes/Weapon/magic_light.tscn" id="9_gk6dx"]
@@ -45,6 +46,10 @@ script = ExtResource("1_uvnfx")
 script = ExtResource("2_a3d8c")
 source_templates = Array[ExtResource("3_jlvik")]([SubResource("Resource_ur2ig"), SubResource("Resource_aod2m")])
 
+[node name="CloudHair" parent="." unique_id=806808039 instance=ExtResource("6_74mp2")]
+position = Vector2(3, -32)
+scale = Vector2(0.46, 0.46)
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2093814427]
 light_mask = 3
 visibility_layer = 3
@@ -72,6 +77,7 @@ drag_bottom_margin = 0.1
 [node name="Weathervane" type="Node2D" parent="." unique_id=1631294661]
 script = ExtResource("2_xpcdj")
 magic_light = ExtResource("9_gk6dx")
+gust_damage = 0
 gust_cooldown = 2.0
 pebble_fly_speed = 5000.0
 rigid_control = 1

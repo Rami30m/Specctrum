@@ -43,12 +43,12 @@ Scenes/Player/player_animations.tres.
 
 - Scenes/Campaign/cave_backdrop.tscn и cave_backdrop.gdshader —
   процедурный пещерный задник из тестовой кампании. Используется
-  и в стартовой сцене Scenes/Levels/Level1.tscn.
+  в Scenes/Levels/Level2.tscn.
 - Assets/background-1/background-0.png — дальний слой пещеры.
   background-1.png и background-2.png — два слоя с силуэтами
-  парящих островов. Слои собраны в Scenes/Levels/IslandSky.tscn
-  и используются в Level2.tscn. Шейдер island_sky.gdshader
-  добавляет оттенок дымки.
+  парящих островов. Слои собраны в Scenes/Levels/IslandSky.tscn.
+  Эта сцена подключена к Level2.tscn и скрыта в текущей версии
+  уровня. Шейдер island_sky.gdshader добавляет оттенок дымки.
 - Assets/MGE_Groundtileset_standard.png — атлас грунта и камня.
   Assets/MGE_GroundNormaltileset_standard.png — его карта нормалей.
 - Assets/MGE_Brickstileset_standard.png — атлас кирпичной кладки.
@@ -56,6 +56,9 @@ Scenes/Player/player_animations.tres.
   Оба атласа собраны в Assets/dual/tileset/island_placeholder.tres
   и подключены через Scenes/Levels/IslandTerrain.tscn на втором
   уровне. Сцена включает игровой рельеф и отдельный слой кладки.
+- `Assets/StoneBrick.tres` — ресурс CanvasTexture на основе
+  атласа MGE_Brickstileset_standard.png. Подключён к тайлсету
+  с ячейками 64 × 64 в Scenes/Levels/Level1.tscn.
 - Assets/dual/tileset_standard.png и Assets/dual/tileset/square.tres —
   стандартный квадратный тайлсет TileMapDual, подключённый
   в сценах первого уровня и в тестах тайлов.
@@ -88,11 +91,30 @@ Scenes/Player/player_animations.tres.
 - Eqq.png и EqqNormal.png — зелёное яйцо и его карта нормалей.
 - Portal.png — овальный золотистый спрайт портала. Игровой
   телепорт имеет собственную сцену Scenes/World/teleporter.tscn.
+- `Assets/incubatures/` — два спрайта инкубатора.
+  `incubature.png` — целый, `incubature-cracked.png` — треснувший.
+  Треснувшие инкубаторы расставлены на обоих уровнях. Целые
+  стоят в точках появления врагов на арене первого уровня.
+- `Assets/plants/` — четыре спрайта травы. `grass1.png` и
+  `grass2.png` — низкие варианты, `tallgrass1.png` и
+  `tallgrass2.png` — высокие. Все четыре используются
+  для оформления обоих уровней.
 
 ## 5. Объекты мира, эффекты и освещение
 
 - Scenes/World/wind_vane.tscn — флюгер с визуализацией потока
   воздуха. Scenes/World/physics_box.tscn — физический ящик.
+- `Scenes/Particles/surgebase.tscn` — частицы у основания
+  флюгера. `Scenes/Particles/wind.tscn` — частицы воздушного
+  потока вдоль его рабочей зоны.
+- `Scenes/Particles/windPower.tscn` — основа эффекта ветра
+  для способностей. Игровая сцена
+  `Scenes/Weapon/ability_wind_power.tscn` используется для
+  порывов ветра и следует за физическим объектом при его
+  перетаскивании.
+- `Scenes/Particles/hair (2).tscn` — эмиттер CloudHair,
+  подключённый к сцене игрока. `Scenes/Particles/windchaotic.tscn`
+  — отдельный вариант частиц с хаотичным движением.
 - Scenes/World/button.tscn и door.tscn — кнопка и дверь для
   головоломок. Scenes/World/teleporter.tscn и checkpoint.tscn —
   телепорт и контрольная точка.
@@ -113,7 +135,7 @@ Scenes/Player/player_animations.tres.
   Assets/Resources/Fire.tres. Scenes/Campaign/torch.tscn —
   отдельная сцена факела из тестовой кампании.
 - Assets/Resources/Cloud.tres — градиентная текстура частиц
-  из TileSceneTest.tscn.
+  для сцен в Scenes/Particles/ и TileSceneTest.tscn.
 - Assets/Shader/GodRays.gdshader — шейдер световых лучей.
   Assets/Shader/island_placeholder.gdshader и
   Assets/Resources/IslandPlaceholderMaterial.tres — шейдер
@@ -129,9 +151,9 @@ Scenes/Player/player_animations.tres.
 - Scenes/UI/rune_inscription.tscn — руническая табличка для
   обучения. В Level1.tscn такие таблички объясняют перемещение,
   бросок камешка, рикошет и прохождение арены.
-- Scenes/Campaign/menu.tscn — меню тестовой кампании с анимацией
+- Scenes/Campaign/menu.tscn — стартовое меню с анимацией
   персонажа и фоном, собранным из геометрии и градиента в сцене.
-  При обычном запуске проекта открывается Level1.tscn.
+  Новая игра из меню открывает Level1.tscn.
 - Assets/icon.svg — значок проекта Godot.
 
 ## 7. Музыка и звуки

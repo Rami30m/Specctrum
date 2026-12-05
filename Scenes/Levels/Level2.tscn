@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://oefjtkc02myb"]
 
 [ext_resource type="PackedScene" uid="uid://dg6lhtxmbnpvx" path="res://Scenes/Levels/IslandSky.tscn" id="1_sky"]
-[ext_resource type="PackedScene" path="res://Scenes/Campaign/cave_backdrop.tscn" id="campaign_backdrop"]
+[ext_resource type="Shader" uid="uid://bck0x4ugg3pbv" path="res://Scenes/Campaign/cave_backdrop.gdshader" id="2_ngp1c"]
 [ext_resource type="PackedScene" uid="uid://coo6ea5vd40ib" path="res://Scenes/Levels/IslandTerrain.tscn" id="2_terrain"]
 [ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://Scenes/Player/player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://Scenes/World/teleporter.tscn" id="4_portal"]
@@ -10,17 +10,156 @@
 [ext_resource type="PackedScene" path="res://Scenes/World/checkpoint.tscn" id="7_checkpoint"]
 [ext_resource type="PackedScene" uid="uid://d1pnpen0i5ee7" path="res://Scenes/Campaign/death_zone.tscn" id="8_abyss"]
 [ext_resource type="PackedScene" uid="uid://ps0dl3k8ghkr" path="res://Scenes/Enemies/golem.tscn" id="9_golem"]
+[ext_resource type="PackedScene" path="res://Scenes/World/physics_box.tscn" id="gallery_crate"]
 [ext_resource type="PackedScene" uid="uid://d4d6kfy8mos4b" path="res://Scenes/World/Lights.tscn" id="10_fire"]
+[ext_resource type="PackedScene" uid="uid://bb3lr0t46ncbu" path="res://Scenes/Campaign/cave_backdrop.tscn" id="campaign_backdrop"]
+
+[ext_resource type="Texture2D" path="res://Assets/incubatures/incubature-cracked.png" id="decor_cracked"]
+[ext_resource type="Texture2D" path="res://Assets/plants/grass1.png" id="decor_grass1"]
+[ext_resource type="Texture2D" path="res://Assets/plants/grass2.png" id="decor_grass2"]
+[ext_resource type="Texture2D" path="res://Assets/plants/tallgrass1.png" id="decor_tallgrass1"]
+[ext_resource type="Texture2D" path="res://Assets/plants/tallgrass2.png" id="decor_tallgrass2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ngp1c"]
+resource_local_to_scene = true
+shader = ExtResource("2_ngp1c")
+shader_parameter/camera_position = Vector2(0, 0)
+shader_parameter/deep_cavern = false
 
 [node name="Level2" type="Node2D" unique_id=347046069]
 
-[node name="CaveBackdrop" parent="." instance=ExtResource("campaign_backdrop")]
+[node name="CaveBackdrop" parent="." unique_id=1687542641 instance=ExtResource("campaign_backdrop")]
 layer = -11
-deep_cavern = true
+
+[node name="Field" parent="CaveBackdrop" index="0" unique_id=1305241651]
+material = SubResource("ShaderMaterial_ngp1c")
 
 [node name="Sky" parent="." unique_id=706242034 instance=ExtResource("1_sky")]
+visible = false
 
 [node name="Island" parent="." unique_id=1560175629 instance=ExtResource("2_terrain")]
+
+[node name="Scenery" type="Node2D" parent="."]
+texture_filter = 1
+
+[node name="PitGrass" type="Sprite2D" parent="Scenery"]
+position = Vector2(416, 610.53)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("decor_grass2")
+
+[node name="PitHusk" type="Sprite2D" parent="Scenery"]
+position = Vector2(458, 605.33)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("decor_cracked")
+
+[node name="LipGrass" type="Sprite2D" parent="Scenery"]
+position = Vector2(540, 224.13)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("decor_grass1")
+flip_h = true
+
+[node name="LipReeds" type="Sprite2D" parent="Scenery"]
+position = Vector2(711, 220.75)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("decor_tallgrass1")
+
+[node name="StepGrass" type="Sprite2D" parent="Scenery"]
+position = Vector2(1072, 99.95)
+scale = Vector2(0.79, 0.79)
+texture = ExtResource("decor_grass2")
+
+[node name="ApproachHusk" type="Sprite2D" parent="Scenery"]
+position = Vector2(1383, -32.85)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("decor_cracked")
+flip_h = true
+
+[node name="GalleryReeds" type="Sprite2D" parent="Scenery"]
+position = Vector2(1590, -158.5)
+texture = ExtResource("decor_tallgrass2")
+
+[node name="GalleryGrass" type="Sprite2D" parent="Scenery"]
+position = Vector2(1640, -156.4)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("decor_grass2")
+
+[node name="GalleryHusk" type="Sprite2D" parent="Scenery"]
+position = Vector2(2140, -164.5)
+texture = ExtResource("decor_cracked")
+
+[node name="ParapetGrass" type="Sprite2D" parent="Scenery"]
+position = Vector2(1795, -605.25)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("decor_grass1")
+
+[node name="WestStepReeds" type="Sprite2D" parent="Scenery"]
+position = Vector2(1295, -799.88)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("decor_tallgrass1")
+flip_h = true
+
+[node name="ButtressHusk" type="Sprite2D" parent="Scenery"]
+position = Vector2(1000, -933.6)
+scale = Vector2(1.03, 1.03)
+texture = ExtResource("decor_cracked")
+
+[node name="ButtressGrass" type="Sprite2D" parent="Scenery"]
+position = Vector2(958, -925.47)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("decor_grass2")
+flip_h = true
+
+[node name="HighStepGrass" type="Sprite2D" parent="Scenery"]
+position = Vector2(635, -1378.5)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("decor_grass1")
+
+[node name="HighStepReeds" type="Sprite2D" parent="Scenery"]
+position = Vector2(1202, -1562.23)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("decor_tallgrass2")
+
+[node name="UpperLandingHusk" type="Sprite2D" parent="Scenery"]
+position = Vector2(1700, -1760.85)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("decor_cracked")
+flip_h = true
+
+[node name="UpperLandingGrass" type="Sprite2D" parent="Scenery"]
+position = Vector2(1746, -1761.02)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("decor_grass2")
+
+[node name="BelfryReeds" type="Sprite2D" parent="Scenery"]
+position = Vector2(2237, -1767.75)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("decor_tallgrass1")
+
+[node name="CrownGrass" type="Sprite2D" parent="Scenery"]
+position = Vector2(2167, -2206.75)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("decor_grass1")
+
+[node name="CrownTuft" type="Sprite2D" parent="Scenery"]
+position = Vector2(1728, -2332.76)
+scale = Vector2(0.81, 0.81)
+texture = ExtResource("decor_grass2")
+flip_h = true
+
+[node name="SummitReeds" type="Sprite2D" parent="Scenery"]
+position = Vector2(740, -2588.67)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("decor_tallgrass2")
+flip_h = true
+
+[node name="SummitHusk" type="Sprite2D" parent="Scenery"]
+position = Vector2(1190, -2596.5)
+texture = ExtResource("decor_cracked")
+
+[node name="SummitGrass" type="Sprite2D" parent="Scenery"]
+position = Vector2(1230, -2586.98)
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("decor_grass2")
 
 [node name="EveningLight" type="CanvasModulate" parent="." unique_id=1067305207]
 color = Color(0, 0, 0, 1)
@@ -81,12 +220,36 @@ tunnel_width = 210.0
 wind_speed = 465.0
 duration = 5.0
 
+[node name="LevitationPickup" parent="." instance=ExtResource("5_pickup")]
+position = Vector2(1360, -36)
+ability = 4
+
+[node name="GalleryCrate" parent="." instance=ExtResource("gallery_crate")]
+position = Vector2(1600, -153)
+mass = 0.45
+
+[node name="GalleryLargeCrate" parent="." instance=ExtResource("gallery_crate")]
+position = Vector2(1688, -161)
+mass = 0.65
+size = Vector2(64, 64)
+throw_damage = 3
+
 [node name="GalleryGolem" parent="." unique_id=1056053720 instance=ExtResource("9_golem")]
 position = Vector2(1888, -194)
 patrol_distance = 76.0
 
 [node name="AggroArea" parent="GalleryGolem" index="2" unique_id=765380060]
 scale = Vector2(1, 1)
+
+[node name="ButtressCrate" parent="." instance=ExtResource("gallery_crate")]
+position = Vector2(1080, -921)
+mass = 0.45
+
+[node name="ButtressLargeCrate" parent="." instance=ExtResource("gallery_crate")]
+position = Vector2(984, -929)
+mass = 0.65
+size = Vector2(64, 64)
+throw_damage = 3
 
 [node name="ButtressGolem" parent="." unique_id=162851386 instance=ExtResource("9_golem")]
 position = Vector2(780, -962)
@@ -170,6 +333,7 @@ scale = Vector2(1.8, 1.8)
 texture_scale = 2.6
 height = 58.0
 
+[editable path="CaveBackdrop"]
 [editable path="Player"]
 [editable path="GalleryGolem"]
 [editable path="ButtressGolem"]

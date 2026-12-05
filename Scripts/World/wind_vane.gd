@@ -45,13 +45,17 @@ func activate() -> void:
 	if active:
 		return
 	active = true
+	$Tunnel.set_deferred(&"monitoring", true)
 	$Visual.set_active(true)
 	set_physics_process(carry_enemies)
-	for body in $Tunnel.get_overlapping_bodies():
-		_on_body_entered(body)
+	if $Tunnel.monitoring:
+		for body in $Tunnel.get_overlapping_bodies():
+			_on_body_entered(body)
 
 
 func _physics_process(delta: float) -> void:
+	if not $Tunnel.monitoring:
+		return
 	var axis := global_transform.x.normalized()
 	for body in $Tunnel.get_overlapping_bodies():
 		if body is RigidBody2D and body.has_method(&"on_gust_hit"):
@@ -82,6 +86,7 @@ func _on_body_exited(body: Node2D) -> void:
 
 func _deactivate() -> void:
 	active = false
+	$Tunnel.set_deferred(&"monitoring", false)
 	set_physics_process(false)
 	_clear_wind()
 	$Visual.set_active(false)

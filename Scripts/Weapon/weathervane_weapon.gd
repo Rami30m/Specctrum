@@ -163,6 +163,8 @@ var _flash_left := 0.0
 const FLASH_TIME := 0.15
 
 var _grab_light: Node2D
+var _object_wind: GPUParticles2D
+const WIND_POWER := preload("res://Scenes/Weapon/ability_wind_power.tscn")
 
 ## Add a RigidBody2D to this group to make it grabbable without the PhysicsBox script.
 const GRABBABLE_GROUP := &"grabbable"
@@ -302,6 +304,7 @@ func _begin_left_action() -> void:
 			_start_grab(box)
 		Mode.FLICK:
 			_flick_body = box
+			_start_object_wind(box)
 			if box is PhysicsBox:
 				(box as PhysicsBox).cancel_throw()
 			_flick_start_screen = get_viewport().get_mouse_position()
@@ -343,6 +346,14 @@ func _end_action() -> void:
 
 
 func _finish_action() -> void:
+	if is_instance_valid(_object_wind):
+		_object_wind.emitting = false
+		if _object_wind.is_inside_tree():
+			# Let the last particles on the released box fade out.
+			_object_wind.get_tree().create_timer(_object_wind.lifetime, false).timeout.connect(_object_wind.queue_free)
+		else:
+			_object_wind.queue_free()
+	_object_wind = null
 	_mode = Mode.IDLE
 	_button = MOUSE_BUTTON_NONE
 	_throw_queued = false
@@ -371,8 +382,25 @@ func try_fire() -> bool:
 	global_rotation = dir.angle()
 	_apply_gust(dir)
 	_apply_recoil(dir)
+	_play_wind_burst(global_position + dir * hold_distance)
 	gust_fired.emit(dir)
 	return true
+
+
+func _play_wind_burst(at: Vector2) -> void:
+	var wind := WIND_POWER.instantiate() as GPUParticles2D
+	wind.one_shot = true
+	wind.explosiveness = 1.0
+	get_tree().current_scene.add_child(wind)
+	wind.global_position = at
+	wind.emitting = true
+	get_tree().create_timer(wind.lifetime, false).timeout.connect(wind.queue_free)
+
+
+func _start_object_wind(body: RigidBody2D) -> void:
+	_object_wind = WIND_POWER.instantiate() as GPUParticles2D
+	body.add_child(_object_wind)
+	_object_wind.emitting = true
 
 
 func _apply_gust(dir: Vector2) -> void:
@@ -606,6 +634,7 @@ func _physics_process(_delta: float) -> void:
 
 func _start_grab(body: RigidBody2D) -> void:
 	_grab_body = body
+	_start_object_wind(body)
 	if body is PhysicsBox:
 		(body as PhysicsBox).cancel_throw()
 	_grab_saved_gravity = body.gravity_scale
@@ -738,6 +767,7 @@ func _spawn_pebble(at: Vector2) -> bool:
 	if holder is PhysicsBody2D:
 		pebble.add_collision_exception_with(holder)
 	_held = pebble
+	_play_wind_burst(at)
 	pebble_picked.emit(pebble)
 	return true
 
@@ -757,6 +787,7 @@ func _throw_held() -> void:
 		dir = _aim_dir()
 	global_rotation = (get_global_mouse_position() - global_position).angle()
 	pebble.launch(dir)
+	_play_wind_burst(pebble.global_position)
 	_pebble_cooldown_left = pebble_cooldown
 	pebble_thrown.emit(pebble)
 

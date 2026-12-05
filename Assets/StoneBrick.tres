@@ -1,0 +1,6 @@
+[gd_resource type="CanvasTexture" format=3 uid="uid://mmjdytdayvys"]
+
+[ext_resource type="Texture2D" uid="uid://en6cemq2b3vw" path="res://Assets/MGE_Brickstileset_standard.png" id="1_aw06v"]
+
+[resource]
+diffuse_texture = ExtResource("1_aw06v")
