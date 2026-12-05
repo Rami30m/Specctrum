@@ -3,8 +3,21 @@
 [ext_resource type="Script" uid="uid://blljp1ysoawb4" path="res://Scripts/Player/Player.gd" id="1_uvnfx"]
 [ext_resource type="Script" uid="uid://cns8ws4ect2gd" path="res://Scripts/Player/MovementComponent.gd" id="2_a3d8c"]
 [ext_resource type="Script" uid="uid://cmfck0eppwgqb" path="res://Scripts/Weapon/weathervane_weapon.gd" id="2_xpcdj"]
+[ext_resource type="Script" uid="uid://f010yd8u62y2" path="res://Scripts/Player/MovementSource.gd" id="3_jlvik"]
+[ext_resource type="Script" uid="uid://o500y026w35" path="res://Scripts/Player/MovementSourceInput.gd" id="4_gk6dx"]
+[ext_resource type="Script" uid="uid://cj5x5o1byoxhc" path="res://Scripts/Player/MovementVertical.gd" id="5_jhyir"]
 [ext_resource type="SpriteFrames" uid="uid://bu8bdt75wcri0" path="res://Scenes/Player/player_animations.tres" id="7_animations"]
 [ext_resource type="Script" uid="uid://uga57hg5rlqg" path="res://Scenes/Player/player_sprite.gd" id="8_sprite"]
+[ext_resource type="PackedScene" uid="uid://bvn306qq07tky" path="res://Scenes/Weapon/magic_light.tscn" id="9_gk6dx"]
+
+[sub_resource type="Resource" id="Resource_ur2ig"]
+script = ExtResource("4_gk6dx")
+metadata/_custom_type_script = "uid://o500y026w35"
+
+[sub_resource type="Resource" id="Resource_aod2m"]
+script = ExtResource("5_jhyir")
+jump_speed = 800.0
+metadata/_custom_type_script = "uid://cj5x5o1byoxhc"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7yq8d"]
 size = Vector2(32, 64)
@@ -29,6 +42,7 @@ script = ExtResource("1_uvnfx")
 
 [node name="MovementComponent" type="Node" parent="." unique_id=237288264]
 script = ExtResource("2_a3d8c")
+source_templates = Array[ExtResource("3_jlvik")]([SubResource("Resource_ur2ig"), SubResource("Resource_aod2m")])
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2093814427]
 light_mask = 3
@@ -56,7 +70,9 @@ drag_bottom_margin = 0.1
 
 [node name="Weathervane" type="Node2D" parent="." unique_id=1631294661]
 script = ExtResource("2_xpcdj")
-gust_cooldown = 1.5
+magic_light = ExtResource("9_gk6dx")
+gust_damage = 0
+pebble_fly_speed = 5000.0
 rigid_control = 1
 grab_deadzone = 50.0
 grab_max_force = 1000.0
