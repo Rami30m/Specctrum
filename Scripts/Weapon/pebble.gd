@@ -44,6 +44,14 @@ const POLISHED_GROUP := &"polished"
 @export var min_speed := 60.0
 @export var color := Color(0.6, 0.56, 0.5)
 
+@export_group("Hit Feedback")
+## Played on top of an enemy the pebble damages. Empty = default Imcts sprite.
+@export var impact_scene: PackedScene = preload("res://Scenes/Weapon/impact_effect.tscn")
+## Camera shake on damaging hit: max offset in pixels. 0 = off.
+@export var hit_shake_strength := 8.0
+@export var hit_shake_duration := 0.15
+@export_group("")
+
 var bounces_left := 0
 var is_held := true
 
@@ -128,11 +136,17 @@ func _try_hit_target(collider: Object) -> bool:
 	if collider.has_method("take_damage"):
 		if not (collider is Node and collider.is_in_group(&"pebble_immune")):
 			collider.call("take_damage", damage)
+			_play_hit_feedback(collider)
 		hit = true
 	if hit:
 		hit_target.emit(collider)
 		queue_free()
 	return hit
+
+
+## Impact sprite over the enemy + camera shake. The gust does not use this.
+func _play_hit_feedback(target: Object) -> void:
+	HitFeedback.play(self, target, impact_scene, hit_shake_strength, hit_shake_duration)
 
 
 func _expire() -> void:

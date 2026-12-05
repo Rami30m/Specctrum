@@ -14,6 +14,8 @@ const EnemyKnockback := preload("res://Scripts/Enemies/enemy_knockback.gd")
 	set(value):
 		show_attack_area = value
 		queue_redraw()
+## Size multiplier for the hit impact sprite (pebble/box hits). See HitFeedback.
+@export var impact_scale := 1.8
 
 @export_group("Box Wrecking")
 ## Every PhysicsBox the golem touches is wrecked. This is the chance it gets
@@ -63,6 +65,10 @@ func _physics_process(_delta: float) -> void:
 			_box_ignore_until.erase(box)
 	for body in _box_sensor.get_overlapping_bodies():
 		if body is PhysicsBox and not body.is_queued_for_deletion() and not _box_ignore_until.has(body):
+			# Let a player-thrown box land its hit (damage + impact + shake) first;
+			# the sensor is bigger than the box hitbox and would wreck it too early.
+			if (body as PhysicsBox).is_thrown():
+				continue
 			_wreck_box(body)
 
 

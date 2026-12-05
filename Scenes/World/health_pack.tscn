@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/World/health_pack.gd" id="1_hp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hp"]
+size = Vector2(22, 22)
+
+[node name="HealthPack" type="Area2D"]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_hp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_hp")

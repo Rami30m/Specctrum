@@ -83,6 +83,18 @@
 [ext_resource type="Texture2D" uid="uid://smy5xjeei30d" path="res://Assets/Run/BaseColor/0022.png" id="BaseColor_Run_0022"]
 [ext_resource type="Texture2D" uid="uid://cdm16tet8efdj" path="res://Assets/Run/BaseColor/0023.png" id="BaseColor_Run_0023"]
 [ext_resource type="Texture2D" uid="uid://dx7p6yvuuiihl" path="res://Assets/Run/BaseColor/0024.png" id="BaseColor_Run_0024"]
+[ext_resource type="Texture2D" uid="uid://cvejhemxn1dyg" path="res://Assets/Swinging/BaseColor/0001.png" id="BaseColor_Swing_0001"]
+[ext_resource type="Texture2D" uid="uid://b72o5taybmq8b" path="res://Assets/Swinging/BaseColor/0002.png" id="BaseColor_Swing_0002"]
+[ext_resource type="Texture2D" uid="uid://d3hll52tbsmwb" path="res://Assets/Swinging/BaseColor/0003.png" id="BaseColor_Swing_0003"]
+[ext_resource type="Texture2D" uid="uid://bjh156q3oyvaa" path="res://Assets/Swinging/BaseColor/0004.png" id="BaseColor_Swing_0004"]
+[ext_resource type="Texture2D" uid="uid://20odxvkc1bql" path="res://Assets/Swinging/BaseColor/0005.png" id="BaseColor_Swing_0005"]
+[ext_resource type="Texture2D" uid="uid://1gilwrvhjink" path="res://Assets/Swinging/BaseColor/0006.png" id="BaseColor_Swing_0006"]
+[ext_resource type="Texture2D" uid="uid://dn503ue108fqg" path="res://Assets/Swinging/BaseColor/0007.png" id="BaseColor_Swing_0007"]
+[ext_resource type="Texture2D" uid="uid://cwkxajc0oo6d7" path="res://Assets/Swinging/BaseColor/0008.png" id="BaseColor_Swing_0008"]
+[ext_resource type="Texture2D" uid="uid://ooqccv88cc6m" path="res://Assets/Swinging/BaseColor/0009.png" id="BaseColor_Swing_0009"]
+[ext_resource type="Texture2D" uid="uid://extaaypeev2v" path="res://Assets/Swinging/BaseColor/0010.png" id="BaseColor_Swing_0010"]
+[ext_resource type="Texture2D" uid="uid://dnr28q1i3fk08" path="res://Assets/Swinging/BaseColor/0011.png" id="BaseColor_Swing_0011"]
+[ext_resource type="Texture2D" uid="uid://02dlg606uj3g" path="res://Assets/Swinging/BaseColor/0012.png" id="BaseColor_Swing_0012"]
 [ext_resource type="Texture2D" uid="uid://d116vhq0rqycy" path="res://Assets/Idle/Normal/0001.png" id="Normal_0001"]
 [ext_resource type="Texture2D" uid="uid://u2ll48d8vmug" path="res://Assets/Idle/Normal/0002.png" id="Normal_0002"]
 [ext_resource type="Texture2D" uid="uid://5ikapc4guqmr" path="res://Assets/Idle/Normal/0003.png" id="Normal_0003"]
@@ -166,6 +178,18 @@
 [ext_resource type="Texture2D" uid="uid://mdrbkpjd6pom" path="res://Assets/Run/Normal/0022.png" id="Normal_Run_0022"]
 [ext_resource type="Texture2D" uid="uid://83ks8bxkmyfy" path="res://Assets/Run/Normal/0023.png" id="Normal_Run_0023"]
 [ext_resource type="Texture2D" uid="uid://j52nrg5mhqr2" path="res://Assets/Run/Normal/0024.png" id="Normal_Run_0024"]
+[ext_resource type="Texture2D" uid="uid://bhe2anox43atn" path="res://Assets/Swinging/Normal/0001.png" id="Normal_Swing_0001"]
+[ext_resource type="Texture2D" uid="uid://4vu537etlkot" path="res://Assets/Swinging/Normal/0002.png" id="Normal_Swing_0002"]
+[ext_resource type="Texture2D" uid="uid://8ivixqt4lc5n" path="res://Assets/Swinging/Normal/0003.png" id="Normal_Swing_0003"]
+[ext_resource type="Texture2D" uid="uid://23aiha1a0hr" path="res://Assets/Swinging/Normal/0004.png" id="Normal_Swing_0004"]
+[ext_resource type="Texture2D" uid="uid://2e01b1d3g6tv" path="res://Assets/Swinging/Normal/0005.png" id="Normal_Swing_0005"]
+[ext_resource type="Texture2D" uid="uid://bgeudn4qledma" path="res://Assets/Swinging/Normal/0006.png" id="Normal_Swing_0006"]
+[ext_resource type="Texture2D" uid="uid://bvpi8gts5rg8j" path="res://Assets/Swinging/Normal/0007.png" id="Normal_Swing_0007"]
+[ext_resource type="Texture2D" uid="uid://bd1ja5jc6jwvl" path="res://Assets/Swinging/Normal/0008.png" id="Normal_Swing_0008"]
+[ext_resource type="Texture2D" uid="uid://clwt7x75e6vwl" path="res://Assets/Swinging/Normal/0009.png" id="Normal_Swing_0009"]
+[ext_resource type="Texture2D" uid="uid://c65skomqqp71j" path="res://Assets/Swinging/Normal/0010.png" id="Normal_Swing_0010"]
+[ext_resource type="Texture2D" uid="uid://8ce1gagon5sd" path="res://Assets/Swinging/Normal/0011.png" id="Normal_Swing_0011"]
+[ext_resource type="Texture2D" uid="uid://dxt21874y6287" path="res://Assets/Swinging/Normal/0012.png" id="Normal_Swing_0012"]
 
 [sub_resource type="CanvasTexture" id="Frame_GetHit_0001"]
 diffuse_texture = ExtResource("BaseColor_GetHit_0001")
@@ -499,6 +523,54 @@ normal_texture = ExtResource("Normal_Run_0023")
 diffuse_texture = ExtResource("BaseColor_Run_0024")
 normal_texture = ExtResource("Normal_Run_0024")
 
+[sub_resource type="CanvasTexture" id="Frame_Swing_0001"]
+diffuse_texture = ExtResource("BaseColor_Swing_0001")
+normal_texture = ExtResource("Normal_Swing_0001")
+
+[sub_resource type="CanvasTexture" id="Frame_Swing_0002"]
+diffuse_texture = ExtResource("BaseColor_Swing_0002")
+normal_texture = ExtResource("Normal_Swing_0002")
+
+[sub_resource type="CanvasTexture" id="Frame_Swing_0003"]
+diffuse_texture = ExtResource("BaseColor_Swing_0003")
+normal_texture = ExtResource("Normal_Swing_0003")
+
+[sub_resource type="CanvasTexture" id="Frame_Swing_0004"]
+diffuse_texture = ExtResource("BaseColor_Swing_0004")
+normal_texture = ExtResource("Normal_Swing_0004")
+
+[sub_resource type="CanvasTexture" id="Frame_Swing_0005"]
+diffuse_texture = ExtResource("BaseColor_Swing_0005")
+normal_texture = ExtResource("Normal_Swing_0005")
+
+[sub_resource type="CanvasTexture" id="Frame_Swing_0006"]
+diffuse_texture = ExtResource("BaseColor_Swing_0006")
+normal_texture = ExtResource("Normal_Swing_0006")
+
+[sub_resource type="CanvasTexture" id="Frame_Swing_0007"]
+diffuse_texture = ExtResource("BaseColor_Swing_0007")
+normal_texture = ExtResource("Normal_Swing_0007")
+
+[sub_resource type="CanvasTexture" id="Frame_Swing_0008"]
+diffuse_texture = ExtResource("BaseColor_Swing_0008")
+normal_texture = ExtResource("Normal_Swing_0008")
+
+[sub_resource type="CanvasTexture" id="Frame_Swing_0009"]
+diffuse_texture = ExtResource("BaseColor_Swing_0009")
+normal_texture = ExtResource("Normal_Swing_0009")
+
+[sub_resource type="CanvasTexture" id="Frame_Swing_0010"]
+diffuse_texture = ExtResource("BaseColor_Swing_0010")
+normal_texture = ExtResource("Normal_Swing_0010")
+
+[sub_resource type="CanvasTexture" id="Frame_Swing_0011"]
+diffuse_texture = ExtResource("BaseColor_Swing_0011")
+normal_texture = ExtResource("Normal_Swing_0011")
+
+[sub_resource type="CanvasTexture" id="Frame_Swing_0012"]
+diffuse_texture = ExtResource("BaseColor_Swing_0012")
+normal_texture = ExtResource("Normal_Swing_0012")
+
 [resource]
 animations = [{
 "frames": [{
@@ -773,5 +845,46 @@ animations = [{
 }],
 "loop": 1,
 "name": &"run",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_Swing_0001")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Swing_0002")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Swing_0003")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Swing_0004")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Swing_0005")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Swing_0006")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Swing_0007")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Swing_0008")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Swing_0009")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Swing_0010")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Swing_0011")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Swing_0012")
+}],
+"loop": 0,
+"name": &"swing",
 "speed": 24.0
 }]
