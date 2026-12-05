@@ -46,6 +46,9 @@ enum Mode { IDLE, GUST, PEBBLE, FLICK, GRAB }
 ## What RMB does on a rigid body.
 enum RigidControl { FLICK, GRAB }
 
+@export var magic_light : PackedScene 
+
+@export_group("Gust")
 @export var gust_range := 220.0
 @export_range(5.0, 180.0) var gust_cone_deg := 50.0
 @export var gust_force := 700.0
@@ -125,6 +128,7 @@ enum RigidControl { FLICK, GRAB }
 var hint_direction := Vector2.ZERO
 var is_aiming := false
 
+
 @onready var _hints = preload("res://Scenes/UI/weapon_hints.tscn").instantiate()
 @onready var _skills = preload("res://Scenes/UI/skill_cooldowns.tscn").instantiate()
 var _cursor_point := PhysicsPointQueryParameters2D.new()
@@ -153,6 +157,9 @@ var _cooldown_left := 0.0
 var _pebble_cooldown_left := 0.0
 var _flash_left := 0.0
 const FLASH_TIME := 0.15
+
+var magic_light_child : Node2D
+
 ## Add a RigidBody2D to this group to make it grabbable without the PhysicsBox script.
 const GRABBABLE_GROUP := &"grabbable"
 ## Leniency radius for "is the cursor on a static object".
@@ -245,6 +252,8 @@ func _process(delta: float) -> void:
 
 
 func _begin_action(button: MouseButton) -> void:
+	magic_light_child = magic_light.instantiate()
+	
 	_cancel_action()
 	_button = button
 	is_aiming = true
@@ -297,6 +306,8 @@ func _end_action() -> void:
 			_release_flick()
 		Mode.GRAB:
 			_release_grab(true)
+	if is_instance_valid(magic_light_child):
+		magic_light_child.queue_free()
 	_finish_action()
 
 
@@ -554,6 +565,11 @@ func _physics_process(_delta: float) -> void:
 	var force := ((want_vel - body.linear_velocity) * grab_stiffness * body.mass).limit_length(grab_max_force)
 	body.sleeping = false
 	body.apply_central_force(force)
+	add_child(magic_light_child)
+	magic_light_child.top_level = true
+	magic_light_child.global_position = body.global_position
+	
+	grabbed.emit(body)
 	if body.linear_velocity.length() > grab_max_speed:
 		body.linear_velocity = body.linear_velocity.limit_length(grab_max_speed)
 
@@ -576,7 +592,7 @@ func _start_grab(body: RigidBody2D) -> void:
 		body.add_collision_exception_with(holder)
 		holder.add_collision_exception_with(body)
 	body.sleeping = false
-	grabbed.emit(body)
+	
 
 
 ## Lets go of the held body. It keeps its current velocity (no extra impulse).

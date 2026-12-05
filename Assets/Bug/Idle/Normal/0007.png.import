@@ -17,6 +17,7 @@ dest_files=["res://.godot/imported/0007.png-b1207497f6a8f40be2b301fb376b9d1a.cte
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
