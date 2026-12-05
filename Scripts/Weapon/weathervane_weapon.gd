@@ -1,9 +1,10 @@
 class_name WeathervaneWeapon
 extends Node2D
-## Player's weathervane. Hold RMB to aim at the cursor, release to act.
+## Player's weathervane. Hold a mouse button to aim at the cursor, release to act.
 ##
-## Action is picked by what is under the cursor when RMB is pressed:
-##   - an enemy or a level weathervane -> gust.
+## RMB: always aims a gust; release to fire it.
+##
+## LMB: action is picked by what is under the cursor when LMB is pressed:
 ##   - a movable prop (e.g. PhysicsBox, within flick_range) -> depends on rigid_control:
 ##       FLICK: drag the mouse and release; the box gets an impulse in the drag
 ##         direction. Longer drag = stronger (clamped at flick_max_drag). Same impulse
@@ -13,9 +14,11 @@ extends Node2D
 ##         fast mouse swing throws it. The holder passes through a held box.
 ##     Range / line-of-sight are only checked when grabbing. Only PhysicsBox or bodies
 ##     in group "grabbable" can be flicked/grabbed (enemies are RigidBody2D too).
-##   - any static object (StaticBody2D / TileMapLayer, within pickup_range) -> pull
-##     up a pebble, hold it while aiming, release to throw it (it ricochets, see Pebble).
-##   - anything else -> aim a gust, release to fire it.
+##     A box that is out of range / out of sight does nothing (no pebble either).
+##   - anywhere else -> the nearest solid object (StaticBody2D / TileMapLayer) to the
+##     holder, within pebble_search_radius, spawns a pebble on its surface. The pebble
+##     flies to the holder; release to throw it (it ricochets, see Pebble). Releasing
+##     before it arrives throws it as soon as it arrives.
 ##
 ## Gust contract (duck-typed, so the other programmer's scripts need no reference to this one):
 ##   - target.activate()                  -> level weathervanes / vortex switches
@@ -50,6 +53,8 @@ enum RigidControl { FLICK, GRAB }
 @export var gust_cooldown := 0.4
 ## Physics layers the gust can hit (bodies and areas).
 @export_flags_2d_physics var gust_mask := 1
+## Layers checked for solid walls that block the gust from reaching things behind them.
+@export_flags_2d_physics var gust_sight_mask := 1
 ## How fast the vane turns, in radians-ish per second (lerp weight).
 @export var turn_speed := 18.0
 
@@ -63,9 +68,13 @@ enum RigidControl { FLICK, GRAB }
 
 @export_group("Pebbles")
 @export var pebble_scene: PackedScene = preload("res://Scenes/Weapon/pebble.tscn")
-## Max distance from the vane to the cursor for a pebble pickup.
-@export var pickup_range := 260.0
-## Physics layers checked for static objects under the cursor.
+## How far from the cursor to look for a solid object to pull a pebble out of.
+@export var pebble_search_radius := 600.0
+## Speed of the new pebble flying from its source to the hold point.
+@export var pebble_fly_speed := 1400.0
+## Seconds after throwing a pebble before a new one can be summoned.
+@export_range(0.0, 5.0, 0.05) var pebble_cooldown := 0.5
+## Physics layers checked for static objects that can spawn pebbles.
 @export_flags_2d_physics var source_mask := 1
 ## How far in front of the vane the held pebble floats.
 @export var hold_distance := 34.0
@@ -121,7 +130,13 @@ var _cursor_point := PhysicsPointQueryParameters2D.new()
 var _cursor_area := PhysicsShapeQueryParameters2D.new()
 
 var _mode := Mode.IDLE
+## Mouse button that started the current action; only its release ends it.
+var _button := MOUSE_BUTTON_NONE
 var _held: Pebble
+## False while the new pebble is still flying from its source to the holder.
+var _pebble_arrived := false
+## LMB was released before the pebble arrived: throw it on arrival.
+var _throw_queued := false
 var _flick_body: RigidBody2D
 ## Cursor position in screen space at press, so camera movement does not change the drag.
 var _flick_start_screen := Vector2.ZERO
@@ -134,6 +149,7 @@ var _grab_saved_damp_mode := RigidBody2D.DAMP_MODE_COMBINE
 var _pending_exceptions: Array[RigidBody2D] = []
 var _trajectory := PackedVector2Array()
 var _cooldown_left := 0.0
+var _pebble_cooldown_left := 0.0
 var _flash_left := 0.0
 const FLASH_TIME := 0.15
 ## Add a RigidBody2D to this group to make it grabbable without the PhysicsBox script.
@@ -142,6 +158,14 @@ const GRABBABLE_GROUP := &"grabbable"
 const SOURCE_PICK_RADIUS := 8.0
 ## Caps the preview between facing polished walls.
 const MAX_PREVIEW_SEGMENTS := 12
+## Rays cast around the holder to find the nearest solid object for a pebble.
+const PEBBLE_SEARCH_RAYS := 32
+## The flying pebble counts as arrived this close to the hold point.
+const PEBBLE_ARRIVE_DISTANCE := 6.0
+## How far off the source surface a new pebble appears.
+const PEBBLE_SURFACE_OFFSET := 6.0
+## Max non-solid objects the gust sight ray looks past before giving up.
+const GUST_SIGHT_MAX_HITS := 8
 
 
 func _ready() -> void:
@@ -154,16 +178,23 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
-		if event.pressed:
-			_begin_action()
-		elif is_aiming:
-			_end_action()
-		get_viewport().set_input_as_handled()
+	if not event is InputEventMouseButton:
+		return
+	var button: MouseButton = event.button_index
+	if button != MOUSE_BUTTON_LEFT and button != MOUSE_BUTTON_RIGHT:
+		return
+	if event.pressed:
+		# One action at a time: the other button is ignored until this one ends
+		# (including a pebble still flying in with a queued throw).
+		if _mode == Mode.IDLE and _button == MOUSE_BUTTON_NONE:
+			_begin_action(button)
+	elif button == _button:
+		_end_action()
+	get_viewport().set_input_as_handled()
 
 
 func _notification(what: int) -> void:
-	# RMB released outside the window never arrives; drop the action instead of
+	# Mouse button released outside the window never arrives; drop the action instead of
 	# leaving a pebble stuck in the air.
 	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT or what == NOTIFICATION_EXIT_TREE:
 		_cancel_action()
@@ -171,6 +202,7 @@ func _notification(what: int) -> void:
 
 func _process(delta: float) -> void:
 	_cooldown_left = maxf(_cooldown_left - delta, 0.0)
+	_pebble_cooldown_left = maxf(_pebble_cooldown_left - delta, 0.0)
 	_flash_left = maxf(_flash_left - delta, 0.0)
 
 	var want := Vector2.ZERO
@@ -183,48 +215,77 @@ func _process(delta: float) -> void:
 
 	if _mode == Mode.PEBBLE:
 		if is_instance_valid(_held):
-			_held.global_position = _held.global_position.lerp(
-				_hold_point(_held), clampf(hold_follow_speed * delta, 0.0, 1.0))
-			_update_trajectory()
+			var hold := _hold_point(_held)
+			if _pebble_arrived:
+				_held.global_position = _held.global_position.lerp(
+					hold, clampf(hold_follow_speed * delta, 0.0, 1.0))
+			else:
+				_held.global_position = _held.global_position.move_toward(hold, pebble_fly_speed * delta)
+				_pebble_arrived = _held.global_position.distance_to(hold) <= PEBBLE_ARRIVE_DISTANCE
+			if _pebble_arrived and _throw_queued:
+				_throw_held()
+				_finish_action()
+			else:
+				_update_trajectory()
 		else:
 			_held = null
-			_mode = Mode.IDLE
-			is_aiming = false
+			_finish_action()
 	elif _mode == Mode.FLICK and not is_instance_valid(_flick_body):
 		_flick_body = null
-		_mode = Mode.IDLE
-		is_aiming = false
+		_finish_action()
 	elif _mode == Mode.GRAB and not is_instance_valid(_grab_body):
 		_grab_body = null
-		_mode = Mode.IDLE
-		is_aiming = false
+		_finish_action()
 
 	queue_redraw()
 
 
-func _begin_action() -> void:
+func _begin_action(button: MouseButton) -> void:
 	_cancel_action()
+	_button = button
 	is_aiming = true
-	var target := _cursor_target()
-	_mode = _mode_for_target(target)
-	match _mode:
-		Mode.GRAB:
-			_start_grab(target as RigidBody2D)
-		Mode.FLICK:
-			_flick_body = target as RigidBody2D
-			if _flick_body is PhysicsBox:
-				(_flick_body as PhysicsBox).cancel_throw()
-			_flick_start_screen = get_viewport().get_mouse_position()
-		Mode.PEBBLE:
-			if not _spawn_pebble():
-				_mode = Mode.GUST
+	if button == MOUSE_BUTTON_RIGHT:
+		_mode = Mode.GUST
+	else:
+		_mode = _begin_left_action()
+		if _mode == Mode.IDLE:
+			# Nothing to do (box out of reach, or no solid object nearby).
+			is_aiming = false
 	_update_hint(_mode)
 
 
+## LMB press: grab/flick a box under the cursor, otherwise summon a pebble.
+func _begin_left_action() -> Mode:
+	var box := _cursor_box()
+	if box != null:
+		if not _can_reach_box(box):
+			return Mode.IDLE
+		if rigid_control == RigidControl.GRAB:
+			_start_grab(box)
+			return Mode.GRAB
+		_flick_body = box
+		if box is PhysicsBox:
+			(box as PhysicsBox).cancel_throw()
+		_flick_start_screen = get_viewport().get_mouse_position()
+		return Mode.FLICK
+	if _pebble_cooldown_left > 0.0:
+		return Mode.IDLE
+	var holder := get_parent() as Node2D
+	var origin := holder.global_position if holder != null else global_position
+	var source: Variant = _find_pebble_source(origin)
+	if source != null and _spawn_pebble(source):
+		return Mode.PEBBLE
+	return Mode.IDLE
+
+
 func _end_action() -> void:
-	is_aiming = false
+	_button = MOUSE_BUTTON_NONE
 	match _mode:
 		Mode.PEBBLE:
+			if not _pebble_arrived:
+				# Keep aiming; _process throws it once it reaches the holder.
+				_throw_queued = true
+				return
 			_throw_held()
 		Mode.GUST:
 			try_fire()
@@ -232,7 +293,14 @@ func _end_action() -> void:
 			_release_flick()
 		Mode.GRAB:
 			_release_grab(true)
+	_finish_action()
+
+
+func _finish_action() -> void:
 	_mode = Mode.IDLE
+	_button = MOUSE_BUTTON_NONE
+	_throw_queued = false
+	is_aiming = false
 
 
 func _cancel_action() -> void:
@@ -242,8 +310,7 @@ func _cancel_action() -> void:
 	_flick_body = null
 	_release_grab()
 	_trajectory.clear()
-	_mode = Mode.IDLE
-	is_aiming = false
+	_finish_action()
 
 
 func try_fire() -> bool:
@@ -285,6 +352,8 @@ func _apply_gust(dir: Vector2) -> void:
 		var dist := to_target.length()
 		if dist > 0.001 and absf(dir.angle_to(to_target)) > half_cone:
 			continue
+		if _gust_blocked(target):
+			continue
 
 		if target.has_method("activate"):
 			target.call("activate")
@@ -295,6 +364,27 @@ func _apply_gust(dir: Vector2) -> void:
 			target.call("on_gust_hit", impulse, gust_damage)
 		elif target.has_method("apply_knockback"):
 			target.call("apply_knockback", impulse)
+
+
+## True if a solid object (StaticBody2D / TileMapLayer) sits between the vane and
+## the target. Movable things (boxes, enemies) in the way do not block the gust.
+func _gust_blocked(target: Node2D) -> bool:
+	var space := get_world_2d().direct_space_state
+	var exclude := _holder_exclude()
+	if target is CollisionObject2D:
+		exclude.append((target as CollisionObject2D).get_rid())
+	for i in GUST_SIGHT_MAX_HITS:
+		var query := PhysicsRayQueryParameters2D.create(
+			global_position, target.global_position, gust_sight_mask, exclude)
+		var hit := space.intersect_ray(query)
+		if hit.is_empty():
+			return false
+		var collider: Object = hit["collider"]
+		if collider is StaticBody2D or collider is TileMapLayer:
+			return true
+		# Something non-solid in the way: look past it.
+		exclude.append(hit["rid"])
+	return false
 
 
 # --- Recoil ----------------------------------------------------------------
@@ -358,55 +448,74 @@ func _find_movement_component(holder: Node) -> MovementComponent:
 	return null
 
 
-## Both the idle cursor and the press use this pick. Wind needs no target.
-func _cursor_target() -> Node2D:
+## Grabbable rigid body under the cursor (nearest to it), or null. Range and
+## line of sight are not checked here, see _can_reach_box().
+func _cursor_box() -> RigidBody2D:
 	var cursor := get_global_mouse_position()
-	var distance := global_position.distance_to(cursor)
-	var can_move_prop := not flick_use_range or distance <= flick_range
-	var can_pick_pebble := pebble_scene != null and distance <= pickup_range
-	if not can_move_prop and not can_pick_pebble:
-		return null
 	var space := get_world_2d().direct_space_state
 	_cursor_point.position = cursor
-	_cursor_point.collision_mask = flick_mask | source_mask | gust_mask
+	_cursor_point.collision_mask = flick_mask
 	_cursor_point.exclude = _holder_exclude()
 	var hits := space.intersect_point(_cursor_point, 16)
 	if hits.is_empty():
-		# Preserve the existing pickup tolerance around small props and ledges.
+		# Small leniency radius around small props.
 		_cursor_area.transform = Transform2D(0.0, cursor)
-		_cursor_area.collision_mask = _cursor_point.collision_mask
+		_cursor_area.collision_mask = flick_mask
 		_cursor_area.exclude = _cursor_point.exclude
 		hits = space.intersect_shape(_cursor_area, 16)
 	var best: RigidBody2D = null
 	var best_dist := INF
-	var terrain: Node2D = null
 	for hit in hits:
-		var body := hit["collider"] as Node2D
-		if body is CharacterBody2D or body.has_method("on_gust_hit") or body.has_method("activate"):
-			return null
-		if body is StaticBody2D or body is TileMapLayer:
-			if can_pick_pebble and (PhysicsServer2D.body_get_collision_layer(hit["rid"]) & source_mask) != 0:
-				terrain = body
-			continue
-		if not body is RigidBody2D or not can_move_prop or body.freeze or (body.collision_layer & flick_mask) == 0:
+		var body := hit["collider"] as RigidBody2D
+		if body == null or body.freeze or (body.collision_layer & flick_mask) == 0:
 			continue
 		if not (body is PhysicsBox or body.is_in_group(GRABBABLE_GROUP)):
-			continue
-		if flick_require_line_of_sight and not _has_line_of_sight(body, cursor):
 			continue
 		var d := body.global_position.distance_squared_to(cursor)
 		if d < best_dist:
 			best = body
 			best_dist = d
-	if best != null:
-		return best
-	return terrain
+	return best
 
 
-func _mode_for_target(target: Node2D) -> Mode:
-	if target is RigidBody2D:
-		return Mode.GRAB if rigid_control == RigidControl.GRAB else Mode.FLICK
-	return Mode.PEBBLE if target != null else Mode.GUST
+func _can_reach_box(body: RigidBody2D) -> bool:
+	var cursor := get_global_mouse_position()
+	if flick_use_range and global_position.distance_to(cursor) > flick_range:
+		return false
+	return not flick_require_line_of_sight or _has_line_of_sight(body, cursor)
+
+
+## Where to spawn a pebble: the closest surface point of a solid object to `point`
+## (the holder), within pebble_search_radius, nudged out along the surface normal.
+## Null if none found.
+func _find_pebble_source(point: Vector2) -> Variant:
+	var space := get_world_2d().direct_space_state
+	var exclude := _holder_exclude()
+	var best: Variant = null
+	var best_dist := INF
+	for i in PEBBLE_SEARCH_RAYS:
+		var dir := Vector2.from_angle(TAU * i / PEBBLE_SEARCH_RAYS)
+		var query := PhysicsRayQueryParameters2D.create(
+			point, point + dir * pebble_search_radius, source_mask, exclude)
+		# Look past non-solid bodies (boxes, enemies) to the solid behind them.
+		for _attempt in 4:
+			var hit := space.intersect_ray(query)
+			if hit.is_empty():
+				break
+			if _is_solid(hit["collider"]):
+				var d := point.distance_to(hit["position"])
+				if d < best_dist:
+					best_dist = d
+					best = hit["position"] + (hit["normal"] as Vector2) * PEBBLE_SURFACE_OFFSET
+				break
+			var skip := query.exclude
+			skip.append(hit["rid"])
+			query.exclude = skip
+	return best
+
+
+static func _is_solid(collider: Object) -> bool:
+	return collider is StaticBody2D or collider is TileMapLayer
 
 
 func _update_hint(mode: Mode) -> void:
@@ -423,7 +532,8 @@ func _update_hint(mode: Mode) -> void:
 
 func _physics_process(_delta: float) -> void:
 	if _mode == Mode.IDLE:
-		_update_hint(_mode_for_target(_cursor_target()))
+		# Hint shows what LMB would do; RMB is always wind.
+		_update_hint(Mode.GRAB if _cursor_box() != null else Mode.PEBBLE)
 	_update_pending_exceptions()
 	if _mode != Mode.GRAB or not is_instance_valid(_grab_body):
 		return
@@ -526,7 +636,7 @@ func _has_line_of_sight(body: RigidBody2D, grab_point: Vector2) -> bool:
 	return false
 
 
-## Drag since RMB press, in world units, clamped to flick_max_drag.
+## Drag since LMB press, in world units, clamped to flick_max_drag.
 func _flick_drag() -> Vector2:
 	var screen_delta := get_viewport().get_mouse_position() - _flick_start_screen
 	var drag := get_canvas_transform().affine_inverse().basis_xform(screen_delta)
@@ -551,7 +661,7 @@ func _release_flick() -> void:
 
 # --- Pebbles ---------------------------------------------------------------
 
-func _spawn_pebble() -> bool:
+func _spawn_pebble(at: Vector2) -> bool:
 	var scene := pebble_scene
 	if scene == null:
 		push_warning("WeathervaneWeapon: no pebble scene set")
@@ -565,8 +675,10 @@ func _spawn_pebble() -> bool:
 
 	# Pebbles live in the world, not under the (moving) player.
 	get_tree().current_scene.add_child(pebble)
-	# Spawn where the cursor touched the object; it then rises to the hold point.
-	pebble.global_position = get_global_mouse_position()
+	# Spawn on the source object; it then flies to the hold point.
+	pebble.global_position = at
+	_pebble_arrived = false
+	_throw_queued = false
 	var holder := get_parent()
 	if holder is PhysicsBody2D:
 		pebble.add_collision_exception_with(holder)
@@ -590,6 +702,7 @@ func _throw_held() -> void:
 		dir = _aim_dir()
 	global_rotation = (get_global_mouse_position() - global_position).angle()
 	pebble.launch(dir)
+	_pebble_cooldown_left = pebble_cooldown
 	pebble_thrown.emit(pebble)
 
 
@@ -615,7 +728,8 @@ func _update_trajectory() -> void:
 	_trajectory.clear()
 	if not show_trajectory or not is_instance_valid(_held):
 		return
-	var from := _held.global_position
+	# Throws always start at the hold point, so preview from there while it flies in.
+	var from := _held.global_position if _pebble_arrived else _hold_point(_held)
 	var dir := (get_global_mouse_position() - from).normalized()
 	if dir == Vector2.ZERO:
 		return

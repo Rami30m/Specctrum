@@ -371,9 +371,6 @@ texture = ExtResource("6_n5ptj")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_77iba")
 
-[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_xrivr"]
-polygon = PackedVector2Array(37.775024, -12.571899, -26.29419, -27.54303, -8.686523, 26.954468)
-
 [sub_resource type="Gradient" id="Gradient_57lp3"]
 offsets = PackedFloat32Array(0.024096385, 0.45747125, 0.73103446)
 colors = PackedColorArray(1, 1, 1, 1, 0.1584155, 0.1584155, 0.1584155, 1, 0, 0, 0, 1)
@@ -407,6 +404,9 @@ hue_variation_min = -0.030000022
 hue_variation_max = 0.06999998
 turbulence_enabled = true
 turbulence_noise_strength = 0.04
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_xrivr"]
+polygon = PackedVector2Array(37.775024, -12.571899, -26.29419, -27.54303, -8.686523, 26.954468)
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_8h4de"]
 diffuse_texture = ExtResource("9_f3nwb")
@@ -512,6 +512,62 @@ metadata/_edit_group_ = true
 position = Vector2(1216, -320)
 scale = Vector2(0.5, 0.5)
 mode = 1
+
+[node name="Lights" type="PointLight2D" parent="Button" unique_id=934828858]
+position = Vector2(384, -368)
+rotation = -2.107528
+scale = Vector2(2.5, 2.5)
+color = Color(0.844638, 0.5308914, 0.24911416, 1)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 1)
+texture = SubResource("GradientTexture2D_n5ptj")
+
+[node name="NormalLight" type="PointLight2D" parent="Button/Lights" unique_id=697015200]
+light_mask = 0
+visibility_layer = 0
+color = Color(0.844638, 0.5308914, 0.24911416, 1)
+energy = 5.0
+range_item_cull_mask = 2
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 1)
+shadow_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_n5ptj")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Button/Lights" unique_id=2007587337]
+material = SubResource("CanvasItemMaterial_24wba")
+amount = 256
+texture = ExtResource("9_57lp3")
+lifetime = 0.42
+explosiveness = 0.13
+process_material = SubResource("ParticleProcessMaterial_sri71")
+
+[node name="Lights" type="PointLight2D" parent="Button/Lights" unique_id=160872133]
+position = Vector2(-315.48132, 467.64282)
+rotation = -2.107528
+scale = Vector2(2.5, 2.5)
+color = Color(0.844638, 0.5308914, 0.24911416, 1)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 1)
+texture = SubResource("GradientTexture2D_n5ptj")
+
+[node name="NormalLight" type="PointLight2D" parent="Button/Lights/Lights" unique_id=1169457914]
+light_mask = 0
+visibility_layer = 0
+color = Color(0.844638, 0.5308914, 0.24911416, 1)
+energy = 5.0
+range_item_cull_mask = 2
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 1)
+shadow_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_n5ptj")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Button/Lights/Lights" unique_id=2014190943]
+material = SubResource("CanvasItemMaterial_24wba")
+amount = 256
+texture = ExtResource("9_57lp3")
+lifetime = 0.42
+explosiveness = 0.13
+process_material = SubResource("ParticleProcessMaterial_sri71")
 
 [node name="Door2" parent="." unique_id=1268886129 node_paths=PackedStringArray("buttons") instance=ExtResource("6_4d3fe")]
 position = Vector2(1768, -224)
