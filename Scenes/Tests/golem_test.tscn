@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/World/teleporter.tscn" id="5_7jp20"]
 [ext_resource type="PackedScene" path="res://Scenes/World/physics_box.tscn" id="5_box"]
 [ext_resource type="PackedScene" uid="uid://cja84qq67pm42" path="res://Scenes/Enemies/dragonfly.tscn" id="6_8l0ue"]
+[ext_resource type="PackedScene" path="res://Scenes/World/health_pack.tscn" id="7_f581e"]
 
 [sub_resource type="RectangleShape2D" id="Shape_island"]
 size = Vector2(1000, 64)
@@ -90,6 +91,9 @@ target_portal_id = &"c"
 
 [node name="Dragonfly" parent="." unique_id=2063202092 instance=ExtResource("6_8l0ue")]
 position = Vector2(478, 300)
+
+[node name="HealthPack" parent="." unique_id=2009229438 instance=ExtResource("7_f581e")]
+position = Vector2(780, 416)
 
 [connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]
 

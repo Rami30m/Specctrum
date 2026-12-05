@@ -629,7 +629,7 @@ texture = ExtResource("1_kri6y")
 metadata/_edit_lock_ = true
 
 [node name="PointLight2D5" type="PointLight2D" parent="." unique_id=1326230378]
-position = Vector2(2496, -1094)
+position = Vector2(2500, -1094)
 scale = Vector2(28.25, 28.249998)
 color = Color(0, 0.8281401, 0.8880477, 1)
 energy = 0.2

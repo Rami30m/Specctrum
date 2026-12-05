@@ -79,6 +79,19 @@ func _hook_player(player: Player) -> void:
 	player_health_changed.emit(player.health, player.max_health)
 
 
+## Heals the player by up to `amount`, capped at max_health. Returns how much was healed.
+## Does not emit Player.health_changed, so the get-hit animation doesn't play.
+func heal_player(player: Player, amount: int) -> int:
+	if not is_instance_valid(player) or amount <= 0 or player.health <= 0:
+		return 0
+	var healed := mini(amount, player.max_health - player.health)
+	if healed <= 0:
+		return 0
+	player.health += healed
+	_on_player_health_changed(player.health, player.max_health)
+	return healed
+
+
 func _on_player_health_changed(current: int, maximum: int) -> void:
 	health = current
 	player_health_changed.emit(current, maximum)
