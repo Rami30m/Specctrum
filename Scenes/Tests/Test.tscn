@@ -249,3 +249,6 @@ target_portal_id = &"a"
 
 [node name="AbilityPickup" parent="." unique_id=923811318 instance=ExtResource("10_4y0yu")]
 position = Vector2(86, 516)
+
+[node name="AbilityPickup2" parent="." unique_id=630545890 instance=ExtResource("10_4y0yu")]
+position = Vector2(86, 516)

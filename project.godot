@@ -20,6 +20,7 @@ config/icon="res://Assets/icon.svg"
 TeleportManager="*res://Scripts/World/teleport_manager.gd"
 GameState="*res://Scripts/World/game_state.gd"
 HealthUI="*res://Scenes/UI/health_ui.tscn"
+BackgroundMusic="*res://Scripts/Audio/background_music.gd"
 
 [display]
 
