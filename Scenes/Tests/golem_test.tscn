@@ -84,7 +84,7 @@ throw_damage = 3
 position = Vector2(633, 365)
 
 [node name="Teleporter" parent="." unique_id=320621029 instance=ExtResource("5_7jp20")]
-position = Vector2(75, 375)
+position = Vector2(-55, 592)
 portal_id = &"d"
 target_scene = "uid://cfjmhqe81v757"
 target_portal_id = &"c"

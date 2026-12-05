@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://l3x1k8gubfy0"]
+
+[ext_resource type="Script" uid="uid://coyb8tl4kkwco" path="res://Scripts/Weapon/impact_effect.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://chaipdwn0a8ys" path="res://Assets/Imcts/fe0001.png" id="tex_1"]
+[ext_resource type="Texture2D" uid="uid://blqlaoaeqlmij" path="res://Assets/Imcts/fe0002.png" id="tex_2"]
+[ext_resource type="Texture2D" uid="uid://s44wi73slrs2" path="res://Assets/Imcts/fe0003.png" id="tex_3"]
+[ext_resource type="Texture2D" uid="uid://c25yyqs1niibf" path="res://Assets/Imcts/fe0004.png" id="tex_4"]
+[ext_resource type="Texture2D" uid="uid://dpmh66aaj25ei" path="res://Assets/Imcts/fe0005.png" id="tex_5"]
+[ext_resource type="Texture2D" uid="uid://s1hlfuu52422" path="res://Assets/Imcts/fe0006.png" id="tex_6"]
+
+[sub_resource type="SpriteFrames" id="Frames_impact"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("tex_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_6")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 24.0
+}]
+
+[node name="ImpactEffect" type="AnimatedSprite2D" unique_id=387322376]
+z_index = 10
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("Frames_impact")
+script = ExtResource("1_script")

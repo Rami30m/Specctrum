@@ -44,6 +44,13 @@ const EnemyKnockback := preload("res://Scripts/Enemies/enemy_knockback.gd")
 ## Extra hitbox size around the box, so enemies are found just before they touch it.
 @export var hit_margin := 4.0
 
+@export_group("Hit Feedback")
+## Played on top of an enemy the thrown box damages. Empty = default Imcts sprite.
+@export var impact_scene: PackedScene = preload("res://Scenes/Weapon/impact_effect.tscn")
+## Camera shake on damaging hit: max offset in pixels. 0 = off.
+@export var hit_shake_strength := 10.0
+@export var hit_shake_duration := 0.18
+
 @export_group("Player Push")
 ## Impulse when a player first bumps into the box. Heavier boxes move less.
 @export var player_push_impulse := 5
@@ -87,6 +94,11 @@ func begin_throw(launch_velocity: Vector2) -> void:
 
 func cancel_throw() -> void:
 	_thrown = false
+
+
+## True while a player throw can still damage an enemy.
+func is_thrown() -> bool:
+	return _thrown
 
 
 ## Called by a golem. Flings the box; it hurts the first player it hits.
@@ -188,6 +200,7 @@ func _hit(enemy: Node2D) -> void:
 		return
 	cancel_throw()
 	enemy.call("take_damage", throw_damage)
+	HitFeedback.play(self, enemy, impact_scene, hit_shake_strength, hit_shake_duration)
 	hit_enemy.emit(enemy, throw_damage)
 
 
