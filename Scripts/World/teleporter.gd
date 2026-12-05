@@ -13,6 +13,8 @@ extends Area2D
 		portal_id = v
 		queue_redraw()
 @export_file("*.tscn") var target_scene: String
+## Optional enemy whose health must reach zero before players can travel.
+@export_node_path("PhysicsBody2D") var required_enemy: NodePath
 ## portal_id of the teleporter to arrive at in target_scene.
 @export var target_portal_id: StringName:
 	set(v):
@@ -29,6 +31,7 @@ extends Area2D
 # False right after the player arrives here, until they step out.
 # Stops a two-way pair from bouncing the player straight back.
 var _armed := true
+var _locked := false
 
 
 func _ready() -> void:
@@ -37,6 +40,16 @@ func _ready() -> void:
 	add_to_group(&"spawn_point")
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	if not required_enemy.is_empty():
+		_locked = true
+		var enemy := get_node_or_null(required_enemy)
+		if enemy != null and enemy.has_signal(&"health_changed"):
+			enemy.connect(&"health_changed", _on_enemy_health_changed)
+			if enemy.is_node_ready() and enemy.get("health") == 0:
+				_on_enemy_health_changed(0, 0)
+		else:
+			push_warning("Teleporter: invalid required_enemy at %s" % get_path())
+		queue_redraw()
 
 
 # --- spawn point interface (used by TeleportManager) ---
@@ -68,7 +81,7 @@ func _is_player(body: Node) -> bool:
 
 
 func _on_body_entered(body: Node) -> void:
-	if not _armed or not _is_player(body) or target_scene.is_empty():
+	if _locked or not _armed or not _is_player(body) or target_scene.is_empty():
 		return
 	TeleportManager.travel(target_scene, target_portal_id)
 
@@ -78,12 +91,34 @@ func _on_body_exited(body: Node) -> void:
 		_armed = true
 
 
+func _on_enemy_health_changed(current: int, _maximum: int) -> void:
+	if not _locked or current > 0:
+		return
+	_locked = false
+	queue_redraw()
+	# A player already in the portal won't produce a second body_entered signal.
+	_check_waiting_player.call_deferred()
+
+
+func _check_waiting_player() -> void:
+	for body in get_overlapping_bodies():
+		if _is_player(body):
+			_on_body_entered(body)
+			return
+
+
 # Placeholder visual. Swap for a sprite later.
 func _draw() -> void:
 	var size := _get_size()
 	var rect := Rect2(-size / 2.0, size)
-	draw_rect(rect, Color(pair_color, 0.35))
-	draw_rect(rect, pair_color, false, 2.0)
+	var sealed := _locked or (Engine.is_editor_hint() and not required_enemy.is_empty())
+	var color := Color(0.54, 0.43, 0.38) if sealed else pair_color
+	draw_rect(rect, Color(color, 0.35))
+	draw_rect(rect, color, false, 2.0)
+	if sealed:
+		draw_arc(Vector2(0, -3), 5, PI, TAU, 12, color.lightened(0.35), 2.0, true)
+		draw_rect(Rect2(-8, -3, 16, 12), color.lightened(0.35))
+		draw_circle(Vector2(0, 2), 1.7, color.darkened(0.65))
 	if Engine.is_editor_hint():
 		var label := str(portal_id)
 		if target_portal_id != &"":

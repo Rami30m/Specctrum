@@ -1,7 +1,10 @@
 extends Node
-## Autoload "GameState". In memory only: resets when the game closes.
-## Carries player health between scenes and remembers the last checkpoint.
-## Hooks the Player from outside, so Player.gd needs no changes.
+## Carries health between scenes. A campaign started from the menu also saves
+## its last checkpoint to disk. Standalone test scenes use in-memory checkpoints.
+
+const TUTORIAL := "res://Scenes/Campaign/tutorial.tscn"
+const CAVERN := "res://Scenes/Campaign/cavern.tscn"
+const SAVE_PATH := "user://campaign.cfg"
 
 signal checkpoint_changed
 ## For UI. Emitted only when the player walks into a Checkpoint (not on teleport arrival or respawn).
@@ -15,6 +18,7 @@ var health := -1
 ## Last checkpoint touched, in any scene. Empty = none yet.
 var checkpoint_scene := ""
 var checkpoint_id: StringName = &""
+var _campaign_active := false
 
 
 func _ready() -> void:
@@ -32,7 +36,62 @@ func _scan(node: Node) -> void:
 func set_checkpoint(scene_path: String, id: StringName) -> void:
 	checkpoint_scene = scene_path
 	checkpoint_id = id
+	if _campaign_active and scene_path in [TUTORIAL, CAVERN]:
+		var player := find_player()
+		_save_campaign_checkpoint(player.health if player else health)
 	checkpoint_changed.emit()
+
+
+func start_new_campaign() -> void:
+	_campaign_active = true
+	health = -1
+	set_checkpoint(TUTORIAL, &"")
+	TeleportManager.travel(TUTORIAL, &"")
+
+
+func has_campaign_save() -> bool:
+	return _read_campaign_save() != null
+
+
+func continue_campaign() -> bool:
+	var saved := _read_campaign_save()
+	if saved == null:
+		return false
+	_campaign_active = true
+	health = saved.get_value("campaign", "health")
+	checkpoint_scene = saved.get_value("campaign", "scene")
+	checkpoint_id = StringName(saved.get_value("campaign", "checkpoint"))
+	TeleportManager.travel(checkpoint_scene, checkpoint_id)
+	return true
+
+
+func _read_campaign_save() -> ConfigFile:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return null
+	var saved := ConfigFile.new()
+	if saved.load(SAVE_PATH) != OK:
+		return null
+	var scene = saved.get_value("campaign", "scene", "")
+	var id = saved.get_value("campaign", "checkpoint", false)
+	var hp = saved.get_value("campaign", "health", false)
+	if scene not in [TUTORIAL, CAVERN] or not id is String or not hp is int:
+		return null
+	if hp != -1 and hp < 1:
+		return null
+	return saved
+
+
+func _save_campaign_checkpoint(checkpoint_health: int) -> void:
+	var saved := ConfigFile.new()
+	saved.set_value("campaign", "scene", checkpoint_scene)
+	saved.set_value("campaign", "checkpoint", String(checkpoint_id))
+	saved.set_value("campaign", "health", checkpoint_health)
+	var pending := SAVE_PATH + ".tmp"
+	var error := saved.save(pending)
+	if error == OK:
+		error = DirAccess.rename_absolute(pending, SAVE_PATH)
+	if error != OK:
+		push_warning("Cannot save campaign checkpoint: %s" % error_string(error))
 
 
 func is_checkpoint(scene_path: String, id: StringName) -> bool:

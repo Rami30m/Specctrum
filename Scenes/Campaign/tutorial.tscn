@@ -1,0 +1,256 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Campaign/cave_backdrop.tscn" id="back"]
+[ext_resource type="PackedScene" path="res://Scenes/Campaign/stone_platform.tscn" id="platform"]
+[ext_resource type="PackedScene" path="res://Scenes/Campaign/torch.tscn" id="torch"]
+[ext_resource type="PackedScene" path="res://Scenes/Campaign/death_zone.tscn" id="death"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/dragonfly.tscn" id="bug"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/golem.tscn" id="golem"]
+[ext_resource type="PackedScene" path="res://Scenes/World/wind_vane.tscn" id="vane"]
+[ext_resource type="PackedScene" path="res://Scenes/World/door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://Scenes/World/button.tscn" id="button"]
+[ext_resource type="PackedScene" path="res://Scenes/World/checkpoint.tscn" id="seal"]
+[ext_resource type="PackedScene" path="res://Scenes/World/teleporter.tscn" id="exit"]
+
+[node name="Tutorial" type="Node2D"]
+
+[node name="Cavern" parent="." instance=ExtResource("back")]
+
+[node name="LowerIsland" parent="." instance=ExtResource("platform")]
+position = Vector2(-160, 400)
+size = Vector2(1010, 130)
+hanging_rock = true
+
+[node name="UpperIsland" parent="." instance=ExtResource("platform")]
+position = Vector2(855, 60)
+size = Vector2(2695, 140)
+hanging_rock = true
+
+[node name="ShelterOverButtonLane" parent="." instance=ExtResource("platform")]
+position = Vector2(1270, -120)
+size = Vector2(207, 28)
+
+[node name="GateLintel" parent="." instance=ExtResource("platform")]
+position = Vector2(1418, -93)
+size = Vector2(64, 25)
+
+[node name="GateHeader" parent="." instance=ExtResource("platform")]
+position = Vector2(1460, -800)
+size = Vector2(36, 732)
+
+[node name="PuzzleCeiling" parent="." instance=ExtResource("platform")]
+position = Vector2(1050, -300)
+size = Vector2(446, 38)
+
+[node name="PolishedCeiling" parent="." groups=["polished"] instance=ExtResource("platform")]
+position = Vector2(1305, -279)
+size = Vector2(125, 23)
+
+[node name="MirrorStrip" type="Line2D" parent="PolishedCeiling"]
+points = PackedVector2Array(0, 23, 125, 23)
+width = 3
+default_color = Color(0.43, 0.93, 0.98, 1)
+
+[node name="AimingMarker" type="Line2D" parent="PolishedCeiling"]
+points = PackedVector2Array(54, 17, 62, 22, 70, 17)
+width = 2
+default_color = Color(0.93, 1, 0.98, 1)
+
+[node name="FiringMark" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(1108, 55, 1120, 47, 1132, 55, 1120, 58)
+color = Color(0.67, 0.91, 0.92, 1)
+
+[node name="GalleryShadow" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(2330, -130, 2410, -158, 3095, -158, 3235, -112, 3248, 60, 2332, 60)
+color = Color(0.046, 0.065, 0.09, 1)
+z_index = -3
+
+[node name="Buttress0" type="Polygon2D" parent="GalleryShadow"]
+polygon = PackedVector2Array(2390, -132, 2416, -132, 2412, 42, 2423, 59, 2384, 59, 2393, 42)
+color = Color(0.096, 0.12, 0.145, 1)
+
+[node name="Springer0" type="Polygon2D" parent="GalleryShadow"]
+polygon = PackedVector2Array(2404, -113, 2446, -140, 2580, -140, 2610, -110, 2597, -89, 2565, -118, 2455, -118, 2416, -91)
+color = Color(0.11, 0.135, 0.16, 1)
+
+[node name="Buttress1" type="Polygon2D" parent="GalleryShadow"]
+polygon = PackedVector2Array(2622, -132, 2648, -132, 2644, 42, 2655, 59, 2616, 59, 2625, 42)
+color = Color(0.096, 0.12, 0.145, 1)
+
+[node name="Springer1" type="Polygon2D" parent="GalleryShadow"]
+polygon = PackedVector2Array(2636, -113, 2678, -140, 2812, -140, 2842, -110, 2829, -89, 2797, -118, 2687, -118, 2648, -91)
+color = Color(0.11, 0.135, 0.16, 1)
+
+[node name="Buttress2" type="Polygon2D" parent="GalleryShadow"]
+polygon = PackedVector2Array(2854, -132, 2880, -132, 2876, 42, 2887, 59, 2848, 59, 2857, 42)
+color = Color(0.096, 0.12, 0.145, 1)
+
+[node name="Springer2" type="Polygon2D" parent="GalleryShadow"]
+polygon = PackedVector2Array(2868, -113, 2910, -140, 3044, -140, 3074, -110, 3061, -89, 3029, -118, 2919, -118, 2880, -91)
+color = Color(0.11, 0.135, 0.16, 1)
+
+[node name="Buttress3" type="Polygon2D" parent="GalleryShadow"]
+polygon = PackedVector2Array(3086, -132, 3112, -132, 3108, 42, 3119, 59, 3080, 59, 3089, 42)
+color = Color(0.096, 0.12, 0.145, 1)
+
+[node name="Springer3" type="Polygon2D" parent="GalleryShadow"]
+polygon = PackedVector2Array(3100, -113, 3142, -140, 3276, -140, 3306, -110, 3293, -89, 3261, -118, 3151, -118, 3112, -91)
+color = Color(0.11, 0.135, 0.16, 1)
+
+[node name="GalleryRoof" parent="." instance=ExtResource("platform")]
+position = Vector2(2360, -207)
+size = Vector2(846, 57)
+
+[node name="Torch1" parent="." instance=ExtResource("torch")]
+position = Vector2(2460, -41)
+
+[node name="Torch2" parent="." instance=ExtResource("torch")]
+position = Vector2(2710, -41)
+
+[node name="Torch3" parent="." instance=ExtResource("torch")]
+position = Vector2(2960, -41)
+
+[node name="Torch4" parent="." instance=ExtResource("torch")]
+position = Vector2(3160, -41)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(95, 365)
+
+[node name="Camera2D" parent="Player" index="4"]
+zoom = Vector2(1.35, 1.35)
+limit_left = -420
+limit_top = -900
+limit_right = 3890
+limit_bottom = 710
+
+[node name="IslandDragonfly" parent="." instance=ExtResource("bug")]
+position = Vector2(465, 314)
+
+[node name="LiftVane" parent="." instance=ExtResource("vane")]
+position = Vector2(795, 365)
+rotation = -1.5707963
+tunnel_length = 485.0
+tunnel_width = 156.0
+wind_speed = 310.0
+duration = 6.0
+
+[node name="GateButton" parent="." instance=ExtResource("button")]
+position = Vector2(1450, -154)
+scale = Vector2(0.36, 0.36)
+mode = 1
+
+[node name="BrassRing" type="Polygon2D" parent="GateButton"]
+polygon = PackedVector2Array(64.0, 0.0, 45.25, 45.25, 0.0, 64.0, -45.25, 45.25, -64.0, 0.0, -45.25, -45.25, -0.0, -64.0, 45.25, -45.25)
+color = Color(0.82, 0.57, 0.32, 1)
+
+[node name="Socket" type="Polygon2D" parent="GateButton"]
+polygon = PackedVector2Array(48.0, 0.0, 33.94, 33.94, 0.0, 48.0, -33.94, 33.94, -48.0, 0.0, -33.94, -33.94, -0.0, -48.0, 33.94, -33.94)
+color = Color(0.13, 0.18, 0.22, 1)
+
+[node name="Center" type="Polygon2D" parent="GateButton"]
+polygon = PackedVector2Array(0, -29, 29, 0, 0, 29, -29, 0)
+color = Color(0.96, 0.72, 0.38, 1)
+
+[node name="Door" parent="." node_paths=PackedStringArray("buttons") instance=ExtResource("door")]
+position = Vector2(1450, -4)
+modulate = Color(0.82, 0.72, 0.6, 1)
+buttons = [NodePath("../GateButton")]
+stay_open_time = 8.0
+
+[node name="GateDragonfly" parent="." instance=ExtResource("bug")]
+position = Vector2(1680, -53)
+
+[node name="GalleryDragonfly" parent="." instance=ExtResource("bug")]
+position = Vector2(1870, -32)
+
+[node name="GalleryCheckpoint" parent="." instance=ExtResource("seal")]
+position = Vector2(2290, 13)
+checkpoint_id = &"gallery"
+arrival_offset = Vector2(0, 14)
+
+[node name="LedgeVane" parent="." instance=ExtResource("vane")]
+position = Vector2(3250, 26)
+tunnel_length = 320.0
+tunnel_width = 98.0
+wind_speed = 540.0
+duration = 2.2
+carry_enemies = true
+
+[node name="Golem" parent="." instance=ExtResource("golem")]
+position = Vector2(3485, 26)
+patrol_distance = 13.0
+
+[node name="Exit" parent="." instance=ExtResource("exit")]
+position = Vector2(3370, 10)
+portal_id = &"gallery_exit"
+target_scene = "res://Scenes/Campaign/cavern.tscn"
+target_portal_id = &"cavern_entry"
+required_enemy = NodePath("../Golem")
+
+[node name="DeathZone" parent="." instance=ExtResource("death")]
+position = Vector2(0, 670)
+
+[node name="MoveHint" type="Label" parent="."]
+offset_left = 30.0
+offset_top = 235.0
+offset_right = 530.0
+offset_bottom = 279.0
+mouse_filter = 2
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0.04, 0.08, 0.11, 0.96)
+theme_override_colors/font_color = Color(0.88, 0.94, 0.91, 1)
+theme_override_font_sizes/font_size = 16
+text = "A / D или ← / → — бежать    ·    Пробел — прыгать"
+
+[node name="GustHint" type="Label" parent="."]
+offset_left = 265.0
+offset_top = 190.0
+offset_right = 765.0
+offset_bottom = 234.0
+mouse_filter = 2
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0.04, 0.08, 0.11, 0.96)
+theme_override_colors/font_color = Color(0.88, 0.94, 0.91, 1)
+theme_override_font_sizes/font_size = 16
+text = "Наведи на стрекозу и отпусти ПКМ для порыва."
+
+[node name="LiftHint" type="Label" parent="."]
+offset_left = 615.0
+offset_top = 220.0
+offset_right = 970.0
+offset_bottom = 264.0
+mouse_filter = 2
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0.04, 0.08, 0.11, 0.96)
+theme_override_colors/font_color = Color(0.88, 0.94, 0.91, 1)
+theme_override_font_sizes/font_size = 16
+text = "Порывом активируй флюгер.
+Наверху сойди из потока вправо."
+
+[node name="ReboundHint" type="Label" parent="."]
+offset_left = 902.0
+offset_top = -85.0
+offset_right = 1332.0
+offset_bottom = -41.0
+mouse_filter = 2
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0.04, 0.08, 0.11, 0.96)
+theme_override_colors/font_color = Color(0.88, 0.94, 0.91, 1)
+theme_override_font_sizes/font_size = 16
+text = "Встань на метку. Зажми ЛКМ,
+наведи на светлую грань потолка и отпусти."
+
+[node name="LedgeHint" type="Label" parent="."]
+offset_left = 3010.0
+offset_top = -103.0
+offset_right = 3495.0
+offset_bottom = -59.0
+mouse_filter = 2
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0.04, 0.08, 0.11, 0.96)
+theme_override_colors/font_color = Color(0.88, 0.94, 0.91, 1)
+theme_override_font_sizes/font_size = 16
+text = "Сбей голема потоком или добей порывами."
+
+[editable path="Player"]

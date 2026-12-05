@@ -15,12 +15,15 @@ extends Area2D
 		wind_speed = maxf(value, 1.0)
 		_update_tunnel()
 @export_range(0.1, 30, 0.1, "or_greater", "suffix:s") var duration := 4.0
+## Allow the tunnel to push rigid-body enemies along its axis.
+@export var carry_enemies := false
 
 var active := false
 var _riders: Dictionary[Node2D, MovementComponent] = {}
 
 
 func _ready() -> void:
+	set_physics_process(false)
 	_update_tunnel()
 
 
@@ -43,8 +46,18 @@ func activate() -> void:
 		return
 	active = true
 	$Visual.set_active(true)
+	set_physics_process(carry_enemies)
 	for body in $Tunnel.get_overlapping_bodies():
 		_on_body_entered(body)
+
+
+func _physics_process(delta: float) -> void:
+	var axis := global_transform.x.normalized()
+	for body in $Tunnel.get_overlapping_bodies():
+		if body is RigidBody2D and body.has_method(&"on_gust_hit"):
+			var along: float = body.linear_velocity.dot(axis)
+			var gain := clampf(wind_speed - along, 0.0, wind_speed * 6.0 * delta)
+			body.apply_central_impulse(axis * gain * body.mass)
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -69,6 +82,7 @@ func _on_body_exited(body: Node2D) -> void:
 
 func _deactivate() -> void:
 	active = false
+	set_physics_process(false)
 	_clear_wind()
 	$Visual.set_active(false)
 

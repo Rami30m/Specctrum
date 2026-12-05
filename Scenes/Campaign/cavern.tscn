@@ -1,0 +1,222 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Campaign/cave_backdrop.tscn" id="1_backdrop"]
+[ext_resource type="PackedScene" path="res://Scenes/Campaign/stone_platform.tscn" id="2_stone"]
+[ext_resource type="PackedScene" path="res://Scenes/Campaign/torch.tscn" id="3_torch"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://Scenes/World/checkpoint.tscn" id="5_checkpoint"]
+[ext_resource type="PackedScene" path="res://Scenes/World/wind_vane.tscn" id="6_vane"]
+[ext_resource type="PackedScene" path="res://Scenes/World/door.tscn" id="7_gate"]
+[ext_resource type="PackedScene" path="res://Scenes/World/button.tscn" id="8_button"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/dragonfly.tscn" id="9_fly"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/golem.tscn" id="10_golem"]
+[ext_resource type="PackedScene" path="res://Scenes/World/physics_box.tscn" id="11_box"]
+[ext_resource type="PackedScene" path="res://Scenes/Campaign/death_zone.tscn" id="12_death"]
+
+[sub_resource type="RectangleShape2D" id="Shape_reflector"]
+size = Vector2(116, 10)
+
+[node name="Cavern" type="Node2D"]
+
+[node name="Backdrop" parent="." instance=ExtResource("1_backdrop")]
+deep_cavern = true
+
+[node name="EntryIsland" parent="." instance=ExtResource("2_stone")]
+position = Vector2(-120, 400)
+size = Vector2(460, 100)
+hanging_rock = true
+
+[node name="LandingIsland" parent="." instance=ExtResource("2_stone")]
+position = Vector2(735, 400)
+size = Vector2(3375, 168)
+hanging_rock = true
+
+[node name="Arrival" parent="." instance=ExtResource("5_checkpoint")]
+position = Vector2(90, 352)
+checkpoint_id = &"cavern_entry"
+arrival_offset = Vector2(0, 14)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(90, 366)
+
+[node name="CrossingVane" parent="." instance=ExtResource("6_vane")]
+position = Vector2(262, 353)
+tunnel_length = 598.0
+tunnel_width = 112.0
+wind_speed = 425.0
+
+[node name="LandingDragonfly" parent="." instance=ExtResource("9_fly")]
+position = Vector2(1010, 309)
+
+[node name="EchoLock" type="Node2D" parent="."]
+
+[node name="Recess" type="Polygon2D" parent="EchoLock"]
+z_index = -2
+color = Color(0.075, 0.14, 0.16, 1)
+polygon = PackedVector2Array(1260, -46, 1708, -46, 1708, 186, 1482, 186, 1482, 90, 1260, 90)
+
+[node name="RecessCap" parent="EchoLock" instance=ExtResource("2_stone")]
+position = Vector2(1248, -82)
+size = Vector2(465, 48)
+
+[node name="RecessLeft" parent="EchoLock" instance=ExtResource("2_stone")]
+position = Vector2(1248, -34)
+size = Vector2(31, 123)
+
+[node name="ButtonShelf" parent="EchoLock" instance=ExtResource("2_stone")]
+position = Vector2(1465, 159)
+size = Vector2(257, 39)
+
+[node name="ButtonBaffle" parent="EchoLock" instance=ExtResource("2_stone")]
+position = Vector2(1465, 77)
+size = Vector2(32, 83)
+
+[node name="FirstReflector" type="StaticBody2D" parent="EchoLock" groups=["polished"]]
+position = Vector2(1370, 36)
+rotation = -0.78539816
+
+[node name="Shape" type="CollisionShape2D" parent="EchoLock/FirstReflector"]
+shape = SubResource("Shape_reflector")
+
+[node name="Crystal" type="Polygon2D" parent="EchoLock/FirstReflector"]
+color = Color(0.33, 0.7, 0.72, 1)
+polygon = PackedVector2Array(-58, -4, 44, -4, 58, 0, 58, 5, -58, 5)
+
+[node name="Face" type="Line2D" parent="EchoLock/FirstReflector"]
+points = PackedVector2Array(-57, 5, 57, 5)
+width = 2.0
+default_color = Color(0.69, 0.98, 0.93, 1)
+
+[node name="SecondReflector" type="StaticBody2D" parent="EchoLock" groups=["polished"]]
+position = Vector2(1580, 36)
+rotation = 0.78539816
+
+[node name="Shape" type="CollisionShape2D" parent="EchoLock/SecondReflector"]
+shape = SubResource("Shape_reflector")
+
+[node name="Crystal" type="Polygon2D" parent="EchoLock/SecondReflector"]
+color = Color(0.33, 0.7, 0.72, 1)
+polygon = PackedVector2Array(-58, -4, 44, -4, 58, 0, 58, 5, -58, 5)
+
+[node name="Face" type="Line2D" parent="EchoLock/SecondReflector"]
+points = PackedVector2Array(-57, 5, 57, 5)
+width = 2.0
+default_color = Color(0.69, 0.98, 0.93, 1)
+
+[node name="FloorInlay" type="Line2D" parent="EchoLock"]
+points = PackedVector2Array(1346, 399, 1358, 399, 1370, 393, 1382, 399, 1394, 399)
+width = 3.0
+default_color = Color(0.57, 0.89, 0.84, 1)
+
+[node name="Switch" parent="EchoLock" instance=ExtResource("8_button")]
+position = Vector2(1580, 126)
+scale = Vector2(0.4, 0.4)
+mode = 1
+modulate = Color(1, 0.79, 0.38, 1)
+
+[node name="TargetRing" type="Line2D" parent="EchoLock/Switch"]
+points = PackedVector2Array(-54, -23, -23, -54, 23, -54, 54, -23, 54, 23, 23, 54, -23, 54, -54, 23)
+closed = true
+width = 8.0
+default_color = Color(1, 0.86, 0.51, 1)
+
+[node name="GateTower" parent="EchoLock" instance=ExtResource("2_stone")]
+position = Vector2(1708, -290)
+size = Vector2(64, 530)
+
+[node name="Door" parent="EchoLock" node_paths=PackedStringArray("buttons") instance=ExtResource("7_gate")]
+position = Vector2(1740, 320)
+scale = Vector2(1, 1.25)
+buttons = [NodePath("../Switch")]
+stay_open_time = 9.0
+
+[node name="PassageDragonfly" parent="." instance=ExtResource("9_fly")]
+position = Vector2(1910, 321)
+
+[node name="Gallery" type="Node2D" parent="."]
+
+[node name="BackWall" type="Polygon2D" parent="Gallery"]
+z_index = -2
+color = Color(0.039, 0.064, 0.087, 1)
+polygon = PackedVector2Array(1768, 210, 2630, 210, 2630, 400, 1768, 400)
+
+[node name="Roof" parent="Gallery" instance=ExtResource("2_stone")]
+position = Vector2(1772, 172)
+size = Vector2(872, 55)
+
+[node name="WestArch" type="Line2D" parent="Gallery"]
+z_index = -1
+points = PackedVector2Array(1850, 400, 1850, 303, 1864, 269, 1892, 253, 1931, 253, 1959, 269, 1973, 303, 1973, 400)
+width = 12.0
+default_color = Color(0.095, 0.14, 0.16, 1)
+
+[node name="EastArch" type="Line2D" parent="Gallery"]
+z_index = -1
+points = PackedVector2Array(2222, 400, 2222, 303, 2236, 269, 2264, 253, 2303, 253, 2331, 269, 2345, 303, 2345, 400)
+width = 12.0
+default_color = Color(0.095, 0.14, 0.16, 1)
+
+[node name="TorchWest" parent="Gallery" instance=ExtResource("3_torch")]
+position = Vector2(1958, 310)
+
+[node name="TorchCenter" parent="Gallery" instance=ExtResource("3_torch")]
+position = Vector2(2220, 310)
+
+[node name="TorchEast" parent="Gallery" instance=ExtResource("3_torch")]
+position = Vector2(2500, 310)
+
+[node name="Arena" type="Node2D" parent="."]
+
+[node name="WestGolem" parent="Arena" instance=ExtResource("10_golem")]
+position = Vector2(3140, 334)
+patrol_distance = 55.0
+
+[node name="EastGolem" parent="Arena" instance=ExtResource("10_golem")]
+position = Vector2(3700, 334)
+patrol_distance = 55.0
+
+[node name="LightCrate" parent="Arena" instance=ExtResource("11_box")]
+position = Vector2(2584, 383)
+size = Vector2(32, 32)
+mass = 0.2
+throw_damage = 1
+
+[node name="MediumCrate" parent="Arena" instance=ExtResource("11_box")]
+position = Vector2(2670, 375)
+mass = 0.45
+throw_damage = 2
+
+[node name="HeavyCrate" parent="Arena" instance=ExtResource("11_box")]
+position = Vector2(2770, 363)
+size = Vector2(72, 72)
+mass = 0.75
+throw_damage = 3
+
+[node name="WestSpare" parent="Arena" instance=ExtResource("11_box")]
+position = Vector2(2836, 375)
+mass = 0.45
+throw_damage = 2
+
+[node name="CenterHeavyCrate" parent="Arena" instance=ExtResource("11_box")]
+position = Vector2(3390, 363)
+size = Vector2(72, 72)
+mass = 0.75
+throw_damage = 3
+
+[node name="CenterMediumCrate" parent="Arena" instance=ExtResource("11_box")]
+position = Vector2(3465, 375)
+mass = 0.45
+throw_damage = 2
+
+[node name="EastSpare" parent="Arena" instance=ExtResource("11_box")]
+position = Vector2(3890, 363)
+size = Vector2(72, 72)
+mass = 0.75
+throw_damage = 3
+
+[node name="EndWall" parent="Arena" instance=ExtResource("2_stone")]
+position = Vector2(4030, 103)
+size = Vector2(80, 297)
+
+[node name="DeathZone" parent="." instance=ExtResource("12_death")]
+position = Vector2(0, 810)
