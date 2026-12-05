@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ps0dl3k8ghkr" path="res://Scenes/Enemies/golem.tscn" id="4_golem"]
 [ext_resource type="PackedScene" path="res://Scenes/World/teleporter.tscn" id="5_7jp20"]
 [ext_resource type="PackedScene" path="res://Scenes/World/physics_box.tscn" id="5_box"]
+[ext_resource type="PackedScene" path="res://Scenes/World/ability_pickup.tscn" id="7_cmr6f"]
 [ext_resource type="PackedScene" path="res://Scenes/World/health_pack.tscn" id="7_f581e"]
 
 [sub_resource type="RectangleShape2D" id="Shape_island"]
@@ -90,6 +91,10 @@ target_portal_id = &"c"
 
 [node name="HealthPack" parent="." unique_id=2009229438 instance=ExtResource("7_f581e")]
 position = Vector2(780, 416)
+
+[node name="AbilityPickup" parent="." unique_id=1945167490 instance=ExtResource("7_cmr6f")]
+position = Vector2(456, 393)
+ability = 4
 
 [connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]
 

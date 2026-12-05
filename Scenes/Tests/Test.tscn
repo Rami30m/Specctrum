@@ -7,8 +7,9 @@
 [ext_resource type="PackedScene" path="res://Scenes/World/physics_box.tscn" id="4_box"]
 [ext_resource type="PackedScene" path="res://Scenes/World/enemy_spawner.tscn" id="7_x6grr"]
 [ext_resource type="Script" uid="uid://d1026moibiyi5" path="res://Scripts/World/spawn_entry.gd" id="8_svan6"]
-[ext_resource type="PackedScene" path="res://Scenes/Enemies/golem.tscn" id="9_4y0yu"]
+[ext_resource type="PackedScene" uid="uid://ps0dl3k8ghkr" path="res://Scenes/Enemies/golem.tscn" id="9_4y0yu"]
 [ext_resource type="PackedScene" path="res://Scenes/World/teleporter.tscn" id="9_svan6"]
+[ext_resource type="PackedScene" path="res://Scenes/World/ability_pickup.tscn" id="10_4y0yu"]
 
 [sub_resource type="RectangleShape2D" id="Shape_crystal"]
 size = Vector2(60, 40)
@@ -241,7 +242,10 @@ position = Vector2(-25.132294, -47.2772)
 position = Vector2(1.4550276, -33.91087)
 
 [node name="Teleporter" parent="." unique_id=1131798557 instance=ExtResource("9_svan6")]
-position = Vector2(197, 510)
+position = Vector2(-349, 510)
 portal_id = &"b"
 target_scene = "uid://cfjmhqe81v757"
 target_portal_id = &"a"
+
+[node name="AbilityPickup" parent="." unique_id=923811318 instance=ExtResource("10_4y0yu")]
+position = Vector2(86, 516)

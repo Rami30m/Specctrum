@@ -1,43 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b52d378rq3qoc"]
 
-[ext_resource type="Script" path="res://Scripts/Campaign/menu.gd" id="1_menu"]
-[ext_resource type="SpriteFrames" path="res://Scenes/Player/player_animations.tres" id="2_hero"]
-
-[sub_resource type="Gradient" id="Gradient_cave"]
-offsets = PackedFloat32Array(0, 0.47, 1)
-colors = PackedColorArray(0.20, 0.38, 0.40, 1, 0.085, 0.16, 0.19, 1, 0.023, 0.047, 0.065, 1)
-
-[sub_resource type="GradientTexture2D" id="Sky"]
-gradient = SubResource("Gradient_cave")
-width = 256
-height = 256
-fill = 1
-fill_from = Vector2(0.74, 0.27)
-fill_to = Vector2(0.05, 0.95)
-
-[sub_resource type="SystemFont" id="TitleFont"]
-font_names = PackedStringArray("Georgia", "Noto Serif", "serif")
-
-[sub_resource type="StyleBoxFlat" id="Button"]
-content_margin_left = 20.0
-content_margin_right = 20.0
-bg_color = Color(0.075, 0.136, 0.155, 0.97)
-border_width_left = 2
-border_color = Color(0.48, 0.72, 0.70, 1)
-
-[sub_resource type="StyleBoxFlat" id="ButtonHover"]
-content_margin_left = 20.0
-content_margin_right = 20.0
-bg_color = Color(0.13, 0.245, 0.26, 1)
-border_width_left = 3
-border_color = Color(0.69, 0.93, 0.85, 1)
+[ext_resource type="Script" uid="uid://4vpji5el4b7x" path="res://Scripts/Campaign/menu.gd" id="1_menu"]
+[ext_resource type="SpriteFrames" uid="uid://bu8bdt75wcri0" path="res://Scenes/Player/player_animations.tres" id="2_hero"]
 
 [sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
 content_margin_left = 20.0
 content_margin_right = 20.0
-bg_color = Color(0.065, 0.10, 0.115, 0.8)
+bg_color = Color(0.065, 0.1, 0.115, 0.8)
 border_width_left = 2
-border_color = Color(0.21, 0.29, 0.30, 1)
+border_color = Color(0.21, 0.29, 0.3, 1)
 
 [sub_resource type="StyleBoxFlat" id="Focus"]
 draw_center = false
@@ -51,17 +22,46 @@ expand_margin_top = 3.0
 expand_margin_right = 3.0
 expand_margin_bottom = 3.0
 
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+content_margin_left = 20.0
+content_margin_right = 20.0
+bg_color = Color(0.13, 0.245, 0.26, 1)
+border_width_left = 3
+border_color = Color(0.69, 0.93, 0.85, 1)
+
+[sub_resource type="StyleBoxFlat" id="Button"]
+content_margin_left = 20.0
+content_margin_right = 20.0
+bg_color = Color(0.075, 0.136, 0.155, 0.97)
+border_width_left = 2
+border_color = Color(0.48, 0.72, 0.7, 1)
+
 [sub_resource type="Theme" id="MenuTheme"]
-Button/font_sizes/font_size = 24
 Button/colors/font_color = Color(0.88, 0.94, 0.91, 1)
 Button/colors/font_disabled_color = Color(0.47, 0.55, 0.56, 1)
-Button/styles/normal = SubResource("Button")
-Button/styles/hover = SubResource("ButtonHover")
-Button/styles/pressed = SubResource("ButtonHover")
-Button/styles/focus = SubResource("Focus")
+Button/font_sizes/font_size = 24
 Button/styles/disabled = SubResource("ButtonDisabled")
+Button/styles/focus = SubResource("Focus")
+Button/styles/hover = SubResource("ButtonHover")
+Button/styles/normal = SubResource("Button")
+Button/styles/pressed = SubResource("ButtonHover")
 
-[node name="MainMenu" type="Control"]
+[sub_resource type="Gradient" id="Gradient_cave"]
+offsets = PackedFloat32Array(0, 0.47, 1)
+colors = PackedColorArray(0.2, 0.38, 0.4, 1, 0.085, 0.16, 0.19, 1, 0.023, 0.047, 0.065, 1)
+
+[sub_resource type="GradientTexture2D" id="Sky"]
+gradient = SubResource("Gradient_cave")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.74, 0.27)
+fill_to = Vector2(0.05, 0.95)
+
+[sub_resource type="SystemFont" id="TitleFont"]
+font_names = PackedStringArray("Georgia", "Noto Serif", "serif")
+
+[node name="MainMenu" type="Control" unique_id=398675841]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -71,77 +71,81 @@ grow_vertical = 2
 theme = SubResource("MenuTheme")
 script = ExtResource("1_menu")
 
-[node name="Sky" type="TextureRect" parent="."]
+[node name="Sky" type="TextureRect" parent="." unique_id=1564228171]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("Sky")
 expand_mode = 1
 
-[node name="Art" type="Node2D" parent="."]
+[node name="Art" type="Node2D" parent="." unique_id=201899567]
 
-[node name="FarVault" type="Polygon2D" parent="Art"]
-color = Color(0.10, 0.19, 0.215, 1)
-polygon = PackedVector2Array(0,0, 1500,0, 1500,252, 1412,169, 1385,197, 1333,134, 1292,128, 1254,190, 1235,130, 1182,92, 1090,144, 1081,131, 1048,133, 1004,92, 960,117, 910,103, 864,144, 831,133, 774,175, 751,239, 728,186, 670,221, 633,204, 562,246, 488,234, 452,273, 418,259, 370,299, 310,282, 231,332, 183,320, 102,356, 54,344, 0,376)
+[node name="FarVault" type="Polygon2D" parent="Art" unique_id=1321834202]
+color = Color(0.1, 0.19, 0.215, 1)
+polygon = PackedVector2Array(0, 0, 1500, 0, 1500, 252, 1412, 169, 1385, 197, 1333, 134, 1292, 128, 1254, 190, 1235, 130, 1182, 92, 1090, 144, 1081, 131, 1048, 133, 1004, 92, 960, 117, 910, 103, 864, 144, 831, 133, 774, 175, 751, 239, 728, 186, 670, 221, 633, 204, 562, 246, 488, 234, 452, 273, 418, 259, 370, 299, 310, 282, 231, 332, 183, 320, 102, 356, 54, 344, 0, 376)
 
-[node name="Pillar" type="Polygon2D" parent="Art"]
+[node name="Pillar" type="Polygon2D" parent="Art" unique_id=478654124]
 color = Color(0.135, 0.25, 0.273, 1)
-polygon = PackedVector2Array(810,0, 965,0, 943,64, 925,113, 914,144, 907,480, 913,685, 927,732, 951,776, 961,1000, 824,1000, 818,784, 849,720, 862,664, 860,159, 848,123, 831,105)
+polygon = PackedVector2Array(810, 0, 965, 0, 943, 64, 925, 113, 914, 144, 907, 480, 913, 685, 927, 732, 951, 776, 961, 1000, 824, 1000, 818, 784, 849, 720, 862, 664, 860, 159, 848, 123, 831, 105)
 
-[node name="DistantIsland" type="Polygon2D" parent="Art"]
+[node name="DistantIsland" type="Polygon2D" parent="Art" unique_id=405319571]
 color = Color(0.105, 0.195, 0.214, 1)
-polygon = PackedVector2Array(606,604, 662,590, 712,596, 752,582, 822,586, 848,577, 905,584, 943,579, 969,586, 951,599, 923,609, 903,640, 883,637, 857,660, 829,652, 797,678, 774,655, 743,666, 727,644, 684,646, 665,627, 633,623)
+polygon = PackedVector2Array(606, 604, 662, 590, 712, 596, 752, 582, 822, 586, 848, 577, 905, 584, 943, 579, 969, 586, 951, 599, 923, 609, 903, 640, 883, 637, 857, 660, 829, 652, 797, 678, 774, 655, 743, 666, 727, 644, 684, 646, 665, 627, 633, 623)
 
-[node name="FarFloor" type="Polygon2D" parent="Art"]
+[node name="FarFloor" type="Polygon2D" parent="Art" unique_id=1390631814]
 color = Color(0.068, 0.13, 0.148, 1)
-polygon = PackedVector2Array(0,680, 92,706, 160,701, 232,757, 322,762, 375,787, 450,790, 490,825, 540,810, 621,841, 674,812, 718,821, 764,785, 802,798, 872,761, 926,776, 978,748, 1053,737, 1104,689, 1136,699, 1207,648, 1250,662, 1321,610, 1395,586, 1500,562, 1500,1000, 0,1000)
+polygon = PackedVector2Array(0, 680, 92, 706, 160, 701, 232, 757, 322, 762, 375, 787, 450, 790, 490, 825, 540, 810, 621, 841, 674, 812, 718, 821, 764, 785, 802, 798, 872, 761, 926, 776, 978, 748, 1053, 737, 1104, 689, 1136, 699, 1207, 648, 1250, 662, 1321, 610, 1395, 586, 1500, 562, 1500, 1000, 0, 1000)
 
-[node name="Island" type="Polygon2D" parent="Art"]
+[node name="Island" type="Polygon2D" parent="Art" unique_id=542121256]
 color = Color(0.095, 0.165, 0.176, 1)
-polygon = PackedVector2Array(947,615, 984,599, 1033,594, 1072,580, 1095,581, 1128,576, 1172,578, 1205,571, 1241,580, 1293,576, 1344,587, 1390,586, 1448,604, 1468,614, 1420,630, 1394,657, 1364,661, 1331,718, 1305,703, 1282,736, 1251,741, 1207,804, 1160,775, 1130,782, 1089,721, 1059,737, 1022,678, 1005,676, 985,635)
+polygon = PackedVector2Array(947, 615, 984, 599, 1033, 594, 1072, 580, 1095, 581, 1128, 576, 1172, 578, 1205, 571, 1241, 580, 1293, 576, 1344, 587, 1390, 586, 1448, 604, 1468, 614, 1420, 630, 1394, 657, 1364, 661, 1331, 718, 1305, 703, 1282, 736, 1251, 741, 1207, 804, 1160, 775, 1130, 782, 1089, 721, 1059, 737, 1022, 678, 1005, 676, 985, 635)
 
-[node name="CliffFace" type="Polygon2D" parent="Art/Island"]
+[node name="CliffFace" type="Polygon2D" parent="Art/Island" unique_id=6414722]
 color = Color(0.063, 0.116, 0.13, 1)
-polygon = PackedVector2Array(1053,615, 1089,605, 1132,619, 1125,652, 1171,674, 1207,804, 1160,775, 1130,782, 1089,721, 1059,737, 1022,678)
+polygon = PackedVector2Array(1053, 615, 1089, 605, 1132, 619, 1125, 652, 1171, 674, 1207, 804, 1160, 775, 1130, 782, 1089, 721, 1059, 737, 1022, 678)
 
-[node name="Ledge" type="Polygon2D" parent="Art/Island"]
+[node name="Ledge" type="Polygon2D" parent="Art/Island" unique_id=2074123220]
 color = Color(0.25, 0.393, 0.365, 1)
-polygon = PackedVector2Array(947,615, 984,599, 1033,594, 1072,580, 1095,581, 1128,576, 1172,578, 1205,571, 1241,580, 1293,576, 1344,587, 1390,586, 1448,604, 1381,600, 1319,603, 1283,592, 1236,597, 1201,586, 1139,598, 1107,592, 1064,600, 1008,607)
+polygon = PackedVector2Array(947, 615, 984, 599, 1033, 594, 1072, 580, 1095, 581, 1128, 576, 1172, 578, 1205, 571, 1241, 580, 1293, 576, 1344, 587, 1390, 586, 1448, 604, 1381, 600, 1319, 603, 1283, 592, 1236, 597, 1201, 586, 1139, 598, 1107, 592, 1064, 600, 1008, 607)
 
-[node name="PlayerPortrait" type="AnimatedSprite2D" parent="Art"]
+[node name="PlayerPortrait" type="AnimatedSprite2D" parent="Art" unique_id=1134176167]
 position = Vector2(1140, 454)
+rotation = -0.03090022
 scale = Vector2(1.36, 1.36)
-flip_h = true
 sprite_frames = ExtResource("2_hero")
-animation = &"idle"
-autoplay = "idle"
+animation = &"idle_mainMenu"
+autoplay = "idle_mainMenu"
+frame_progress = 0.3464557
+flip_h = true
 
-[node name="Menu" type="VBoxContainer" parent="."]
+[node name="Menu" type="VBoxContainer" parent="." unique_id=1387202030]
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.115
 anchor_top = 0.46
 anchor_right = 0.115
 anchor_bottom = 0.46
-offset_top = -104
-offset_right = 450
-grow_horizontal = 1
+offset_top = -104.0
+offset_right = 450.0
 theme_override_constants/separation = 34
 
-[node name="Title" type="Label" parent="Menu"]
+[node name="Title" type="Label" parent="Menu" unique_id=1232685975]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.88, 0.93, 0.86, 1)
 theme_override_fonts/font = SubResource("TitleFont")
 theme_override_font_sizes/font_size = 92
 text = "Spectrum"
 
-[node name="Actions" type="VBoxContainer" parent="Menu"]
+[node name="Actions" type="VBoxContainer" parent="Menu" unique_id=446186062]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_constants/separation = 12
 
-[node name="NewGame" type="Button" parent="Menu/Actions"]
+[node name="NewGame" type="Button" parent="Menu/Actions" unique_id=1887794926]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(290, 60)
 layout_mode = 2
@@ -149,8 +153,9 @@ mouse_default_cursor_shape = 2
 text = "Новая игра"
 alignment = 0
 
-[node name="Continue" type="Button" parent="Menu/Actions"]
+[node name="Continue" type="Button" parent="Menu/Actions" unique_id=676860165]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(290, 60)
 layout_mode = 2
 mouse_default_cursor_shape = 2

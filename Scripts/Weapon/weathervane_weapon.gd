@@ -277,11 +277,6 @@ func _process(delta: float) -> void:
 
 
 func _begin_action(button: MouseButton) -> void:
-	# Free the light from the previous action if it was not cleaned up.
-	if is_instance_valid(magic_light_child):
-		magic_light_child.queue_free()
-	magic_light_child = magic_light.instantiate()
-
 	_cancel_action()
 	_button = button
 	is_aiming = true
@@ -604,12 +599,6 @@ func _physics_process(_delta: float) -> void:
 	var force := ((want_vel - body.linear_velocity) * grab_stiffness * body.mass).limit_length(grab_max_force)
 	body.sleeping = false
 	body.apply_central_force(force)
-	if is_instance_valid(magic_light_child):
-		if magic_light_child.get_parent() == null:
-			add_child(magic_light_child)
-			magic_light_child.top_level = true
-		magic_light_child.global_position = body.global_position
-	
 	grabbed.emit(body)
 	if body.linear_velocity.length() > grab_max_speed:
 		body.linear_velocity = body.linear_velocity.limit_length(grab_max_speed)
