@@ -2,9 +2,9 @@ extends Node
 ## Carries health between scenes. A campaign started from the menu also saves
 ## its last checkpoint to disk. Standalone test scenes use in-memory checkpoints.
 
-const TUTORIAL := "res://Scenes/Campaign/tutorial.tscn"
-const CAVERN := "res://Scenes/Campaign/cavern.tscn"
-const SAVE_PATH := "user://campaign.cfg"
+const FIRST_LEVEL := "res://Scenes/Levels/Level1.tscn"
+const SECOND_LEVEL := "res://Scenes/Levels/Level2.tscn"
+const SAVE_PATH := "user://spectrum_campaign.cfg"
 
 signal checkpoint_changed
 ## For UI. Emitted only when the player walks into a Checkpoint (not on teleport arrival or respawn).
@@ -40,7 +40,7 @@ func _scan(node: Node) -> void:
 func set_checkpoint(scene_path: String, id: StringName) -> void:
 	checkpoint_scene = scene_path
 	checkpoint_id = id
-	if _campaign_active and scene_path in [TUTORIAL, CAVERN]:
+	if _campaign_active and scene_path in [FIRST_LEVEL, SECOND_LEVEL]:
 		var player := find_player()
 		_checkpoint_health = player.health if player else health
 		_save_campaign_checkpoint()
@@ -51,8 +51,8 @@ func start_new_campaign() -> void:
 	_campaign_active = true
 	_use_player_loadout = true
 	health = -1
-	set_checkpoint(TUTORIAL, &"")
-	TeleportManager.travel(TUTORIAL, &"")
+	set_checkpoint(FIRST_LEVEL, &"")
+	TeleportManager.travel(FIRST_LEVEL, &"")
 
 
 func has_campaign_save() -> bool:
@@ -88,7 +88,7 @@ func _read_campaign_save() -> ConfigFile:
 	var scene = saved.get_value("campaign", "scene", "")
 	var id = saved.get_value("campaign", "checkpoint", false)
 	var hp = saved.get_value("campaign", "health", false)
-	if scene not in [TUTORIAL, CAVERN] or not id is String or not hp is int:
+	if scene not in [FIRST_LEVEL, SECOND_LEVEL] or not id is String or not hp is int:
 		return null
 	if hp != -1 and hp < 1:
 		return null

@@ -1,21 +1,35 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dg6lhtxmbnpvx"]
 
-[ext_resource type="Shader" path="res://Scenes/Levels/island_sky.gdshader" id="1_sky"]
-[ext_resource type="Script" path="res://Scripts/World/island_sky.gd" id="2_sky"]
+[ext_resource type="Shader" uid="uid://bt2dxpjiuhspx" path="res://Scenes/Levels/island_sky.gdshader" id="1_sky"]
+[ext_resource type="Script" uid="uid://b6a0bhomw50du" path="res://Scripts/World/island_sky.gd" id="2_sky"]
+[ext_resource type="Texture2D" uid="uid://csfjo76vfxjfa" path="res://Assets/background-1/background-0.png" id="3_wfo56"]
+[ext_resource type="Texture2D" uid="uid://bl1f6l4xcp6d6" path="res://Assets/background-1/background-1.png" id="4_q12lh"]
+[ext_resource type="Texture2D" uid="uid://thftab3m78cm" path="res://Assets/background-1/background-2.png" id="5_002tq"]
 
 [sub_resource type="ShaderMaterial" id="SkyMaterial"]
 resource_local_to_scene = true
 shader = ExtResource("1_sky")
+shader_parameter/haze = Color(0.4, 0.34, 0.48, 1)
 
-[node name="IslandSky" type="CanvasLayer"]
+[node name="IslandSky" type="CanvasLayer" unique_id=1245353027]
 layer = -10
 script = ExtResource("2_sky")
 
-[node name="Sky" type="ColorRect" parent="."]
+[node name="Background0" type="Sprite2D" parent="." unique_id=1856108481]
+self_modulate = Color(1, 1, 1, 0.16)
 material = SubResource("SkyMaterial")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+instance_shader_parameters/haze_amount = 0.19
+position = Vector2(750, 500)
+texture = ExtResource("3_wfo56")
+
+[node name="Background1" type="Sprite2D" parent="." unique_id=1320620491]
+material = SubResource("SkyMaterial")
+instance_shader_parameters/haze_amount = 0.15
+position = Vector2(750, 500)
+texture = ExtResource("4_q12lh")
+
+[node name="Background2" type="Sprite2D" parent="." unique_id=1322118997]
+material = SubResource("SkyMaterial")
+instance_shader_parameters/haze_amount = 0.1
+position = Vector2(750, 500)
+texture = ExtResource("5_002tq")

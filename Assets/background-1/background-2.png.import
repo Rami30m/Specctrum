@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jyvbf7wo44ju"
-path="res://.godot/imported/b38d1855-f8dc-47ad-a987-a911fa0cc45f.jpg-2208472325793c70d9a2cf97952161f3.ctex"
+uid="uid://thftab3m78cm"
+path="res://.godot/imported/background-2.png-ffc74b62af63c1b0fe06c37c55dcdfa6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/Levels/b38d1855-f8dc-47ad-a987-a911fa0cc45f.jpg"
-dest_files=["res://.godot/imported/b38d1855-f8dc-47ad-a987-a911fa0cc45f.jpg-2208472325793c70d9a2cf97952161f3.ctex"]
+source_file="res://Assets/background-1/background-2.png"
+dest_files=["res://.godot/imported/background-2.png-ffc74b62af63c1b0fe06c37c55dcdfa6.ctex"]
 
 [params]
 

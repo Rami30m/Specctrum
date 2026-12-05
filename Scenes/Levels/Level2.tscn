@@ -1,70 +1,175 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://oefjtkc02myb"]
 
-[ext_resource type="PackedScene" path="res://Scenes/Levels/IslandSky.tscn" id="1_sky"]
-[ext_resource type="PackedScene" path="res://Scenes/Levels/IslandTerrain.tscn" id="2_terrain"]
-[ext_resource type="PackedScene" path="res://Scenes/Player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" uid="uid://dg6lhtxmbnpvx" path="res://Scenes/Levels/IslandSky.tscn" id="1_sky"]
+[ext_resource type="PackedScene" path="res://Scenes/Campaign/cave_backdrop.tscn" id="campaign_backdrop"]
+[ext_resource type="PackedScene" uid="uid://coo6ea5vd40ib" path="res://Scenes/Levels/IslandTerrain.tscn" id="2_terrain"]
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://Scenes/Player/player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://Scenes/World/teleporter.tscn" id="4_portal"]
 [ext_resource type="PackedScene" path="res://Scenes/World/ability_pickup.tscn" id="5_pickup"]
 [ext_resource type="PackedScene" path="res://Scenes/World/wind_vane.tscn" id="6_vane"]
 [ext_resource type="PackedScene" path="res://Scenes/World/checkpoint.tscn" id="7_checkpoint"]
-[ext_resource type="PackedScene" path="res://Scenes/Campaign/death_zone.tscn" id="8_abyss"]
+[ext_resource type="PackedScene" uid="uid://d1pnpen0i5ee7" path="res://Scenes/Campaign/death_zone.tscn" id="8_abyss"]
+[ext_resource type="PackedScene" uid="uid://ps0dl3k8ghkr" path="res://Scenes/Enemies/golem.tscn" id="9_golem"]
+[ext_resource type="PackedScene" uid="uid://d4d6kfy8mos4b" path="res://Scenes/World/Lights.tscn" id="10_fire"]
 
-[node name="Level2" type="Node2D"]
+[node name="Level2" type="Node2D" unique_id=347046069]
 
-[node name="Sky" parent="." instance=ExtResource("1_sky")]
+[node name="CaveBackdrop" parent="." instance=ExtResource("campaign_backdrop")]
+layer = -11
+deep_cavern = true
 
-[node name="Island" parent="." instance=ExtResource("2_terrain")]
+[node name="Sky" parent="." unique_id=706242034 instance=ExtResource("1_sky")]
 
-[node name="PitPortal" parent="." instance=ExtResource("4_portal")]
+[node name="Island" parent="." unique_id=1560175629 instance=ExtResource("2_terrain")]
+
+[node name="EveningLight" type="CanvasModulate" parent="." unique_id=1067305207]
+color = Color(0, 0, 0, 1)
+
+[node name="RakingLight" type="DirectionalLight2D" parent="." unique_id=1716374731]
+rotation = -0.7
+color = Color(1, 0.87, 0.77, 1)
+height = 0.65
+
+[node name="PitPortal" parent="." unique_id=1404154293 instance=ExtResource("4_portal")]
 position = Vector2(96, 592)
 portal_id = &"island_pit"
 target_scene = "res://Scenes/Levels/Level1.tscn"
 target_portal_id = &"c"
 arrival_offset = Vector2(0, 12)
 
-[node name="Player" parent="." instance=ExtResource("3_player")]
+[node name="Player" parent="." unique_id=401168607 instance=ExtResource("3_player")]
 position = Vector2(164, 605)
 
-[node name="Camera2D" parent="Player" index="4"]
+[node name="Camera2D" parent="Player" index="4" unique_id=747324586]
 limit_left = -1050
-limit_top = -1270
-limit_right = 2730
-limit_bottom = 1840
+limit_top = -3270
+limit_right = 3050
+limit_bottom = 1960
 
-[node name="GustPickup" parent="." instance=ExtResource("5_pickup")]
+[node name="GustPickup" parent="." unique_id=1462109278 instance=ExtResource("5_pickup")]
 position = Vector2(236, 604)
-ability = 2
 
-[node name="PitLift" parent="." instance=ExtResource("6_vane")]
-position = Vector2(416, 606)
-rotation = -1.5707963
+[node name="PitLift" parent="." unique_id=1842370378 instance=ExtResource("6_vane")]
+position = Vector2(288, 606)
+rotation = -1.3962634
 tunnel_length = 530.0
-tunnel_width = 192.0
+tunnel_width = 350.0
 wind_speed = 390.0
 duration = 5.5
 
-[node name="CrosswindVane" parent="." instance=ExtResource("6_vane")]
-position = Vector2(812, 222)
-rotation = -0.9075712
-tunnel_length = 660.0
-tunnel_width = 200.0
-wind_speed = 540.0
-duration = 4.2
+[node name="EastGalleryLift" parent="." unique_id=1926505057 instance=ExtResource("6_vane")]
+position = Vector2(2240, -162)
+rotation = -1.7
+tunnel_length = 584.0
+tunnel_width = 180.0
+wind_speed = 430.0
+duration = 5.0
 
-[node name="CrownVane" parent="." instance=ExtResource("6_vane")]
-position = Vector2(1460, -98)
-rotation = -1.2566371
-tunnel_length = 565.0
-tunnel_width = 185.0
-wind_speed = 510.0
-duration = 4.5
+[node name="WestButtressLift" parent="." unique_id=1524088126 instance=ExtResource("6_vane")]
+position = Vector2(480, -930)
+rotation = -1.42
+tunnel_length = 590.0
+tunnel_width = 216.0
+wind_speed = 450.0
+duration = 5.0
 
-[node name="SummitCheckpoint" parent="." instance=ExtResource("7_checkpoint")]
-position = Vector2(1890, -432)
+[node name="CrownVane" parent="." unique_id=346782075 instance=ExtResource("6_vane")]
+position = Vector2(2390, -1762)
+rotation = -1.7
+tunnel_length = 600.0
+tunnel_width = 210.0
+wind_speed = 465.0
+duration = 5.0
+
+[node name="GalleryGolem" parent="." unique_id=1056053720 instance=ExtResource("9_golem")]
+position = Vector2(1888, -194)
+patrol_distance = 76.0
+
+[node name="AggroArea" parent="GalleryGolem" index="2" unique_id=765380060]
+scale = Vector2(1, 1)
+
+[node name="ButtressGolem" parent="." unique_id=162851386 instance=ExtResource("9_golem")]
+position = Vector2(780, -962)
+patrol_distance = 83.0
+
+[node name="AggroArea" parent="ButtressGolem" index="2" unique_id=765380060]
+scale = Vector2(1, 1)
+
+[node name="GalleryCheckpoint" parent="." unique_id=1026869703 instance=ExtResource("7_checkpoint")]
+position = Vector2(1952, -624)
+checkpoint_id = &"island_gallery"
+arrival_offset = Vector2(0, 12)
+
+[node name="BelfryCheckpoint" parent="." unique_id=10977311 instance=ExtResource("7_checkpoint")]
+position = Vector2(1848, -1776)
+checkpoint_id = &"island_belfry"
+arrival_offset = Vector2(0, 12)
+
+[node name="SummitCheckpoint" parent="." unique_id=1275183281 instance=ExtResource("7_checkpoint")]
+position = Vector2(800, -2608)
 checkpoint_id = &"island_summit"
 arrival_offset = Vector2(0, 12)
 
-[node name="Abyss" parent="." instance=ExtResource("8_abyss")]
-position = Vector2(0, 1984)
+[node name="Abyss" parent="." unique_id=1050063096 instance=ExtResource("8_abyss")]
+position = Vector2(0, 2112)
+
+[node name="Braziers" type="Node2D" parent="." unique_id=2067166784]
+
+[node name="Pit" parent="Braziers" unique_id=453884109 instance=ExtResource("10_fire")]
+position = Vector2(45, 621)
+scale = Vector2(1.6, 1.6)
+energy = 16.0
+texture_scale = 2.6
+height = 55.0
+
+[node name="LowerLip" parent="Braziers" unique_id=2116439692 instance=ExtResource("10_fire")]
+position = Vector2(828, 243)
+scale = Vector2(1.5, 1.5)
+texture_scale = 2.2
+height = 48.0
+
+[node name="EastGallery" parent="Braziers" unique_id=1184809417 instance=ExtResource("10_fire")]
+position = Vector2(2016, -208)
+scale = Vector2(1.8, 1.8)
+texture_scale = 2.6
+height = 58.0
+
+[node name="GalleryParapet" parent="Braziers" unique_id=2038527349 instance=ExtResource("10_fire")]
+position = Vector2(2032, -589)
+scale = Vector2(1.4, 1.4)
+texture_scale = 2.3
+height = 48.0
+
+[node name="WestButtress" parent="Braziers" unique_id=350260102 instance=ExtResource("10_fire")]
+position = Vector2(688, -978)
+scale = Vector2(1.8, 1.8)
+texture_scale = 2.6
+height = 58.0
+
+[node name="LowerBattlement" parent="Braziers" unique_id=1840327634 instance=ExtResource("10_fire")]
+position = Vector2(720, -1358)
+scale = Vector2(1.4, 1.4)
+texture_scale = 2.3
+height = 48.0
+
+[node name="Belfry" parent="Braziers" unique_id=990381121 instance=ExtResource("10_fire")]
+position = Vector2(2048, -1808)
+scale = Vector2(1.8, 1.8)
+texture_scale = 2.6
+height = 58.0
+
+[node name="CrownLanding" parent="Braziers" unique_id=633136958 instance=ExtResource("10_fire")]
+position = Vector2(2130, -2190)
+scale = Vector2(1.4, 1.4)
+texture_scale = 2.3
+height = 48.0
+
+[node name="Summit" parent="Braziers" unique_id=1703792663 instance=ExtResource("10_fire")]
+position = Vector2(960, -2640)
+scale = Vector2(1.8, 1.8)
+texture_scale = 2.6
+height = 58.0
 
 [editable path="Player"]
+[editable path="GalleryGolem"]
+[editable path="ButtressGolem"]

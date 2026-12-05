@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[sub_resource type="CanvasItemMaterial" id="RuneLight"]
+light_mode = 1
+
+[sub_resource type="StyleBoxEmpty" id="TextInset"]
+content_margin_left = 39.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+
+[node name="RuneInscription" type="Label"]
+material = SubResource("RuneLight")
+z_index = 12
+offset_right = 372.0
+offset_bottom = 62.0
+mouse_filter = 2
+theme_override_styles/normal = SubResource("TextInset")
+theme_override_colors/font_color = Color(0.93, 0.93, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.025, 0.065, 0.075, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_constants/line_spacing = 1
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Etching" type="Node2D" parent="."]
+show_behind_parent = true
+use_parent_material = true
+
+[node name="Slate" type="Polygon2D" parent="Etching"]
+use_parent_material = true
+polygon = PackedVector2Array(0, 24, 14, 5, 42, 2, 350, 4, 371, 13, 365, 45, 354, 56, 43, 60, 13, 55, 0, 39)
+vertex_colors = PackedColorArray(0.045, 0.11, 0.13, 0.5, 0.055, 0.13, 0.15, 0.86, 0.043, 0.10, 0.12, 0.91, 0.043, 0.085, 0.10, 0.75, 0.045, 0.095, 0.10, 0.12, 0.045, 0.095, 0.10, 0.25, 0.043, 0.085, 0.10, 0.66, 0.032, 0.075, 0.09, 0.9, 0.055, 0.13, 0.15, 0.86, 0.045, 0.11, 0.13, 0.5)
+
+[node name="GoldSeam" type="Line2D" parent="Etching"]
+use_parent_material = true
+points = PackedVector2Array(7, 19, 18, 7, 41, 5, 81, 5)
+width = 1.0
+default_color = Color(0.86, 0.69, 0.39, 0.65)
+antialiased = true
+
+[node name="LowerSeam" type="Line2D" parent="Etching"]
+use_parent_material = true
+points = PackedVector2Array(9, 46, 17, 54, 41, 57, 63, 57)
+width = 1.0
+default_color = Color(0.43, 0.71, 0.69, 0.5)
+antialiased = true
+
+[node name="RuneHalo" type="Polygon2D" parent="Etching"]
+use_parent_material = true
+polygon = PackedVector2Array(19, 14, 31, 31, 19, 48, 7, 31)
+color = Color(0.40, 0.84, 0.79, 0.12)
+
+[node name="Rune" type="Line2D" parent="Etching"]
+use_parent_material = true
+points = PackedVector2Array(19, 17, 27, 30, 19, 42, 12, 32, 19, 21, 19, 46)
+width = 1.5
+default_color = Color(0.64, 0.93, 0.87, 1)
+antialiased = true
+
+[node name="RuneEye" type="Polygon2D" parent="Etching"]
+use_parent_material = true
+polygon = PackedVector2Array(19, 26, 22, 30, 19, 34, 16, 30)
+color = Color(1, 0.82, 0.48, 1)

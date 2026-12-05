@@ -1,17 +1,16 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d1pnpen0i5ee7"]
 
-[ext_resource type="Script" path="res://Scripts/Campaign/death_zone.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://bs1ydoti7rsyo" path="res://Scripts/Campaign/death_zone.gd" id="1_script"]
 
 [sub_resource type="WorldBoundaryShape2D" id="Shape_abyss"]
-normal = Vector2(0, -1)
 
-[node name="DeathZone" type="Area2D"]
+[node name="DeathZone" type="Area2D" unique_id=569816382]
 collision_layer = 0
 collision_mask = 4294967295
 monitorable = false
 script = ExtResource("1_script")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1515387906]
 shape = SubResource("Shape_abyss")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
