@@ -126,6 +126,7 @@ var hint_direction := Vector2.ZERO
 var is_aiming := false
 
 @onready var _hints = preload("res://Scenes/UI/weapon_hints.tscn").instantiate()
+@onready var _skills = preload("res://Scenes/UI/skill_cooldowns.tscn").instantiate()
 var _cursor_point := PhysicsPointQueryParameters2D.new()
 var _cursor_area := PhysicsShapeQueryParameters2D.new()
 
@@ -175,6 +176,8 @@ func _ready() -> void:
 	_cursor_area.shape = radius
 	_hints.name = &"WeaponHints"
 	add_child(_hints)
+	_skills.name = &"SkillCooldowns"
+	add_child(_skills)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -204,6 +207,7 @@ func _process(delta: float) -> void:
 	_cooldown_left = maxf(_cooldown_left - delta, 0.0)
 	_pebble_cooldown_left = maxf(_pebble_cooldown_left - delta, 0.0)
 	_flash_left = maxf(_flash_left - delta, 0.0)
+	_skills.set_cooldowns(_cooldown_left, gust_cooldown, _pebble_cooldown_left, pebble_cooldown)
 
 	var want := Vector2.ZERO
 	if is_aiming:

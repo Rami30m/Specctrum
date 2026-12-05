@@ -2,6 +2,8 @@ extends RigidBody2D
 
 signal health_changed(current: int, maximum: int)
 
+const EnemyKnockback := preload("res://Scripts/Enemies/enemy_knockback.gd")
+
 @export_range(1, 100) var max_health := 5
 @export var walk_speed := 48.0
 @export var walk_acceleration := 210.0
@@ -13,6 +15,18 @@ signal health_changed(current: int, maximum: int)
 		show_attack_area = value
 		queue_redraw()
 
+@export_group("Box Wrecking")
+## Every PhysicsBox the golem touches is wrecked. This is the chance it gets
+## smashed to debris; otherwise the golem throws it (and the box hurts the player).
+@export_range(0.0, 1.0) var box_smash_chance := 0.5
+## Launch velocity of a thrown box. x is flipped toward the box's side.
+@export var box_throw_velocity := Vector2(320.0, -300.0)
+## How far past the golem's body a box still counts as touching.
+@export var box_reach := 8.0
+## A thrown box is left alone for this long, so it is not re-hit while flying off.
+@export var box_rehit_delay := 0.6
+@export_group("")
+
 @onready var health := max_health
 @onready var _home_x := global_position.x
 @onready var _aggro: Area2D = $AggroArea
@@ -20,6 +34,47 @@ signal health_changed(current: int, maximum: int)
 
 var _patrol_direction := 1.0
 var _attack_cooldown := 0.0
+var _box_sensor: Area2D
+## PhysicsBox -> msec time until which the golem ignores it.
+var _box_ignore_until := {}
+
+
+func _ready() -> void:
+	# Built in code so golem.tscn stays untouched. Boxes add a collision exception
+	# with enemies, so the golem never bumps them physically; this area finds them.
+	var body_shape := $CollisionShape2D.shape as RectangleShape2D
+	var rect := RectangleShape2D.new()
+	rect.size = body_shape.size + Vector2.ONE * box_reach * 2.0
+	var sensor_shape := CollisionShape2D.new()
+	sensor_shape.shape = rect
+	_box_sensor = Area2D.new()
+	_box_sensor.collision_layer = 0
+	_box_sensor.monitorable = false
+	_box_sensor.add_child(sensor_shape)
+	add_child(_box_sensor)
+
+
+func _physics_process(_delta: float) -> void:
+	if health == 0:
+		return
+	var now := Time.get_ticks_msec()
+	for box in _box_ignore_until.keys():
+		if not is_instance_valid(box) or now >= _box_ignore_until[box]:
+			_box_ignore_until.erase(box)
+	for body in _box_sensor.get_overlapping_bodies():
+		if body is PhysicsBox and not body.is_queued_for_deletion() and not _box_ignore_until.has(body):
+			_wreck_box(body)
+
+
+func _wreck_box(box: PhysicsBox) -> void:
+	if randf() < box_smash_chance:
+		box.smash()
+		return
+	var side := signf(box.global_position.x - global_position.x)
+	if is_zero_approx(side):
+		side = _patrol_direction
+	box.golem_throw(Vector2(box_throw_velocity.x * side, box_throw_velocity.y))
+	_box_ignore_until[box] = Time.get_ticks_msec() + int(box_rehit_delay * 1000.0)
 
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
@@ -42,6 +97,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 			direction = 0.0
 			if _attack_cooldown <= 0.0:
 				_attack_cooldown = attack_interval
+				EnemyKnockback.push_away(target, x, _patrol_direction)
 				target.take_damage(melee_damage)
 		else:
 			direction = signf(target.global_position.x - x)
@@ -69,9 +125,13 @@ func on_gust_hit(impulse: Vector2, damage: int) -> void:
 	take_damage(damage)
 
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int, from_player := true) -> void:
 	if amount <= 0 or health == 0:
 		return
+	if from_player:
+		var target := _player_in(_melee)
+		if target != null:
+			EnemyKnockback.push_away(target, global_position.x, _patrol_direction)
 	health = maxi(0, health - amount)
 	health_changed.emit(health, max_health)
 	if health == 0:
@@ -79,7 +139,7 @@ func take_damage(amount: int) -> void:
 
 
 func die() -> void:
-	take_damage(health)
+	take_damage(health, false)
 
 
 func _draw() -> void:

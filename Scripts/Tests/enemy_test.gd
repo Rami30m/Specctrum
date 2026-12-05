@@ -8,20 +8,7 @@ extends Node2D
 
 
 func _ready() -> void:
-	player.health_changed.connect(_show_player_hp)
-	enemy.health_changed.connect(_show_enemy_hp)
-	_show_player_hp(player.health, player.max_health)
-	_show_enemy_hp(enemy.health, enemy.max_health)
 	player.died.connect(_restart_after_death, CONNECT_ONE_SHOT)
-
-
-func _show_player_hp(current: int, maximum: int) -> void:
-	$DevHUD/PlayerHP.text = "Игрок   %d / %d HP" % [current, maximum]
-
-
-func _show_enemy_hp(current: int, maximum: int) -> void:
-	$DevHUD/EnemyHP.text = "%s   %d / %d HP" % [enemy_name, current, maximum]
-
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F3:

@@ -23,6 +23,66 @@
 [ext_resource type="Texture2D" uid="uid://ofejipl4uhg0" path="res://Assets/Idle/BaseColor/0021.png" id="BaseColor_0021"]
 [ext_resource type="Texture2D" uid="uid://bxaruuexyp4i4" path="res://Assets/Idle/BaseColor/0022.png" id="BaseColor_0022"]
 [ext_resource type="Texture2D" uid="uid://diojhobqaedpr" path="res://Assets/Idle/BaseColor/0023.png" id="BaseColor_0023"]
+[ext_resource type="Texture2D" uid="uid://c2d5knvjsx8kq" path="res://Assets/GetHit/BaseColor/0001.png" id="BaseColor_GetHit_0001"]
+[ext_resource type="Texture2D" uid="uid://dok5a57j7evb0" path="res://Assets/GetHit/BaseColor/0002.png" id="BaseColor_GetHit_0002"]
+[ext_resource type="Texture2D" uid="uid://c6s4emy5t3f25" path="res://Assets/GetHit/BaseColor/0003.png" id="BaseColor_GetHit_0003"]
+[ext_resource type="Texture2D" uid="uid://c01r7d5byricf" path="res://Assets/GetHit/BaseColor/0004.png" id="BaseColor_GetHit_0004"]
+[ext_resource type="Texture2D" uid="uid://6krgmk2woih4" path="res://Assets/GetHit/BaseColor/0005.png" id="BaseColor_GetHit_0005"]
+[ext_resource type="Texture2D" uid="uid://3yo6ll5c5dbo" path="res://Assets/GetHit/BaseColor/0006.png" id="BaseColor_GetHit_0006"]
+[ext_resource type="Texture2D" uid="uid://lmnfc26tehnb" path="res://Assets/GetHit/BaseColor/0007.png" id="BaseColor_GetHit_0007"]
+[ext_resource type="Texture2D" uid="uid://c2owot3n7carj" path="res://Assets/GetHit/BaseColor/0008.png" id="BaseColor_GetHit_0008"]
+[ext_resource type="Texture2D" uid="uid://dmmacvb0uxsj6" path="res://Assets/GetHit/BaseColor/0009.png" id="BaseColor_GetHit_0009"]
+[ext_resource type="Texture2D" uid="uid://bb7h0a3edkoqo" path="res://Assets/GetHit/BaseColor/0010.png" id="BaseColor_GetHit_0010"]
+[ext_resource type="Texture2D" uid="uid://dfewguka1vk61" path="res://Assets/GetHit/BaseColor/0011.png" id="BaseColor_GetHit_0011"]
+[ext_resource type="Texture2D" uid="uid://b5hnftipyvk4r" path="res://Assets/GetHit/BaseColor/0012.png" id="BaseColor_GetHit_0012"]
+[ext_resource type="Texture2D" uid="uid://4dmiv3d3mgxe" path="res://Assets/Jump/BaseColor/0001.png" id="BaseColor_Jump_0001"]
+[ext_resource type="Texture2D" uid="uid://b8c2tiltjevmc" path="res://Assets/Jump/BaseColor/0002.png" id="BaseColor_Jump_0002"]
+[ext_resource type="Texture2D" uid="uid://dpos68ddcvjwg" path="res://Assets/Jump/BaseColor/0003.png" id="BaseColor_Jump_0003"]
+[ext_resource type="Texture2D" uid="uid://fdng2q78f8lq" path="res://Assets/Jump/BaseColor/0004.png" id="BaseColor_Jump_0004"]
+[ext_resource type="Texture2D" uid="uid://duxrl20htdcrv" path="res://Assets/Jump/BaseColor/0005.png" id="BaseColor_Jump_0005"]
+[ext_resource type="Texture2D" uid="uid://k5byj88j1h03" path="res://Assets/Jump/BaseColor/0006.png" id="BaseColor_Jump_0006"]
+[ext_resource type="Texture2D" uid="uid://dxhsiwy1hfk2m" path="res://Assets/Jump/BaseColor/0007.png" id="BaseColor_Jump_0007"]
+[ext_resource type="Texture2D" uid="uid://d2pj57luelrnm" path="res://Assets/Jump/BaseColor/0008.png" id="BaseColor_Jump_0008"]
+[ext_resource type="Texture2D" uid="uid://l66xv1467cb6" path="res://Assets/Jump/BaseColor/0009.png" id="BaseColor_Jump_0009"]
+[ext_resource type="Texture2D" uid="uid://ci8y3c3ykw336" path="res://Assets/Jump/BaseColor/0010.png" id="BaseColor_Jump_0010"]
+[ext_resource type="Texture2D" uid="uid://cmbqno18dvpvg" path="res://Assets/Jump/BaseColor/0011.png" id="BaseColor_Jump_0011"]
+[ext_resource type="Texture2D" uid="uid://3fbfi3aapbli" path="res://Assets/Jump/BaseColor/0012.png" id="BaseColor_Jump_0012"]
+[ext_resource type="Texture2D" uid="uid://baub3hlwrn8ar" path="res://Assets/Levitate/BaseColor/0001.png" id="BaseColor_Levitate_0001"]
+[ext_resource type="Texture2D" uid="uid://cp5lejw55f1tn" path="res://Assets/Levitate/BaseColor/0002.png" id="BaseColor_Levitate_0002"]
+[ext_resource type="Texture2D" uid="uid://jvvk2iikk16p" path="res://Assets/Levitate/BaseColor/0003.png" id="BaseColor_Levitate_0003"]
+[ext_resource type="Texture2D" uid="uid://w7umnr1le7vq" path="res://Assets/Levitate/BaseColor/0004.png" id="BaseColor_Levitate_0004"]
+[ext_resource type="Texture2D" uid="uid://b135yihbiflia" path="res://Assets/Levitate/BaseColor/0005.png" id="BaseColor_Levitate_0005"]
+[ext_resource type="Texture2D" uid="uid://bq8eco5updkii" path="res://Assets/Levitate/BaseColor/0006.png" id="BaseColor_Levitate_0006"]
+[ext_resource type="Texture2D" uid="uid://if5itapuhl0d" path="res://Assets/Levitate/BaseColor/0007.png" id="BaseColor_Levitate_0007"]
+[ext_resource type="Texture2D" uid="uid://c2xkk0ccwpxm5" path="res://Assets/Levitate/BaseColor/0008.png" id="BaseColor_Levitate_0008"]
+[ext_resource type="Texture2D" uid="uid://b3chm8lcn3sst" path="res://Assets/Levitate/BaseColor/0009.png" id="BaseColor_Levitate_0009"]
+[ext_resource type="Texture2D" uid="uid://uvhm1k2w785e" path="res://Assets/Levitate/BaseColor/0010.png" id="BaseColor_Levitate_0010"]
+[ext_resource type="Texture2D" uid="uid://esev8g4bpnnj" path="res://Assets/Levitate/BaseColor/0011.png" id="BaseColor_Levitate_0011"]
+[ext_resource type="Texture2D" uid="uid://b0tj1pcq4pwss" path="res://Assets/Levitate/BaseColor/0012.png" id="BaseColor_Levitate_0012"]
+[ext_resource type="Texture2D" uid="uid://yhu4htveywlr" path="res://Assets/Run/BaseColor/0001.png" id="BaseColor_Run_0001"]
+[ext_resource type="Texture2D" uid="uid://bwuxcimu84ots" path="res://Assets/Run/BaseColor/0002.png" id="BaseColor_Run_0002"]
+[ext_resource type="Texture2D" uid="uid://dvq4f28bvxfx8" path="res://Assets/Run/BaseColor/0003.png" id="BaseColor_Run_0003"]
+[ext_resource type="Texture2D" uid="uid://btx0xkcb10yvd" path="res://Assets/Run/BaseColor/0004.png" id="BaseColor_Run_0004"]
+[ext_resource type="Texture2D" uid="uid://cdwiu5a7w3jjr" path="res://Assets/Run/BaseColor/0005.png" id="BaseColor_Run_0005"]
+[ext_resource type="Texture2D" uid="uid://t5pvvb0wefm" path="res://Assets/Run/BaseColor/0006.png" id="BaseColor_Run_0006"]
+[ext_resource type="Texture2D" uid="uid://d378afwi366yk" path="res://Assets/Run/BaseColor/0007.png" id="BaseColor_Run_0007"]
+[ext_resource type="Texture2D" uid="uid://bgdqf0janle1x" path="res://Assets/Run/BaseColor/0008.png" id="BaseColor_Run_0008"]
+[ext_resource type="Texture2D" uid="uid://1o24d1o32mqq" path="res://Assets/Run/BaseColor/0009.png" id="BaseColor_Run_0009"]
+[ext_resource type="Texture2D" uid="uid://chvps8omlrqow" path="res://Assets/Run/BaseColor/0010.png" id="BaseColor_Run_0010"]
+[ext_resource type="Texture2D" uid="uid://dmn1pey4vghpj" path="res://Assets/Run/BaseColor/0011.png" id="BaseColor_Run_0011"]
+[ext_resource type="Texture2D" uid="uid://0hss3l2y4rah" path="res://Assets/Run/BaseColor/0012.png" id="BaseColor_Run_0012"]
+[ext_resource type="Texture2D" uid="uid://b47alf4tfd1k8" path="res://Assets/Run/BaseColor/0013.png" id="BaseColor_Run_0013"]
+[ext_resource type="Texture2D" uid="uid://wrlfdaob4tb6" path="res://Assets/Run/BaseColor/0014.png" id="BaseColor_Run_0014"]
+[ext_resource type="Texture2D" uid="uid://bnk2tqiea501o" path="res://Assets/Run/BaseColor/0015.png" id="BaseColor_Run_0015"]
+[ext_resource type="Texture2D" uid="uid://byd3v0rlsqm3" path="res://Assets/Run/BaseColor/0016.png" id="BaseColor_Run_0016"]
+[ext_resource type="Texture2D" uid="uid://du0g2a05vtmsd" path="res://Assets/Run/BaseColor/0017.png" id="BaseColor_Run_0017"]
+[ext_resource type="Texture2D" uid="uid://ccun1lppwy8o0" path="res://Assets/Run/BaseColor/0018.png" id="BaseColor_Run_0018"]
+[ext_resource type="Texture2D" uid="uid://bfwhimphck54n" path="res://Assets/Run/BaseColor/0019.png" id="BaseColor_Run_0019"]
+[ext_resource type="Texture2D" uid="uid://dkaym6ii5qrth" path="res://Assets/Run/BaseColor/0020.png" id="BaseColor_Run_0020"]
+[ext_resource type="Texture2D" uid="uid://bn4tgu0ma3cou" path="res://Assets/Run/BaseColor/0021.png" id="BaseColor_Run_0021"]
+[ext_resource type="Texture2D" uid="uid://smy5xjeei30d" path="res://Assets/Run/BaseColor/0022.png" id="BaseColor_Run_0022"]
+[ext_resource type="Texture2D" uid="uid://cdm16tet8efdj" path="res://Assets/Run/BaseColor/0023.png" id="BaseColor_Run_0023"]
+[ext_resource type="Texture2D" uid="uid://dx7p6yvuuiihl" path="res://Assets/Run/BaseColor/0024.png" id="BaseColor_Run_0024"]
 [ext_resource type="Texture2D" uid="uid://d116vhq0rqycy" path="res://Assets/Idle/Normal/0001.png" id="Normal_0001"]
 [ext_resource type="Texture2D" uid="uid://u2ll48d8vmug" path="res://Assets/Idle/Normal/0002.png" id="Normal_0002"]
 [ext_resource type="Texture2D" uid="uid://5ikapc4guqmr" path="res://Assets/Idle/Normal/0003.png" id="Normal_0003"]
@@ -46,126 +106,114 @@
 [ext_resource type="Texture2D" uid="uid://b4utme61fhptw" path="res://Assets/Idle/Normal/0021.png" id="Normal_0021"]
 [ext_resource type="Texture2D" uid="uid://d2gi8wq5lklwg" path="res://Assets/Idle/Normal/0022.png" id="Normal_0022"]
 [ext_resource type="Texture2D" uid="uid://b2uuqpn0rhvjb" path="res://Assets/Idle/Normal/0023.png" id="Normal_0023"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0001.png" id="BaseColor_Run_0001"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0001.png" id="Normal_Run_0001"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0002.png" id="BaseColor_Run_0002"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0002.png" id="Normal_Run_0002"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0003.png" id="BaseColor_Run_0003"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0003.png" id="Normal_Run_0003"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0004.png" id="BaseColor_Run_0004"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0004.png" id="Normal_Run_0004"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0005.png" id="BaseColor_Run_0005"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0005.png" id="Normal_Run_0005"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0006.png" id="BaseColor_Run_0006"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0006.png" id="Normal_Run_0006"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0007.png" id="BaseColor_Run_0007"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0007.png" id="Normal_Run_0007"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0008.png" id="BaseColor_Run_0008"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0008.png" id="Normal_Run_0008"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0009.png" id="BaseColor_Run_0009"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0009.png" id="Normal_Run_0009"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0010.png" id="BaseColor_Run_0010"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0010.png" id="Normal_Run_0010"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0011.png" id="BaseColor_Run_0011"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0011.png" id="Normal_Run_0011"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0012.png" id="BaseColor_Run_0012"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0012.png" id="Normal_Run_0012"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0013.png" id="BaseColor_Run_0013"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0013.png" id="Normal_Run_0013"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0014.png" id="BaseColor_Run_0014"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0014.png" id="Normal_Run_0014"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0015.png" id="BaseColor_Run_0015"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0015.png" id="Normal_Run_0015"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0016.png" id="BaseColor_Run_0016"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0016.png" id="Normal_Run_0016"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0017.png" id="BaseColor_Run_0017"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0017.png" id="Normal_Run_0017"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0018.png" id="BaseColor_Run_0018"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0018.png" id="Normal_Run_0018"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0019.png" id="BaseColor_Run_0019"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0019.png" id="Normal_Run_0019"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0020.png" id="BaseColor_Run_0020"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0020.png" id="Normal_Run_0020"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0021.png" id="BaseColor_Run_0021"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0021.png" id="Normal_Run_0021"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0022.png" id="BaseColor_Run_0022"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0022.png" id="Normal_Run_0022"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0023.png" id="BaseColor_Run_0023"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0023.png" id="Normal_Run_0023"]
-[ext_resource type="Texture2D" path="res://Assets/Run/BaseColor/0024.png" id="BaseColor_Run_0024"]
-[ext_resource type="Texture2D" path="res://Assets/Run/Normal/0024.png" id="Normal_Run_0024"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/BaseColor/0001.png" id="BaseColor_Jump_0001"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/Normal/0001.png" id="Normal_Jump_0001"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/BaseColor/0002.png" id="BaseColor_Jump_0002"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/Normal/0002.png" id="Normal_Jump_0002"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/BaseColor/0003.png" id="BaseColor_Jump_0003"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/Normal/0003.png" id="Normal_Jump_0003"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/BaseColor/0004.png" id="BaseColor_Jump_0004"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/Normal/0004.png" id="Normal_Jump_0004"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/BaseColor/0005.png" id="BaseColor_Jump_0005"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/Normal/0005.png" id="Normal_Jump_0005"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/BaseColor/0006.png" id="BaseColor_Jump_0006"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/Normal/0006.png" id="Normal_Jump_0006"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/BaseColor/0007.png" id="BaseColor_Jump_0007"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/Normal/0007.png" id="Normal_Jump_0007"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/BaseColor/0008.png" id="BaseColor_Jump_0008"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/Normal/0008.png" id="Normal_Jump_0008"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/BaseColor/0009.png" id="BaseColor_Jump_0009"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/Normal/0009.png" id="Normal_Jump_0009"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/BaseColor/0010.png" id="BaseColor_Jump_0010"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/Normal/0010.png" id="Normal_Jump_0010"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/BaseColor/0011.png" id="BaseColor_Jump_0011"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/Normal/0011.png" id="Normal_Jump_0011"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/BaseColor/0012.png" id="BaseColor_Jump_0012"]
-[ext_resource type="Texture2D" path="res://Assets/Jump/Normal/0012.png" id="Normal_Jump_0012"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/BaseColor/0001.png" id="BaseColor_GetHit_0001"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/Normal/0001.png" id="Normal_GetHit_0001"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/BaseColor/0002.png" id="BaseColor_GetHit_0002"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/Normal/0002.png" id="Normal_GetHit_0002"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/BaseColor/0003.png" id="BaseColor_GetHit_0003"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/Normal/0003.png" id="Normal_GetHit_0003"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/BaseColor/0004.png" id="BaseColor_GetHit_0004"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/Normal/0004.png" id="Normal_GetHit_0004"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/BaseColor/0005.png" id="BaseColor_GetHit_0005"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/Normal/0005.png" id="Normal_GetHit_0005"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/BaseColor/0006.png" id="BaseColor_GetHit_0006"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/Normal/0006.png" id="Normal_GetHit_0006"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/BaseColor/0007.png" id="BaseColor_GetHit_0007"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/Normal/0007.png" id="Normal_GetHit_0007"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/BaseColor/0008.png" id="BaseColor_GetHit_0008"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/Normal/0008.png" id="Normal_GetHit_0008"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/BaseColor/0009.png" id="BaseColor_GetHit_0009"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/Normal/0009.png" id="Normal_GetHit_0009"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/BaseColor/0010.png" id="BaseColor_GetHit_0010"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/Normal/0010.png" id="Normal_GetHit_0010"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/BaseColor/0011.png" id="BaseColor_GetHit_0011"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/Normal/0011.png" id="Normal_GetHit_0011"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/BaseColor/0012.png" id="BaseColor_GetHit_0012"]
-[ext_resource type="Texture2D" path="res://Assets/GetHit/Normal/0012.png" id="Normal_GetHit_0012"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/BaseColor/0001.png" id="BaseColor_Levitate_0001"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/Normal/0001.png" id="Normal_Levitate_0001"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/BaseColor/0002.png" id="BaseColor_Levitate_0002"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/Normal/0002.png" id="Normal_Levitate_0002"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/BaseColor/0003.png" id="BaseColor_Levitate_0003"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/Normal/0003.png" id="Normal_Levitate_0003"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/BaseColor/0004.png" id="BaseColor_Levitate_0004"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/Normal/0004.png" id="Normal_Levitate_0004"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/BaseColor/0005.png" id="BaseColor_Levitate_0005"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/Normal/0005.png" id="Normal_Levitate_0005"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/BaseColor/0006.png" id="BaseColor_Levitate_0006"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/Normal/0006.png" id="Normal_Levitate_0006"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/BaseColor/0007.png" id="BaseColor_Levitate_0007"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/Normal/0007.png" id="Normal_Levitate_0007"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/BaseColor/0008.png" id="BaseColor_Levitate_0008"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/Normal/0008.png" id="Normal_Levitate_0008"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/BaseColor/0009.png" id="BaseColor_Levitate_0009"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/Normal/0009.png" id="Normal_Levitate_0009"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/BaseColor/0010.png" id="BaseColor_Levitate_0010"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/Normal/0010.png" id="Normal_Levitate_0010"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/BaseColor/0011.png" id="BaseColor_Levitate_0011"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/Normal/0011.png" id="Normal_Levitate_0011"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/BaseColor/0012.png" id="BaseColor_Levitate_0012"]
-[ext_resource type="Texture2D" path="res://Assets/Levitate/Normal/0012.png" id="Normal_Levitate_0012"]
+[ext_resource type="Texture2D" uid="uid://c3d1d2cytil3b" path="res://Assets/GetHit/Normal/0001.png" id="Normal_GetHit_0001"]
+[ext_resource type="Texture2D" uid="uid://t1yseikwtlqt" path="res://Assets/GetHit/Normal/0002.png" id="Normal_GetHit_0002"]
+[ext_resource type="Texture2D" uid="uid://cr42m1bsljic3" path="res://Assets/GetHit/Normal/0003.png" id="Normal_GetHit_0003"]
+[ext_resource type="Texture2D" uid="uid://cwu0uxu0h7h48" path="res://Assets/GetHit/Normal/0004.png" id="Normal_GetHit_0004"]
+[ext_resource type="Texture2D" uid="uid://bjbv4bouaxhgn" path="res://Assets/GetHit/Normal/0005.png" id="Normal_GetHit_0005"]
+[ext_resource type="Texture2D" uid="uid://box4su4cthx33" path="res://Assets/GetHit/Normal/0006.png" id="Normal_GetHit_0006"]
+[ext_resource type="Texture2D" uid="uid://br5jkgn4r0h0e" path="res://Assets/GetHit/Normal/0007.png" id="Normal_GetHit_0007"]
+[ext_resource type="Texture2D" uid="uid://dy678ox7qeuln" path="res://Assets/GetHit/Normal/0008.png" id="Normal_GetHit_0008"]
+[ext_resource type="Texture2D" uid="uid://cc37l0yyyx8pw" path="res://Assets/GetHit/Normal/0009.png" id="Normal_GetHit_0009"]
+[ext_resource type="Texture2D" uid="uid://b22lticr1xwwx" path="res://Assets/GetHit/Normal/0010.png" id="Normal_GetHit_0010"]
+[ext_resource type="Texture2D" uid="uid://d2b5b7lch5b61" path="res://Assets/GetHit/Normal/0011.png" id="Normal_GetHit_0011"]
+[ext_resource type="Texture2D" uid="uid://d24fhi475ythr" path="res://Assets/GetHit/Normal/0012.png" id="Normal_GetHit_0012"]
+[ext_resource type="Texture2D" uid="uid://c2ep2ecrt4oxs" path="res://Assets/Jump/Normal/0001.png" id="Normal_Jump_0001"]
+[ext_resource type="Texture2D" uid="uid://cl85snqdehr0c" path="res://Assets/Jump/Normal/0002.png" id="Normal_Jump_0002"]
+[ext_resource type="Texture2D" uid="uid://b71fklmmqs0le" path="res://Assets/Jump/Normal/0003.png" id="Normal_Jump_0003"]
+[ext_resource type="Texture2D" uid="uid://cxd8tf8mogb11" path="res://Assets/Jump/Normal/0004.png" id="Normal_Jump_0004"]
+[ext_resource type="Texture2D" uid="uid://cld7i0813wmjf" path="res://Assets/Jump/Normal/0005.png" id="Normal_Jump_0005"]
+[ext_resource type="Texture2D" uid="uid://dp6kb05jfhe80" path="res://Assets/Jump/Normal/0006.png" id="Normal_Jump_0006"]
+[ext_resource type="Texture2D" uid="uid://d0mjjxvfu3or0" path="res://Assets/Jump/Normal/0007.png" id="Normal_Jump_0007"]
+[ext_resource type="Texture2D" uid="uid://dm75xalar74wr" path="res://Assets/Jump/Normal/0008.png" id="Normal_Jump_0008"]
+[ext_resource type="Texture2D" uid="uid://dnmqjtfyhybh0" path="res://Assets/Jump/Normal/0009.png" id="Normal_Jump_0009"]
+[ext_resource type="Texture2D" uid="uid://cv2rvcfpj4i08" path="res://Assets/Jump/Normal/0010.png" id="Normal_Jump_0010"]
+[ext_resource type="Texture2D" uid="uid://dderdvly6vc56" path="res://Assets/Jump/Normal/0011.png" id="Normal_Jump_0011"]
+[ext_resource type="Texture2D" uid="uid://cjgklj3u8102d" path="res://Assets/Jump/Normal/0012.png" id="Normal_Jump_0012"]
+[ext_resource type="Texture2D" uid="uid://byfko5pmnjoxt" path="res://Assets/Levitate/Normal/0001.png" id="Normal_Levitate_0001"]
+[ext_resource type="Texture2D" uid="uid://c8kwp23otijr6" path="res://Assets/Levitate/Normal/0002.png" id="Normal_Levitate_0002"]
+[ext_resource type="Texture2D" uid="uid://c1nl4e01rqjga" path="res://Assets/Levitate/Normal/0003.png" id="Normal_Levitate_0003"]
+[ext_resource type="Texture2D" uid="uid://dr70rrwaryhgp" path="res://Assets/Levitate/Normal/0004.png" id="Normal_Levitate_0004"]
+[ext_resource type="Texture2D" uid="uid://cvat4v644ajy1" path="res://Assets/Levitate/Normal/0005.png" id="Normal_Levitate_0005"]
+[ext_resource type="Texture2D" uid="uid://cxxksttqhix2k" path="res://Assets/Levitate/Normal/0006.png" id="Normal_Levitate_0006"]
+[ext_resource type="Texture2D" uid="uid://dyqblctm7frct" path="res://Assets/Levitate/Normal/0007.png" id="Normal_Levitate_0007"]
+[ext_resource type="Texture2D" uid="uid://knlsk7qynddh" path="res://Assets/Levitate/Normal/0008.png" id="Normal_Levitate_0008"]
+[ext_resource type="Texture2D" uid="uid://534sajw6qvbk" path="res://Assets/Levitate/Normal/0009.png" id="Normal_Levitate_0009"]
+[ext_resource type="Texture2D" uid="uid://3xrov2iibxbd" path="res://Assets/Levitate/Normal/0010.png" id="Normal_Levitate_0010"]
+[ext_resource type="Texture2D" uid="uid://phvw6ysc83hy" path="res://Assets/Levitate/Normal/0011.png" id="Normal_Levitate_0011"]
+[ext_resource type="Texture2D" uid="uid://1yghsijhyl38" path="res://Assets/Levitate/Normal/0012.png" id="Normal_Levitate_0012"]
+[ext_resource type="Texture2D" uid="uid://46gm1xerps7x" path="res://Assets/Run/Normal/0001.png" id="Normal_Run_0001"]
+[ext_resource type="Texture2D" uid="uid://cdth0eu4xj31w" path="res://Assets/Run/Normal/0002.png" id="Normal_Run_0002"]
+[ext_resource type="Texture2D" uid="uid://blw8vjm4i2nbp" path="res://Assets/Run/Normal/0003.png" id="Normal_Run_0003"]
+[ext_resource type="Texture2D" uid="uid://blf3g8ckdq6ay" path="res://Assets/Run/Normal/0004.png" id="Normal_Run_0004"]
+[ext_resource type="Texture2D" uid="uid://dcb43diw5hdo4" path="res://Assets/Run/Normal/0005.png" id="Normal_Run_0005"]
+[ext_resource type="Texture2D" uid="uid://dj6f543mabkei" path="res://Assets/Run/Normal/0006.png" id="Normal_Run_0006"]
+[ext_resource type="Texture2D" uid="uid://dpge1hk3ma6s1" path="res://Assets/Run/Normal/0007.png" id="Normal_Run_0007"]
+[ext_resource type="Texture2D" uid="uid://750alin5ho5n" path="res://Assets/Run/Normal/0008.png" id="Normal_Run_0008"]
+[ext_resource type="Texture2D" uid="uid://dgsbbm3grnfla" path="res://Assets/Run/Normal/0009.png" id="Normal_Run_0009"]
+[ext_resource type="Texture2D" uid="uid://b8xem0uv3q10q" path="res://Assets/Run/Normal/0010.png" id="Normal_Run_0010"]
+[ext_resource type="Texture2D" uid="uid://dj7cfes7mtrt2" path="res://Assets/Run/Normal/0011.png" id="Normal_Run_0011"]
+[ext_resource type="Texture2D" uid="uid://bvk13shxjqgtu" path="res://Assets/Run/Normal/0012.png" id="Normal_Run_0012"]
+[ext_resource type="Texture2D" uid="uid://dfy6imem8rh6w" path="res://Assets/Run/Normal/0013.png" id="Normal_Run_0013"]
+[ext_resource type="Texture2D" uid="uid://ibyfo23lawv3" path="res://Assets/Run/Normal/0014.png" id="Normal_Run_0014"]
+[ext_resource type="Texture2D" uid="uid://dwpxg0h2fgkv3" path="res://Assets/Run/Normal/0015.png" id="Normal_Run_0015"]
+[ext_resource type="Texture2D" uid="uid://bm03datb6ul7a" path="res://Assets/Run/Normal/0016.png" id="Normal_Run_0016"]
+[ext_resource type="Texture2D" uid="uid://b0ayfv3v518oh" path="res://Assets/Run/Normal/0017.png" id="Normal_Run_0017"]
+[ext_resource type="Texture2D" uid="uid://d3bokkspvn6r3" path="res://Assets/Run/Normal/0018.png" id="Normal_Run_0018"]
+[ext_resource type="Texture2D" uid="uid://b4ambqiqa31hn" path="res://Assets/Run/Normal/0019.png" id="Normal_Run_0019"]
+[ext_resource type="Texture2D" uid="uid://bdw6ntb8li6xu" path="res://Assets/Run/Normal/0020.png" id="Normal_Run_0020"]
+[ext_resource type="Texture2D" uid="uid://de56yr1tm7com" path="res://Assets/Run/Normal/0021.png" id="Normal_Run_0021"]
+[ext_resource type="Texture2D" uid="uid://mdrbkpjd6pom" path="res://Assets/Run/Normal/0022.png" id="Normal_Run_0022"]
+[ext_resource type="Texture2D" uid="uid://83ks8bxkmyfy" path="res://Assets/Run/Normal/0023.png" id="Normal_Run_0023"]
+[ext_resource type="Texture2D" uid="uid://j52nrg5mhqr2" path="res://Assets/Run/Normal/0024.png" id="Normal_Run_0024"]
+
+[sub_resource type="CanvasTexture" id="Frame_GetHit_0001"]
+diffuse_texture = ExtResource("BaseColor_GetHit_0001")
+normal_texture = ExtResource("Normal_GetHit_0001")
+
+[sub_resource type="CanvasTexture" id="Frame_GetHit_0002"]
+diffuse_texture = ExtResource("BaseColor_GetHit_0002")
+normal_texture = ExtResource("Normal_GetHit_0002")
+
+[sub_resource type="CanvasTexture" id="Frame_GetHit_0003"]
+diffuse_texture = ExtResource("BaseColor_GetHit_0003")
+normal_texture = ExtResource("Normal_GetHit_0003")
+
+[sub_resource type="CanvasTexture" id="Frame_GetHit_0004"]
+diffuse_texture = ExtResource("BaseColor_GetHit_0004")
+normal_texture = ExtResource("Normal_GetHit_0004")
+
+[sub_resource type="CanvasTexture" id="Frame_GetHit_0005"]
+diffuse_texture = ExtResource("BaseColor_GetHit_0005")
+normal_texture = ExtResource("Normal_GetHit_0005")
+
+[sub_resource type="CanvasTexture" id="Frame_GetHit_0006"]
+diffuse_texture = ExtResource("BaseColor_GetHit_0006")
+normal_texture = ExtResource("Normal_GetHit_0006")
+
+[sub_resource type="CanvasTexture" id="Frame_GetHit_0007"]
+diffuse_texture = ExtResource("BaseColor_GetHit_0007")
+normal_texture = ExtResource("Normal_GetHit_0007")
+
+[sub_resource type="CanvasTexture" id="Frame_GetHit_0008"]
+diffuse_texture = ExtResource("BaseColor_GetHit_0008")
+normal_texture = ExtResource("Normal_GetHit_0008")
+
+[sub_resource type="CanvasTexture" id="Frame_GetHit_0009"]
+diffuse_texture = ExtResource("BaseColor_GetHit_0009")
+normal_texture = ExtResource("Normal_GetHit_0009")
+
+[sub_resource type="CanvasTexture" id="Frame_GetHit_0010"]
+diffuse_texture = ExtResource("BaseColor_GetHit_0010")
+normal_texture = ExtResource("Normal_GetHit_0010")
+
+[sub_resource type="CanvasTexture" id="Frame_GetHit_0011"]
+diffuse_texture = ExtResource("BaseColor_GetHit_0011")
+normal_texture = ExtResource("Normal_GetHit_0011")
+
+[sub_resource type="CanvasTexture" id="Frame_GetHit_0012"]
+diffuse_texture = ExtResource("BaseColor_GetHit_0012")
+normal_texture = ExtResource("Normal_GetHit_0012")
 
 [sub_resource type="CanvasTexture" id="Frame_0001"]
 diffuse_texture = ExtResource("BaseColor_0001")
@@ -258,6 +306,102 @@ normal_texture = ExtResource("Normal_0022")
 [sub_resource type="CanvasTexture" id="Frame_0023"]
 diffuse_texture = ExtResource("BaseColor_0023")
 normal_texture = ExtResource("Normal_0023")
+
+[sub_resource type="CanvasTexture" id="Frame_Jump_0001"]
+diffuse_texture = ExtResource("BaseColor_Jump_0001")
+normal_texture = ExtResource("Normal_Jump_0001")
+
+[sub_resource type="CanvasTexture" id="Frame_Jump_0002"]
+diffuse_texture = ExtResource("BaseColor_Jump_0002")
+normal_texture = ExtResource("Normal_Jump_0002")
+
+[sub_resource type="CanvasTexture" id="Frame_Jump_0003"]
+diffuse_texture = ExtResource("BaseColor_Jump_0003")
+normal_texture = ExtResource("Normal_Jump_0003")
+
+[sub_resource type="CanvasTexture" id="Frame_Jump_0004"]
+diffuse_texture = ExtResource("BaseColor_Jump_0004")
+normal_texture = ExtResource("Normal_Jump_0004")
+
+[sub_resource type="CanvasTexture" id="Frame_Jump_0005"]
+diffuse_texture = ExtResource("BaseColor_Jump_0005")
+normal_texture = ExtResource("Normal_Jump_0005")
+
+[sub_resource type="CanvasTexture" id="Frame_Jump_0006"]
+diffuse_texture = ExtResource("BaseColor_Jump_0006")
+normal_texture = ExtResource("Normal_Jump_0006")
+
+[sub_resource type="CanvasTexture" id="Frame_Jump_0007"]
+diffuse_texture = ExtResource("BaseColor_Jump_0007")
+normal_texture = ExtResource("Normal_Jump_0007")
+
+[sub_resource type="CanvasTexture" id="Frame_Jump_0008"]
+diffuse_texture = ExtResource("BaseColor_Jump_0008")
+normal_texture = ExtResource("Normal_Jump_0008")
+
+[sub_resource type="CanvasTexture" id="Frame_Jump_0009"]
+diffuse_texture = ExtResource("BaseColor_Jump_0009")
+normal_texture = ExtResource("Normal_Jump_0009")
+
+[sub_resource type="CanvasTexture" id="Frame_Jump_0010"]
+diffuse_texture = ExtResource("BaseColor_Jump_0010")
+normal_texture = ExtResource("Normal_Jump_0010")
+
+[sub_resource type="CanvasTexture" id="Frame_Jump_0011"]
+diffuse_texture = ExtResource("BaseColor_Jump_0011")
+normal_texture = ExtResource("Normal_Jump_0011")
+
+[sub_resource type="CanvasTexture" id="Frame_Jump_0012"]
+diffuse_texture = ExtResource("BaseColor_Jump_0012")
+normal_texture = ExtResource("Normal_Jump_0012")
+
+[sub_resource type="CanvasTexture" id="Frame_Levitate_0001"]
+diffuse_texture = ExtResource("BaseColor_Levitate_0001")
+normal_texture = ExtResource("Normal_Levitate_0001")
+
+[sub_resource type="CanvasTexture" id="Frame_Levitate_0002"]
+diffuse_texture = ExtResource("BaseColor_Levitate_0002")
+normal_texture = ExtResource("Normal_Levitate_0002")
+
+[sub_resource type="CanvasTexture" id="Frame_Levitate_0003"]
+diffuse_texture = ExtResource("BaseColor_Levitate_0003")
+normal_texture = ExtResource("Normal_Levitate_0003")
+
+[sub_resource type="CanvasTexture" id="Frame_Levitate_0004"]
+diffuse_texture = ExtResource("BaseColor_Levitate_0004")
+normal_texture = ExtResource("Normal_Levitate_0004")
+
+[sub_resource type="CanvasTexture" id="Frame_Levitate_0005"]
+diffuse_texture = ExtResource("BaseColor_Levitate_0005")
+normal_texture = ExtResource("Normal_Levitate_0005")
+
+[sub_resource type="CanvasTexture" id="Frame_Levitate_0006"]
+diffuse_texture = ExtResource("BaseColor_Levitate_0006")
+normal_texture = ExtResource("Normal_Levitate_0006")
+
+[sub_resource type="CanvasTexture" id="Frame_Levitate_0007"]
+diffuse_texture = ExtResource("BaseColor_Levitate_0007")
+normal_texture = ExtResource("Normal_Levitate_0007")
+
+[sub_resource type="CanvasTexture" id="Frame_Levitate_0008"]
+diffuse_texture = ExtResource("BaseColor_Levitate_0008")
+normal_texture = ExtResource("Normal_Levitate_0008")
+
+[sub_resource type="CanvasTexture" id="Frame_Levitate_0009"]
+diffuse_texture = ExtResource("BaseColor_Levitate_0009")
+normal_texture = ExtResource("Normal_Levitate_0009")
+
+[sub_resource type="CanvasTexture" id="Frame_Levitate_0010"]
+diffuse_texture = ExtResource("BaseColor_Levitate_0010")
+normal_texture = ExtResource("Normal_Levitate_0010")
+
+[sub_resource type="CanvasTexture" id="Frame_Levitate_0011"]
+diffuse_texture = ExtResource("BaseColor_Levitate_0011")
+normal_texture = ExtResource("Normal_Levitate_0011")
+
+[sub_resource type="CanvasTexture" id="Frame_Levitate_0012"]
+diffuse_texture = ExtResource("BaseColor_Levitate_0012")
+normal_texture = ExtResource("Normal_Levitate_0012")
 
 [sub_resource type="CanvasTexture" id="Frame_Run_0001"]
 diffuse_texture = ExtResource("BaseColor_Run_0001")
@@ -355,152 +499,49 @@ normal_texture = ExtResource("Normal_Run_0023")
 diffuse_texture = ExtResource("BaseColor_Run_0024")
 normal_texture = ExtResource("Normal_Run_0024")
 
-[sub_resource type="CanvasTexture" id="Frame_Jump_0001"]
-diffuse_texture = ExtResource("BaseColor_Jump_0001")
-normal_texture = ExtResource("Normal_Jump_0001")
-
-[sub_resource type="CanvasTexture" id="Frame_Jump_0002"]
-diffuse_texture = ExtResource("BaseColor_Jump_0002")
-normal_texture = ExtResource("Normal_Jump_0002")
-
-[sub_resource type="CanvasTexture" id="Frame_Jump_0003"]
-diffuse_texture = ExtResource("BaseColor_Jump_0003")
-normal_texture = ExtResource("Normal_Jump_0003")
-
-[sub_resource type="CanvasTexture" id="Frame_Jump_0004"]
-diffuse_texture = ExtResource("BaseColor_Jump_0004")
-normal_texture = ExtResource("Normal_Jump_0004")
-
-[sub_resource type="CanvasTexture" id="Frame_Jump_0005"]
-diffuse_texture = ExtResource("BaseColor_Jump_0005")
-normal_texture = ExtResource("Normal_Jump_0005")
-
-[sub_resource type="CanvasTexture" id="Frame_Jump_0006"]
-diffuse_texture = ExtResource("BaseColor_Jump_0006")
-normal_texture = ExtResource("Normal_Jump_0006")
-
-[sub_resource type="CanvasTexture" id="Frame_Jump_0007"]
-diffuse_texture = ExtResource("BaseColor_Jump_0007")
-normal_texture = ExtResource("Normal_Jump_0007")
-
-[sub_resource type="CanvasTexture" id="Frame_Jump_0008"]
-diffuse_texture = ExtResource("BaseColor_Jump_0008")
-normal_texture = ExtResource("Normal_Jump_0008")
-
-[sub_resource type="CanvasTexture" id="Frame_Jump_0009"]
-diffuse_texture = ExtResource("BaseColor_Jump_0009")
-normal_texture = ExtResource("Normal_Jump_0009")
-
-[sub_resource type="CanvasTexture" id="Frame_Jump_0010"]
-diffuse_texture = ExtResource("BaseColor_Jump_0010")
-normal_texture = ExtResource("Normal_Jump_0010")
-
-[sub_resource type="CanvasTexture" id="Frame_Jump_0011"]
-diffuse_texture = ExtResource("BaseColor_Jump_0011")
-normal_texture = ExtResource("Normal_Jump_0011")
-
-[sub_resource type="CanvasTexture" id="Frame_Jump_0012"]
-diffuse_texture = ExtResource("BaseColor_Jump_0012")
-normal_texture = ExtResource("Normal_Jump_0012")
-
-[sub_resource type="CanvasTexture" id="Frame_GetHit_0001"]
-diffuse_texture = ExtResource("BaseColor_GetHit_0001")
-normal_texture = ExtResource("Normal_GetHit_0001")
-
-[sub_resource type="CanvasTexture" id="Frame_GetHit_0002"]
-diffuse_texture = ExtResource("BaseColor_GetHit_0002")
-normal_texture = ExtResource("Normal_GetHit_0002")
-
-[sub_resource type="CanvasTexture" id="Frame_GetHit_0003"]
-diffuse_texture = ExtResource("BaseColor_GetHit_0003")
-normal_texture = ExtResource("Normal_GetHit_0003")
-
-[sub_resource type="CanvasTexture" id="Frame_GetHit_0004"]
-diffuse_texture = ExtResource("BaseColor_GetHit_0004")
-normal_texture = ExtResource("Normal_GetHit_0004")
-
-[sub_resource type="CanvasTexture" id="Frame_GetHit_0005"]
-diffuse_texture = ExtResource("BaseColor_GetHit_0005")
-normal_texture = ExtResource("Normal_GetHit_0005")
-
-[sub_resource type="CanvasTexture" id="Frame_GetHit_0006"]
-diffuse_texture = ExtResource("BaseColor_GetHit_0006")
-normal_texture = ExtResource("Normal_GetHit_0006")
-
-[sub_resource type="CanvasTexture" id="Frame_GetHit_0007"]
-diffuse_texture = ExtResource("BaseColor_GetHit_0007")
-normal_texture = ExtResource("Normal_GetHit_0007")
-
-[sub_resource type="CanvasTexture" id="Frame_GetHit_0008"]
-diffuse_texture = ExtResource("BaseColor_GetHit_0008")
-normal_texture = ExtResource("Normal_GetHit_0008")
-
-[sub_resource type="CanvasTexture" id="Frame_GetHit_0009"]
-diffuse_texture = ExtResource("BaseColor_GetHit_0009")
-normal_texture = ExtResource("Normal_GetHit_0009")
-
-[sub_resource type="CanvasTexture" id="Frame_GetHit_0010"]
-diffuse_texture = ExtResource("BaseColor_GetHit_0010")
-normal_texture = ExtResource("Normal_GetHit_0010")
-
-[sub_resource type="CanvasTexture" id="Frame_GetHit_0011"]
-diffuse_texture = ExtResource("BaseColor_GetHit_0011")
-normal_texture = ExtResource("Normal_GetHit_0011")
-
-[sub_resource type="CanvasTexture" id="Frame_GetHit_0012"]
-diffuse_texture = ExtResource("BaseColor_GetHit_0012")
-normal_texture = ExtResource("Normal_GetHit_0012")
-
-[sub_resource type="CanvasTexture" id="Frame_Levitate_0001"]
-diffuse_texture = ExtResource("BaseColor_Levitate_0001")
-normal_texture = ExtResource("Normal_Levitate_0001")
-
-[sub_resource type="CanvasTexture" id="Frame_Levitate_0002"]
-diffuse_texture = ExtResource("BaseColor_Levitate_0002")
-normal_texture = ExtResource("Normal_Levitate_0002")
-
-[sub_resource type="CanvasTexture" id="Frame_Levitate_0003"]
-diffuse_texture = ExtResource("BaseColor_Levitate_0003")
-normal_texture = ExtResource("Normal_Levitate_0003")
-
-[sub_resource type="CanvasTexture" id="Frame_Levitate_0004"]
-diffuse_texture = ExtResource("BaseColor_Levitate_0004")
-normal_texture = ExtResource("Normal_Levitate_0004")
-
-[sub_resource type="CanvasTexture" id="Frame_Levitate_0005"]
-diffuse_texture = ExtResource("BaseColor_Levitate_0005")
-normal_texture = ExtResource("Normal_Levitate_0005")
-
-[sub_resource type="CanvasTexture" id="Frame_Levitate_0006"]
-diffuse_texture = ExtResource("BaseColor_Levitate_0006")
-normal_texture = ExtResource("Normal_Levitate_0006")
-
-[sub_resource type="CanvasTexture" id="Frame_Levitate_0007"]
-diffuse_texture = ExtResource("BaseColor_Levitate_0007")
-normal_texture = ExtResource("Normal_Levitate_0007")
-
-[sub_resource type="CanvasTexture" id="Frame_Levitate_0008"]
-diffuse_texture = ExtResource("BaseColor_Levitate_0008")
-normal_texture = ExtResource("Normal_Levitate_0008")
-
-[sub_resource type="CanvasTexture" id="Frame_Levitate_0009"]
-diffuse_texture = ExtResource("BaseColor_Levitate_0009")
-normal_texture = ExtResource("Normal_Levitate_0009")
-
-[sub_resource type="CanvasTexture" id="Frame_Levitate_0010"]
-diffuse_texture = ExtResource("BaseColor_Levitate_0010")
-normal_texture = ExtResource("Normal_Levitate_0010")
-
-[sub_resource type="CanvasTexture" id="Frame_Levitate_0011"]
-diffuse_texture = ExtResource("BaseColor_Levitate_0011")
-normal_texture = ExtResource("Normal_Levitate_0011")
-
-[sub_resource type="CanvasTexture" id="Frame_Levitate_0012"]
-diffuse_texture = ExtResource("BaseColor_Levitate_0012")
-normal_texture = ExtResource("Normal_Levitate_0012")
-
 [resource]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_GetHit_0001")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_GetHit_0002")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_GetHit_0003")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_GetHit_0004")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_GetHit_0005")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_GetHit_0006")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_GetHit_0007")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_GetHit_0008")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_GetHit_0009")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_GetHit_0010")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_GetHit_0011")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_GetHit_0012")
+}],
+"loop": 0,
+"name": &"gethit",
+"speed": 24.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("Frame_0001")
@@ -574,6 +615,88 @@ animations = [{
 "loop": 1,
 "name": &"idle",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_Jump_0001")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Jump_0002")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Jump_0003")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Jump_0004")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Jump_0005")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Jump_0006")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Jump_0007")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Jump_0008")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Jump_0009")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Jump_0010")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Jump_0011")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Jump_0012")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_Levitate_0001")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Levitate_0002")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Levitate_0003")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Levitate_0004")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Levitate_0005")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Levitate_0006")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Levitate_0007")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Levitate_0008")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Levitate_0009")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Levitate_0010")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Levitate_0011")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_Levitate_0012")
+}],
+"loop": 1,
+"name": &"levitate",
+"speed": 18.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -651,127 +774,4 @@ animations = [{
 "loop": 1,
 "name": &"run",
 "speed": 24.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("Frame_Jump_0001")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Jump_0002")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Jump_0003")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Jump_0004")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Jump_0005")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Jump_0006")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Jump_0007")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Jump_0008")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Jump_0009")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Jump_0010")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Jump_0011")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Jump_0012")
-}],
-"loop": 1,
-"name": &"jump",
-"speed": 18.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("Frame_GetHit_0001")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_GetHit_0002")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_GetHit_0003")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_GetHit_0004")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_GetHit_0005")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_GetHit_0006")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_GetHit_0007")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_GetHit_0008")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_GetHit_0009")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_GetHit_0010")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_GetHit_0011")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_GetHit_0012")
-}],
-"loop": 0,
-"name": &"gethit",
-"speed": 24.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("Frame_Levitate_0001")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Levitate_0002")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Levitate_0003")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Levitate_0004")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Levitate_0005")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Levitate_0006")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Levitate_0007")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Levitate_0008")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Levitate_0009")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Levitate_0010")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Levitate_0011")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame_Levitate_0012")
-}],
-"loop": 1,
-"name": &"levitate",
-"speed": 18.0
 }]

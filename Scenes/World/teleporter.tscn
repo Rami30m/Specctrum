@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/World/teleporter.gd" id="1_tp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tp"]
+resource_local_to_scene = true
+size = Vector2(48, 96)
+
+[node name="Teleporter" type="Area2D"]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_tp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_tp")
