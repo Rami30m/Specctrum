@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/skill_cooldowns.gd" id="1_skills"]
+[ext_resource type="Script" path="res://Scripts/UI/skill_slot.gd" id="2_slot"]
+
+[node name="SkillCooldowns" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_skills")
+
+[node name="Margin" type="MarginContainer" parent="."]
+offset_top = 50.0
+offset_right = 200.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+
+[node name="Row" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Wind" type="VBoxContainer" parent="Margin/Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="WindSlot" type="Control" parent="Margin/Row/Wind"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_slot")
+
+[node name="Key" type="Label" parent="Margin/Row/Wind"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "ПКМ"
+horizontal_alignment = 1
+
+[node name="Pebble" type="VBoxContainer" parent="Margin/Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="PebbleSlot" type="Control" parent="Margin/Row/Pebble"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_slot")
+action = &"pebble"
+ready_color = Color(0.929, 0.733, 0.494, 1)
+
+[node name="Key" type="Label" parent="Margin/Row/Pebble"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "ЛКМ"
+horizontal_alignment = 1
