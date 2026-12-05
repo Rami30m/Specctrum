@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/golem.tscn" id="10_golem"]
 [ext_resource type="PackedScene" path="res://Scenes/World/physics_box.tscn" id="11_box"]
 [ext_resource type="PackedScene" path="res://Scenes/Campaign/death_zone.tscn" id="12_death"]
+[ext_resource type="PackedScene" path="res://Scenes/World/ability_pickup.tscn" id="13_pickup"]
 
 [sub_resource type="RectangleShape2D" id="Shape_reflector"]
 size = Vector2(116, 10)
@@ -38,6 +39,9 @@ arrival_offset = Vector2(0, 14)
 
 [node name="Player" parent="." instance=ExtResource("4_player")]
 position = Vector2(90, 366)
+
+[node name="GustPickup" parent="." instance=ExtResource("13_pickup")]
+position = Vector2(177, 364)
 
 [node name="CrossingVane" parent="." instance=ExtResource("6_vane")]
 position = Vector2(262, 353)
@@ -166,6 +170,10 @@ position = Vector2(2220, 310)
 position = Vector2(2500, 310)
 
 [node name="Arena" type="Node2D" parent="."]
+
+[node name="LevitationPickup" parent="Arena" instance=ExtResource("13_pickup")]
+position = Vector2(2440, 364)
+ability = 4
 
 [node name="WestGolem" parent="Arena" instance=ExtResource("10_golem")]
 position = Vector2(3140, 334)

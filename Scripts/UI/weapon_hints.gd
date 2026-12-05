@@ -2,7 +2,7 @@ extends CanvasLayer
 
 const POINTER_OFFSET := Vector2(15, 12)
 
-@onready var _cursor: Control = $CursorIcon
+@onready var _cursor = $CursorIcon
 var _mouse_inside := false
 
 
@@ -12,11 +12,27 @@ func _ready() -> void:
 	window.mouse_entered.connect(_on_mouse_entered)
 	window.mouse_exited.connect(_on_mouse_exited)
 	window.focus_exited.connect(_hide_cursor)
+	GameState.weapon_abilities_changed.connect(_refresh_legend)
+	_refresh_legend()
 	_update_cursor()
 
 
+func _refresh_legend() -> void:
+	var abilities := GameState.weapon_abilities
+	$Legend/Content/Actions/Wind.visible = (abilities & WeathervaneWeapon.Ability.GUST) != 0
+	$Legend/Content/Actions/WindIcon.visible = $Legend/Content/Actions/Wind.visible
+	$Legend/Content/Actions/Pebble.visible = (abilities & WeathervaneWeapon.Ability.PEBBLE) != 0
+	$Legend/Content/Actions/PebbleIcon.visible = $Legend/Content/Actions/Pebble.visible
+	$Legend/Content/Actions/Object.visible = (abilities & WeathervaneWeapon.Ability.LEVITATION) != 0
+	$Legend/Content/Actions/ObjectIcon.visible = $Legend/Content/Actions/Object.visible
+	$Legend.visible = abilities != 0
+	$Legend.reset_size.call_deferred()
+
+
 func set_action(action: StringName) -> void:
-	$CursorIcon.action = action
+	_cursor.action = action
+	if action == &"":
+		_hide_cursor()
 
 
 func _on_mouse_entered() -> void:
@@ -40,7 +56,7 @@ func _update_cursor() -> void:
 	var viewport := get_viewport()
 	var bounds := viewport.get_visible_rect()
 	var mouse := viewport.get_mouse_position()
-	_cursor.visible = _mouse_inside and get_window().has_focus() and bounds.has_point(mouse)
+	_cursor.visible = _cursor.action != &"" and _mouse_inside and get_window().has_focus() and bounds.has_point(mouse)
 	if not _cursor.visible:
 		return
 	var badge_position := mouse + POINTER_OFFSET

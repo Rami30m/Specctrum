@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/World/button.tscn" id="button"]
 [ext_resource type="PackedScene" path="res://Scenes/World/checkpoint.tscn" id="seal"]
 [ext_resource type="PackedScene" path="res://Scenes/World/teleporter.tscn" id="exit"]
+[ext_resource type="PackedScene" path="res://Scenes/World/ability_pickup.tscn" id="pickup"]
 
 [node name="Tutorial" type="Node2D"]
 
@@ -127,6 +128,9 @@ limit_bottom = 710
 [node name="IslandDragonfly" parent="." instance=ExtResource("bug")]
 position = Vector2(465, 314)
 
+[node name="GustPickup" parent="." instance=ExtResource("pickup")]
+position = Vector2(650, 364)
+
 [node name="LiftVane" parent="." instance=ExtResource("vane")]
 position = Vector2(795, 365)
 rotation = -1.5707963
@@ -203,7 +207,7 @@ theme_override_colors/font_color = Color(0.88, 0.94, 0.91, 1)
 theme_override_font_sizes/font_size = 16
 text = "A / D или ← / → — бежать    ·    Пробел — прыгать"
 
-[node name="GustHint" type="Label" parent="."]
+[node name="PebbleHint" type="Label" parent="."]
 offset_left = 265.0
 offset_top = 190.0
 offset_right = 765.0
@@ -213,7 +217,7 @@ theme_override_constants/outline_size = 4
 theme_override_colors/font_outline_color = Color(0.04, 0.08, 0.11, 0.96)
 theme_override_colors/font_color = Color(0.88, 0.94, 0.91, 1)
 theme_override_font_sizes/font_size = 16
-text = "Наведи на стрекозу и отпусти ПКМ для порыва."
+text = "Зажми ЛКМ, наведи на стрекозу и отпусти гальку."
 
 [node name="LiftHint" type="Label" parent="."]
 offset_left = 615.0
@@ -225,7 +229,7 @@ theme_override_constants/outline_size = 4
 theme_override_colors/font_outline_color = Color(0.04, 0.08, 0.11, 0.96)
 theme_override_colors/font_color = Color(0.88, 0.94, 0.91, 1)
 theme_override_font_sizes/font_size = 16
-text = "Порывом активируй флюгер.
+text = "Подбери порыв и выстрели во флюгер (ПКМ).
 Наверху сойди из потока вправо."
 
 [node name="ReboundHint" type="Label" parent="."]

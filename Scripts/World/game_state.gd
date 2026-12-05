@@ -11,6 +11,7 @@ signal checkpoint_changed
 signal checkpoint_reached
 ## For UI. Emitted when a player spawns and whenever its health changes.
 signal player_health_changed(current: int, maximum: int)
+signal weapon_abilities_changed
 
 ## -1 = nothing carried over; the player keeps its default (max_health).
 ## Teleporting keeps this value. Only death resets it (respawn at full health).
@@ -19,6 +20,9 @@ var health := -1
 var checkpoint_scene := ""
 var checkpoint_id: StringName = &""
 var _campaign_active := false
+var weapon_abilities := 0
+var _use_player_loadout := true
+var _checkpoint_health := -1
 
 
 func _ready() -> void:
@@ -38,12 +42,14 @@ func set_checkpoint(scene_path: String, id: StringName) -> void:
 	checkpoint_id = id
 	if _campaign_active and scene_path in [TUTORIAL, CAVERN]:
 		var player := find_player()
-		_save_campaign_checkpoint(player.health if player else health)
+		_checkpoint_health = player.health if player else health
+		_save_campaign_checkpoint()
 	checkpoint_changed.emit()
 
 
 func start_new_campaign() -> void:
 	_campaign_active = true
+	_use_player_loadout = true
 	health = -1
 	set_checkpoint(TUTORIAL, &"")
 	TeleportManager.travel(TUTORIAL, &"")
@@ -59,6 +65,14 @@ func continue_campaign() -> bool:
 		return false
 	_campaign_active = true
 	health = saved.get_value("campaign", "health")
+	_checkpoint_health = health
+	# Saves written before abilities were gated had all three abilities available.
+	var legacy_loadout := WeathervaneWeapon.Ability.PEBBLE | WeathervaneWeapon.Ability.GUST | WeathervaneWeapon.Ability.LEVITATION
+	var abilities: Variant = saved.get_value("campaign", "weapon_abilities", legacy_loadout)
+	_use_player_loadout = not abilities is int or abilities < 0
+	if not _use_player_loadout:
+		weapon_abilities = abilities
+		weapon_abilities_changed.emit()
 	checkpoint_scene = saved.get_value("campaign", "scene")
 	checkpoint_id = StringName(saved.get_value("campaign", "checkpoint"))
 	TeleportManager.travel(checkpoint_scene, checkpoint_id)
@@ -81,11 +95,30 @@ func _read_campaign_save() -> ConfigFile:
 	return saved
 
 
-func _save_campaign_checkpoint(checkpoint_health: int) -> void:
+func initialize_weapon_abilities(starting_abilities: int) -> void:
+	if _use_player_loadout:
+		_use_player_loadout = false
+		weapon_abilities = starting_abilities
+		weapon_abilities_changed.emit()
+
+
+func set_weapon_ability_enabled(ability: WeathervaneWeapon.Ability, enabled: bool) -> void:
+	var updated := weapon_abilities | ability if enabled else weapon_abilities & ~ability
+	if updated == weapon_abilities:
+		return
+	weapon_abilities = updated
+	weapon_abilities_changed.emit()
+	if _campaign_active:
+		_save_campaign_checkpoint()
+
+
+func _save_campaign_checkpoint() -> void:
 	var saved := ConfigFile.new()
 	saved.set_value("campaign", "scene", checkpoint_scene)
 	saved.set_value("campaign", "checkpoint", String(checkpoint_id))
-	saved.set_value("campaign", "health", checkpoint_health)
+	saved.set_value("campaign", "health", _checkpoint_health)
+	# A new game can be saved before the player scene has entered the tree.
+	saved.set_value("campaign", "weapon_abilities", -1 if _use_player_loadout else weapon_abilities)
 	var pending := SAVE_PATH + ".tmp"
 	var error := saved.save(pending)
 	if error == OK:

@@ -7,6 +7,12 @@ extends Area2D
 ## drag them to where each enemy should appear.
 
 signal spawned(enemies: Array[Node])
+## The first nonempty wave has started. Overlapping waves share one encounter.
+signal encounter_started
+## Emitted after the last living enemy spawned by this spawner dies.
+signal cleared
+## Emitted when the first player enters or the last player leaves the area.
+signal player_presence_changed
 
 const NEW_POINT_SPACING := 12.0
 
@@ -33,6 +39,15 @@ const NEW_POINT_SPACING := 12.0
 
 var _sync_queued := false
 var _has_spawned := false
+var is_cleared := false
+var _living_enemies: Dictionary[int, bool] = {}
+var encounter_active: bool:
+	get:
+		return not _living_enemies.is_empty()
+var _players_inside: Dictionary[int, bool] = {}
+var player_inside: bool:
+	get:
+		return not _players_inside.is_empty()
 
 
 func _ready() -> void:
@@ -42,6 +57,7 @@ func _ready() -> void:
 		return
 	set_process(false)
 	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
 
 
 func _process(_delta: float) -> void:
@@ -51,14 +67,21 @@ func _process(_delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if not body.is_in_group("player"):
+	var id := body.get_instance_id()
+	if not body.is_in_group(&"player") or _players_inside.has(id):
 		return
+	_players_inside[id] = true
+	if _players_inside.size() == 1:
+		player_presence_changed.emit()
 	if one_shot and _has_spawned:
 		return
 	_has_spawned = true
 	_spawn_all()
-	if one_shot:
-		set_deferred("monitoring", false)
+
+
+func _on_body_exited(body: Node2D) -> void:
+	if _players_inside.erase(body.get_instance_id()) and _players_inside.is_empty():
+		player_presence_changed.emit()
 
 
 func _spawn_all() -> void:
@@ -67,6 +90,7 @@ func _spawn_all() -> void:
 	if points == null or target_parent == null:
 		return
 	var enemies: Array[Node] = []
+	var was_active := encounter_active
 	for entry_index in entries.size():
 		var entry := entries[entry_index]
 		if entry == null or entry.scene == null:
@@ -80,9 +104,42 @@ func _spawn_all() -> void:
 			if enemy is Node2D:
 				# Set before adding so enemies that cache their home position in _ready get the right one.
 				enemy.position = _to_parent_local(target_parent, marker.global_position)
+			_track_enemy(enemy)
 			target_parent.add_child.call_deferred(enemy)
 			enemies.append(enemy)
+	if not enemies.is_empty():
+		is_cleared = false
+		if not was_active:
+			encounter_started.emit()
 	spawned.emit(enemies)
+
+
+func _track_enemy(enemy: Node) -> void:
+	var id := enemy.get_instance_id()
+	_living_enemies[id] = true
+	if enemy.has_signal(&"health_changed"):
+		enemy.connect(&"health_changed", _on_enemy_health_changed.bind(id))
+	elif enemy.has_signal(&"died"):
+		enemy.connect(&"died", _on_enemy_died.bind(id), CONNECT_ONE_SHOT)
+	else:
+		# Enemies without a health signal may implement death with queue_free().
+		enemy.tree_exiting.connect(_on_enemy_exiting.bind(enemy))
+
+
+func _on_enemy_health_changed(current: int, _maximum: int, id: int) -> void:
+	if current <= 0:
+		_on_enemy_died(id)
+
+
+func _on_enemy_exiting(enemy: Node) -> void:
+	if enemy.is_queued_for_deletion():
+		_on_enemy_died(enemy.get_instance_id())
+
+
+func _on_enemy_died(id: int) -> void:
+	if _living_enemies.erase(id) and _living_enemies.is_empty():
+		is_cleared = true
+		cleared.emit()
 
 
 func _to_parent_local(parent: Node, global_pos: Vector2) -> Vector2:

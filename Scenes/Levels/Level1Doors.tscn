@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://cfjmhqe81v757"]
+[gd_scene format=4 uid="uid://dobmodmj2bsp2"]
 
 [ext_resource type="Texture2D" uid="uid://bsq5kxqqpq1kp" path="res://Assets/Resources/BasicLightGradient.tres" id="1_b4u17"]
 [ext_resource type="Material" uid="uid://cmbcfxlkxxnwq" path="res://addons/TileMapDual/ghost_material.tres" id="2_mdkct"]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cja84qq67pm42"]
 
 [ext_resource type="Script" uid="uid://dn2jrfk8omk7j" path="res://Scripts/Enemies/dragonfly.gd" id="1_dragonfly"]
-[ext_resource type="SpriteFrames" path="res://Scenes/Enemies/dragonfly_animations.tres" id="2_animations"]
+[ext_resource type="SpriteFrames" uid="uid://brscaoxswuylg" path="res://Scenes/Enemies/dragonfly_animations.tres" id="2_animations"]
 
 [sub_resource type="RectangleShape2D" id="Shape_body"]
 size = Vector2(44, 18)

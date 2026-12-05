@@ -2,14 +2,14 @@ class_name WeathervaneWeapon
 extends Node2D
 ## Player's weathervane. Hold a mouse button to aim at the cursor, release to act.
 ##
-## RMB: always aims a gust; release to fire it.
+## RMB: aim and release a gust once it is unlocked.
 ##
 ## LMB: action is picked by what is under the cursor when LMB is pressed:
-##   - a movable prop (e.g. PhysicsBox, within flick_range) -> depends on rigid_control:
+##   - a movable prop with levitation unlocked -> depends on rigid_control:
 ##       FLICK: drag the mouse and release; the box gets an impulse in the drag
 ##         direction. Longer drag = stronger (clamped at flick_max_drag). Same impulse
 ##         for every box, so heavier boxes move less.
-##       GRAB: while RMB is held the box is pulled toward the cursor by a capped force
+##       GRAB: while LMB is held the box is pulled toward the cursor by a capped force
 ##         (heavier boxes lag more). On release it keeps its current velocity, so a
 ##         fast mouse swing throws it. The holder passes through a held box.
 ##     Range / line-of-sight are only checked when grabbing. Only PhysicsBox or bodies
@@ -43,9 +43,13 @@ signal grabbed(body: RigidBody2D)
 signal released(body: RigidBody2D, velocity: Vector2)
 
 enum Mode { IDLE, GUST, PEBBLE, FLICK, GRAB }
-## What RMB does on a rigid body.
+## Values are individual bits in the saved set of unlocked abilities.
+enum Ability { PEBBLE = 1, GUST = 2, LEVITATION = 4 }
+## What LMB does on a rigid body once levitation is unlocked.
 enum RigidControl { FLICK, GRAB }
 
+## Abilities granted at the start of a run. Later levels keep the player's unlocks.
+@export_flags("Pebble:1", "Gust:2", "Levitation:4") var starting_abilities: int = Ability.PEBBLE
 @export var magic_light : PackedScene 
 
 @export_group("Gust")
@@ -158,7 +162,7 @@ var _pebble_cooldown_left := 0.0
 var _flash_left := 0.0
 const FLASH_TIME := 0.15
 
-var magic_light_child : Node2D
+var _grab_light: Node2D
 
 ## Add a RigidBody2D to this group to make it grabbable without the PhysicsBox script.
 const GRABBABLE_GROUP := &"grabbable"
@@ -177,6 +181,7 @@ const GUST_SIGHT_MAX_HITS := 8
 
 
 func _ready() -> void:
+	GameState.initialize_weapon_abilities(starting_abilities)
 	_cursor_point.collide_with_areas = true
 	var radius := CircleShape2D.new()
 	radius.radius = SOURCE_PICK_RADIUS
@@ -185,6 +190,22 @@ func _ready() -> void:
 	add_child(_hints)
 	_skills.name = &"SkillCooldowns"
 	add_child(_skills)
+	GameState.weapon_abilities_changed.connect(_on_abilities_changed)
+
+
+func has_ability(ability: Ability) -> bool:
+	return (GameState.weapon_abilities & ability) != 0
+
+
+func set_ability_enabled(ability: Ability, enabled: bool) -> void:
+	GameState.set_weapon_ability_enabled(ability, enabled)
+
+
+func _on_abilities_changed() -> void:
+	if (_mode == Mode.GUST and not has_ability(Ability.GUST)
+			or _mode == Mode.PEBBLE and not has_ability(Ability.PEBBLE)
+			or _mode in [Mode.FLICK, Mode.GRAB] and not has_ability(Ability.LEVITATION)):
+		_cancel_action()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -198,8 +219,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		# (including a pebble still flying in with a queued throw).
 		if _mode == Mode.IDLE and _button == MOUSE_BUTTON_NONE:
 			_begin_action(button)
+			if _mode == Mode.IDLE:
+				return
 	elif button == _button:
 		_end_action()
+	else:
+		return
 	get_viewport().set_input_as_handled()
 
 
@@ -252,43 +277,48 @@ func _process(delta: float) -> void:
 
 
 func _begin_action(button: MouseButton) -> void:
-	magic_light_child = magic_light.instantiate()
-	
-	_cancel_action()
-	_button = button
-	is_aiming = true
 	if button == MOUSE_BUTTON_RIGHT:
+		if not has_ability(Ability.GUST):
+			return
 		_mode = Mode.GUST
 	else:
-		_mode = _begin_left_action()
-		if _mode == Mode.IDLE:
-			# Nothing to do (box out of reach, or no solid object nearby).
-			is_aiming = false
+		_begin_left_action()
+	if _mode == Mode.IDLE:
+		return
+	_button = button
+	is_aiming = true
 	_update_hint(_mode)
 
 
 ## LMB press: grab/flick a box under the cursor, otherwise summon a pebble.
-func _begin_left_action() -> Mode:
+func _begin_left_action() -> void:
 	var box := _cursor_box()
+	_mode = _left_mode(box)
+	match _mode:
+		Mode.GRAB:
+			_start_grab(box)
+		Mode.FLICK:
+			_flick_body = box
+			if box is PhysicsBox:
+				(box as PhysicsBox).cancel_throw()
+			_flick_start_screen = get_viewport().get_mouse_position()
+		Mode.PEBBLE:
+			if _pebble_cooldown_left > 0.0:
+				_mode = Mode.IDLE
+				return
+			var holder := get_parent() as Node2D
+			var origin := holder.global_position if holder != null else global_position
+			var source: Variant = _find_pebble_source(origin)
+			if source == null or not _spawn_pebble(source):
+				_mode = Mode.IDLE
+
+
+func _left_mode(box: RigidBody2D) -> Mode:
 	if box != null:
 		if not _can_reach_box(box):
 			return Mode.IDLE
-		if rigid_control == RigidControl.GRAB:
-			_start_grab(box)
-			return Mode.GRAB
-		_flick_body = box
-		if box is PhysicsBox:
-			(box as PhysicsBox).cancel_throw()
-		_flick_start_screen = get_viewport().get_mouse_position()
-		return Mode.FLICK
-	if _pebble_cooldown_left > 0.0:
-		return Mode.IDLE
-	var holder := get_parent() as Node2D
-	var origin := holder.global_position if holder != null else global_position
-	var source: Variant = _find_pebble_source(origin)
-	if source != null and _spawn_pebble(source):
-		return Mode.PEBBLE
-	return Mode.IDLE
+		return Mode.GRAB if rigid_control == RigidControl.GRAB else Mode.FLICK
+	return Mode.PEBBLE if has_ability(Ability.PEBBLE) else Mode.IDLE
 
 
 func _end_action() -> void:
@@ -306,8 +336,6 @@ func _end_action() -> void:
 			_release_flick()
 		Mode.GRAB:
 			_release_grab(true)
-	if is_instance_valid(magic_light_child):
-		magic_light_child.queue_free()
 	_finish_action()
 
 
@@ -329,7 +357,7 @@ func _cancel_action() -> void:
 
 
 func try_fire() -> bool:
-	if _cooldown_left > 0.0:
+	if not has_ability(Ability.GUST) or _cooldown_left > 0.0:
 		return false
 	_cooldown_left = gust_cooldown
 	_flash_left = FLASH_TIME
@@ -466,6 +494,8 @@ func _find_movement_component(holder: Node) -> MovementComponent:
 ## Grabbable rigid body under the cursor (nearest to it), or null. Range and
 ## line of sight are not checked here, see _can_reach_box().
 func _cursor_box() -> RigidBody2D:
+	if not has_ability(Ability.LEVITATION):
+		return null
 	var cursor := get_global_mouse_position()
 	var space := get_world_2d().direct_space_state
 	_cursor_point.position = cursor
@@ -539,16 +569,17 @@ func _update_hint(mode: Mode) -> void:
 			_hints.set_action(&"object")
 		Mode.PEBBLE:
 			_hints.set_action(&"pebble")
-		_:
+		Mode.GUST:
 			_hints.set_action(&"wind")
+		_:
+			_hints.set_action(&"wind" if has_ability(Ability.GUST) else &"")
 
 
 # --- Grab ------------------------------------------------------------------
 
 func _physics_process(_delta: float) -> void:
 	if _mode == Mode.IDLE:
-		# Hint shows what LMB would do; RMB is always wind.
-		_update_hint(Mode.GRAB if _cursor_box() != null else Mode.PEBBLE)
+		_update_hint(_left_mode(_cursor_box()))
 	_update_pending_exceptions()
 	if _mode != Mode.GRAB or not is_instance_valid(_grab_body):
 		return
@@ -565,10 +596,6 @@ func _physics_process(_delta: float) -> void:
 	var force := ((want_vel - body.linear_velocity) * grab_stiffness * body.mass).limit_length(grab_max_force)
 	body.sleeping = false
 	body.apply_central_force(force)
-	add_child(magic_light_child)
-	magic_light_child.top_level = true
-	magic_light_child.global_position = body.global_position
-	
 	grabbed.emit(body)
 	if body.linear_velocity.length() > grab_max_speed:
 		body.linear_velocity = body.linear_velocity.limit_length(grab_max_speed)
@@ -592,11 +619,16 @@ func _start_grab(body: RigidBody2D) -> void:
 		body.add_collision_exception_with(holder)
 		holder.add_collision_exception_with(body)
 	body.sleeping = false
-	
+	if magic_light != null:
+		_grab_light = magic_light.instantiate()
+		body.add_child(_grab_light)
 
 
 ## Lets go of the held body. It keeps its current velocity (no extra impulse).
 func _release_grab(player_released := false) -> void:
+	if is_instance_valid(_grab_light):
+		_grab_light.queue_free()
+	_grab_light = null
 	var body := _grab_body
 	_grab_body = null
 	if not is_instance_valid(body):

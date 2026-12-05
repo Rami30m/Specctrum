@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Levels/IslandSky.tscn" id="1_sky"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/IslandTerrain.tscn" id="2_terrain"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://Scenes/World/teleporter.tscn" id="4_portal"]
+[ext_resource type="PackedScene" path="res://Scenes/World/ability_pickup.tscn" id="5_pickup"]
+[ext_resource type="PackedScene" path="res://Scenes/World/wind_vane.tscn" id="6_vane"]
+[ext_resource type="PackedScene" path="res://Scenes/World/checkpoint.tscn" id="7_checkpoint"]
+[ext_resource type="PackedScene" path="res://Scenes/Campaign/death_zone.tscn" id="8_abyss"]
+
+[node name="Level2" type="Node2D"]
+
+[node name="Sky" parent="." instance=ExtResource("1_sky")]
+
+[node name="Island" parent="." instance=ExtResource("2_terrain")]
+
+[node name="PitPortal" parent="." instance=ExtResource("4_portal")]
+position = Vector2(96, 592)
+portal_id = &"island_pit"
+target_scene = "res://Scenes/Levels/Level1.tscn"
+target_portal_id = &"c"
+arrival_offset = Vector2(0, 12)
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(164, 605)
+
+[node name="Camera2D" parent="Player" index="4"]
+limit_left = -1050
+limit_top = -1270
+limit_right = 2730
+limit_bottom = 1840
+
+[node name="GustPickup" parent="." instance=ExtResource("5_pickup")]
+position = Vector2(236, 604)
+ability = 2
+
+[node name="PitLift" parent="." instance=ExtResource("6_vane")]
+position = Vector2(416, 606)
+rotation = -1.5707963
+tunnel_length = 530.0
+tunnel_width = 192.0
+wind_speed = 390.0
+duration = 5.5
+
+[node name="CrosswindVane" parent="." instance=ExtResource("6_vane")]
+position = Vector2(812, 222)
+rotation = -0.9075712
+tunnel_length = 660.0
+tunnel_width = 200.0
+wind_speed = 540.0
+duration = 4.2
+
+[node name="CrownVane" parent="." instance=ExtResource("6_vane")]
+position = Vector2(1460, -98)
+rotation = -1.2566371
+tunnel_length = 565.0
+tunnel_width = 185.0
+wind_speed = 510.0
+duration = 4.5
+
+[node name="SummitCheckpoint" parent="." instance=ExtResource("7_checkpoint")]
+position = Vector2(1890, -432)
+checkpoint_id = &"island_summit"
+arrival_offset = Vector2(0, 12)
+
+[node name="Abyss" parent="." instance=ExtResource("8_abyss")]
+position = Vector2(0, 1984)
+
+[editable path="Player"]
