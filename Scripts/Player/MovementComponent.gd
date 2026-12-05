@@ -86,5 +86,4 @@ func _calculateVelocity(delta)  -> Vector2:
 		#print(blocked_mask)
 	
 	body.velocity = final_velocity
-	print(body.velocity)
 	return final_velocity

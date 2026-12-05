@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://d4d6kfy8mos4b"]
+
+[ext_resource type="Script" uid="uid://drgr34rjyrsy4" path="res://Scripts/World/light.gd" id="1_7cykh"]
+[ext_resource type="Texture2D" uid="uid://c8x3pu42lvrmd" path="res://Assets/Resources/Fire.tres" id="2_ljlxj"]
+
+[sub_resource type="Gradient" id="Gradient_57lp3"]
+offsets = PackedFloat32Array(0.024096385, 0.45747125, 0.73103446)
+colors = PackedColorArray(1, 1, 1, 1, 0.1584155, 0.1584155, 0.1584155, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yego6"]
+gradient = SubResource("Gradient_57lp3")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_181kf"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_vjb8i"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_n5ptj"]
+curve = SubResource("Curve_vjb8i")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8xldt"]
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, -400, 0)
+scale_min = 0.0
+alpha_curve = SubResource("CurveTexture_n5ptj")
+hue_variation_min = -0.030000022
+hue_variation_max = 0.06999998
+turbulence_enabled = true
+turbulence_noise_strength = 0.04
+
+[node name="Lights" type="PointLight2D" unique_id=432435300]
+color = Color(0.844638, 0.5308914, 0.24911416, 1)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 1)
+texture = SubResource("GradientTexture2D_yego6")
+script = ExtResource("1_7cykh")
+
+[node name="NormalLight" type="PointLight2D" parent="." unique_id=1692591173]
+light_mask = 0
+visibility_layer = 0
+color = Color(0.844638, 0.5308914, 0.24911416, 1)
+energy = 5.0
+range_item_cull_mask = 2
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 1)
+shadow_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_yego6")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1128100232]
+material = SubResource("CanvasItemMaterial_181kf")
+amount = 256
+texture = ExtResource("2_ljlxj")
+lifetime = 0.42
+explosiveness = 0.13
+process_material = SubResource("ParticleProcessMaterial_8xldt")
