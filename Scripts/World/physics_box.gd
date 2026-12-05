@@ -16,8 +16,13 @@ extends RigidBody2D
 ##   it: an impulse on first touch, then a small force while they keep pushing.
 ##   move_and_slide() never pushes rigid bodies, so the box reads the player's
 ##   slide collisions itself.
+## - Golems wreck boxes they walk into: smash() breaks it into debris, golem_throw()
+##   flings it and the box hurts the first player it hits.
 
 signal hit_enemy(enemy: Node2D, damage: int)
+signal hit_player(player: Node2D, damage: int)
+
+const EnemyKnockback := preload("res://Scripts/Enemies/enemy_knockback.gd")
 
 @export var size := Vector2(48, 48):
 	set(value):
@@ -47,11 +52,19 @@ signal hit_enemy(enemy: Node2D, damage: int)
 ## Ignore pushes from above/below (standing on the box or hitting it from under).
 @export var player_push_sideways_only := true
 
+@export_group("Golem")
+## Damage a golem-thrown box deals to the player it hits.
+@export_range(0, 10) var golem_throw_damage := 1
+## Spin given to a golem-thrown box (rad/s).
+@export var golem_throw_spin := 8.0
+
 var _player_touching := false
 var _hit_shape: RectangleShape2D
 ## Enemies whose collision with this box is currently off. Restored once apart.
 var _ignored := {}
 var _thrown := false
+## Set by golem_throw(). The box hurts the first player it hits until it settles.
+var _hostile := false
 
 
 func _ready() -> void:
@@ -74,6 +87,43 @@ func begin_throw(launch_velocity: Vector2) -> void:
 
 func cancel_throw() -> void:
 	_thrown = false
+
+
+## Called by a golem. Flings the box; it hurts the first player it hits.
+func golem_throw(launch_velocity: Vector2) -> void:
+	cancel_throw()
+	sleeping = false
+	linear_velocity = launch_velocity
+	angular_velocity = signf(launch_velocity.x) * golem_throw_spin
+	_hostile = true
+
+
+## Called by a golem. Breaks the box into debris and removes it.
+func smash() -> void:
+	if is_queued_for_deletion():
+		return
+	var debris := CPUParticles2D.new()
+	debris.one_shot = true
+	debris.explosiveness = 1.0
+	debris.amount = 16
+	debris.lifetime = 0.7
+	debris.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	debris.emission_rect_extents = size * 0.5
+	debris.direction = Vector2.UP
+	debris.spread = 70.0
+	debris.initial_velocity_min = 90.0
+	debris.initial_velocity_max = 240.0
+	debris.gravity = Vector2(0.0, 700.0)
+	debris.angular_velocity_min = -360.0
+	debris.angular_velocity_max = 360.0
+	debris.scale_amount_min = 3.0
+	debris.scale_amount_max = clampf(minf(size.x, size.y) * 0.2, 4.0, 12.0)
+	debris.color = color
+	debris.finished.connect(debris.queue_free)
+	get_parent().add_child(debris)
+	debris.global_position = global_position
+	debris.emitting = true
+	queue_free()
 
 
 func apply_knockback(impulse: Vector2) -> void:
@@ -103,6 +153,8 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	# A box at rest loses the throw even if someone moves it again later.
 	if _thrown and state.get_contact_count() > 0 and state.linear_velocity.length() < min_throw_speed:
 		cancel_throw()
+	if _hostile and state.get_contact_count() > 0 and state.linear_velocity.length() < min_throw_speed:
+		_hostile = false
 
 
 func _physics_process(delta: float) -> void:
@@ -110,6 +162,8 @@ func _physics_process(delta: float) -> void:
 		return
 	_restore_separated()
 	_update_player_push()
+	if _hostile:
+		_hit_player(linear_velocity * delta)
 	# Sweep the hitbox along this frame's motion so fast throws cannot skip past.
 	for enemy in _enemies_in_hitbox(linear_velocity * delta):
 		if _ignored.has(enemy):
@@ -135,6 +189,18 @@ func _hit(enemy: Node2D) -> void:
 	cancel_throw()
 	enemy.call("take_damage", throw_damage)
 	hit_enemy.emit(enemy, throw_damage)
+
+
+func _hit_player(motion: Vector2) -> void:
+	for node in _bodies_in_hitbox(motion):
+		if not node.is_in_group(&"player") or not node.has_method("take_damage"):
+			continue
+		_hostile = false
+		if node is CharacterBody2D:
+			EnemyKnockback.push_away(node as CharacterBody2D, global_position.x, signf(linear_velocity.x))
+		node.call("take_damage", golem_throw_damage)
+		hit_player.emit(node, golem_throw_damage)
+		return
 
 
 func _update_player_push() -> void:
@@ -181,6 +247,14 @@ func _restore_separated() -> void:
 
 
 func _enemies_in_hitbox(motion: Vector2) -> Array[Node2D]:
+	var found: Array[Node2D] = []
+	for node in _bodies_in_hitbox(motion):
+		if _is_enemy(node):
+			found.append(node)
+	return found
+
+
+func _bodies_in_hitbox(motion: Vector2) -> Array[Node2D]:
 	var query := PhysicsShapeQueryParameters2D.new()
 	query.shape = _hit_shape
 	query.transform = global_transform
@@ -192,7 +266,7 @@ func _enemies_in_hitbox(motion: Vector2) -> Array[Node2D]:
 	var found: Array[Node2D] = []
 	for hit in get_world_2d().direct_space_state.intersect_shape(query, 16):
 		var node := hit["collider"] as Node2D
-		if _is_enemy(node) and not found.has(node):
+		if node != null and not found.has(node):
 			found.append(node)
 	return found
 

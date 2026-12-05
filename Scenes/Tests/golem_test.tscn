@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bsql75qs5esox" path="res://Scripts/Tests/enemy_test.gd" id="1_test"]
 [ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://Scenes/Player/player.tscn" id="2_player"]
-[ext_resource type="PackedScene" path="res://Scenes/Enemies/golem.tscn" id="4_golem"]
+[ext_resource type="PackedScene" uid="uid://ps0dl3k8ghkr" path="res://Scenes/Enemies/golem.tscn" id="4_golem"]
 [ext_resource type="PackedScene" path="res://Scenes/World/teleporter.tscn" id="5_7jp20"]
 [ext_resource type="PackedScene" path="res://Scenes/World/physics_box.tscn" id="5_box"]
+[ext_resource type="PackedScene" uid="uid://cja84qq67pm42" path="res://Scenes/Enemies/dragonfly.tscn" id="6_8l0ue"]
 
 [sub_resource type="RectangleShape2D" id="Shape_island"]
 size = Vector2(1000, 64)
@@ -79,25 +80,16 @@ color = Color(0.49, 0.35, 0.25, 1)
 throw_damage = 3
 
 [node name="Golem" parent="." unique_id=1833642077 instance=ExtResource("4_golem")]
-position = Vector2(633, 395)
-
-[node name="DevHUD" type="CanvasLayer" parent="." unique_id=899059848]
-
-[node name="PlayerHP" type="Label" parent="DevHUD" unique_id=1940529489]
-offset_left = 20.0
-offset_top = 12.0
-theme_override_constants/outline_size = 4
-
-[node name="EnemyHP" type="Label" parent="DevHUD" unique_id=2015432262]
-offset_left = 20.0
-offset_top = 40.0
-theme_override_constants/outline_size = 4
+position = Vector2(633, 365)
 
 [node name="Teleporter" parent="." unique_id=320621029 instance=ExtResource("5_7jp20")]
 position = Vector2(75, 375)
 portal_id = &"d"
 target_scene = "uid://cfjmhqe81v757"
 target_portal_id = &"c"
+
+[node name="Dragonfly" parent="." unique_id=2063202092 instance=ExtResource("6_8l0ue")]
+position = Vector2(478, 300)
 
 [connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]
 

@@ -944,7 +944,6 @@ texture = SubResource("CanvasTexture_8h4de")
 light_mask = 2
 visibility_layer = 3
 position = Vector2(208, -464)
-scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 3
 collision_mask = 3
 

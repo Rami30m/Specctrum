@@ -235,6 +235,7 @@ entries = Array[ExtResource("8_svan6")]([SubResource("Resource_x6grr")])
 metadata/_edit_lock_ = true
 
 [node name="Entry0_0" type="Marker2D" parent="Spawners/EnemySpawner" unique_id=433682429]
+position = Vector2(-25.132294, -47.2772)
 
 [node name="Entry0_1" type="Marker2D" parent="Spawners/EnemySpawner" unique_id=1126237229]
 position = Vector2(1.4550276, -33.91087)
