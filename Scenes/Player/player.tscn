@@ -71,7 +71,6 @@ drag_bottom_margin = 0.1
 [node name="Weathervane" type="Node2D" parent="." unique_id=1631294661]
 script = ExtResource("2_xpcdj")
 magic_light = ExtResource("9_gk6dx")
-gust_damage = 0
 gust_cooldown = 2.0
 pebble_fly_speed = 5000.0
 rigid_control = 1

@@ -10,7 +10,7 @@ const EnemyKnockback := preload("res://Scripts/Enemies/enemy_knockback.gd")
 @export var patrol_distance := 90.0
 @export_range(1, 10) var melee_damage := 1
 @export_range(0.1, 10.0) var attack_interval := 1.0
-@export var show_attack_area := true:
+@export var show_attack_area := false:
 	set(value):
 		show_attack_area = value
 		queue_redraw()
@@ -33,12 +33,17 @@ const EnemyKnockback := preload("res://Scripts/Enemies/enemy_knockback.gd")
 @onready var _home_x := global_position.x
 @onready var _aggro: Area2D = $AggroArea
 @onready var _melee: Area2D = $AttackArea
+@onready var _sprite: AnimatedSprite2D = $Sprite
 
 var _patrol_direction := 1.0
 var _attack_cooldown := 0.0
 var _box_sensor: Area2D
 ## PhysicsBox -> msec time until which the golem ignores it.
 var _box_ignore_until := {}
+## Set in _integrate_forces when a melee hit lands; _process starts the attack animation.
+var _attack_started := false
+## 1.0 = facing right (the sprites face right), -1.0 = left.
+var _facing := 1.0
 
 
 func _ready() -> void:
@@ -54,6 +59,23 @@ func _ready() -> void:
 	_box_sensor.monitorable = false
 	_box_sensor.add_child(sensor_shape)
 	add_child(_box_sensor)
+	_sprite.animation_finished.connect(_on_animation_finished)
+
+
+func _process(_delta: float) -> void:
+	if health == 0:
+		return
+	if _attack_started:
+		_attack_started = false
+		_sprite.play(&"attack")
+		_sprite.set_frame_and_progress(0, 0.0)
+	elif not (_sprite.animation == &"attack" and _sprite.is_playing()):
+		if absf(linear_velocity.x) > 5.0:
+			_facing = signf(linear_velocity.x)
+			_sprite.play(&"walk")
+		else:
+			_sprite.play(&"idle")
+	_sprite.flip_h = _facing < 0.0
 
 
 func _physics_process(_delta: float) -> void:
@@ -103,6 +125,10 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 			direction = 0.0
 			if _attack_cooldown <= 0.0:
 				_attack_cooldown = attack_interval
+				_attack_started = true
+				var side := signf(target.global_position.x - x)
+				if not is_zero_approx(side):
+					_facing = side
 				EnemyKnockback.push_away(target, x, _patrol_direction)
 				target.take_damage(melee_damage)
 		else:
@@ -141,6 +167,24 @@ func take_damage(amount: int, from_player := true) -> void:
 	health = maxi(0, health - amount)
 	health_changed.emit(health, max_health)
 	if health == 0:
+		_start_death()
+
+
+## Plays the death animation; the golem is removed when it ends.
+func _start_death() -> void:
+	# Stop colliding with and hurting anything while the death animation plays.
+	collision_layer = 0
+	_aggro.set_deferred(&"monitoring", false)
+	_melee.set_deferred(&"monitoring", false)
+	_box_sensor.set_deferred(&"monitoring", false)
+	set_deferred(&"freeze", true)
+	show_attack_area = false
+	_sprite.flip_h = _facing < 0.0
+	_sprite.play(&"dead")
+
+
+func _on_animation_finished() -> void:
+	if _sprite.animation == &"dead":
 		queue_free()
 
 

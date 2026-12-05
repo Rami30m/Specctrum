@@ -1,0 +1,425 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" uid="uid://caax7luyr64s0" path="res://Assets/golem/attack/0000.png" id="attack_0000"]
+[ext_resource type="Texture2D" uid="uid://ciw07sdlh8hyp" path="res://Assets/golem/attack/0001.png" id="attack_0001"]
+[ext_resource type="Texture2D" uid="uid://xl5lhq3aaqh" path="res://Assets/golem/attack/0002.png" id="attack_0002"]
+[ext_resource type="Texture2D" uid="uid://cp0isibsv7tin" path="res://Assets/golem/attack/0003.png" id="attack_0003"]
+[ext_resource type="Texture2D" uid="uid://clmm0ry21t144" path="res://Assets/golem/attack/0004.png" id="attack_0004"]
+[ext_resource type="Texture2D" uid="uid://bl0v2uaa37tmn" path="res://Assets/golem/attack/0005.png" id="attack_0005"]
+[ext_resource type="Texture2D" uid="uid://7jb1alt1hhrw" path="res://Assets/golem/attack/0006.png" id="attack_0006"]
+[ext_resource type="Texture2D" uid="uid://ctgbcwi521bt7" path="res://Assets/golem/attack/0007.png" id="attack_0007"]
+[ext_resource type="Texture2D" uid="uid://c55wr47fcq2tb" path="res://Assets/golem/attack/0008.png" id="attack_0008"]
+[ext_resource type="Texture2D" uid="uid://edgjuydbln34" path="res://Assets/golem/attack/0009.png" id="attack_0009"]
+[ext_resource type="Texture2D" uid="uid://bbl3vs71wsl5h" path="res://Assets/golem/attack/0010.png" id="attack_0010"]
+[ext_resource type="Texture2D" uid="uid://ct1opiotrj86h" path="res://Assets/golem/attack/0011.png" id="attack_0011"]
+[ext_resource type="Texture2D" uid="uid://bfindpj4unix7" path="res://Assets/golem/attack/0012.png" id="attack_0012"]
+[ext_resource type="Texture2D" uid="uid://cf70lyoxgu372" path="res://Assets/golem/attack/0013.png" id="attack_0013"]
+[ext_resource type="Texture2D" uid="uid://epudrpm20gsu" path="res://Assets/golem/attack/0014.png" id="attack_0014"]
+[ext_resource type="Texture2D" uid="uid://q7bmrowetn0" path="res://Assets/golem/attack/0015.png" id="attack_0015"]
+[ext_resource type="Texture2D" uid="uid://1pvbxou2v0qm" path="res://Assets/golem/attack/0016.png" id="attack_0016"]
+[ext_resource type="Texture2D" uid="uid://bc1anx1oanjex" path="res://Assets/golem/attack/0017.png" id="attack_0017"]
+[ext_resource type="Texture2D" uid="uid://d1ftxcw1lbtvf" path="res://Assets/golem/attack/0018.png" id="attack_0018"]
+[ext_resource type="Texture2D" uid="uid://dc2gbayndhrwh" path="res://Assets/golem/attack/0019.png" id="attack_0019"]
+[ext_resource type="Texture2D" uid="uid://b8xawl3yii3kb" path="res://Assets/golem/attack/0020.png" id="attack_0020"]
+[ext_resource type="Texture2D" uid="uid://dc5ptt87g6qr2" path="res://Assets/golem/attack/0021.png" id="attack_0021"]
+[ext_resource type="Texture2D" uid="uid://chgosq2wg4vs1" path="res://Assets/golem/attack/0022.png" id="attack_0022"]
+[ext_resource type="Texture2D" uid="uid://dmeef0v7o4hid" path="res://Assets/golem/attack/0023.png" id="attack_0023"]
+[ext_resource type="Texture2D" uid="uid://dpj1t78lvfdbt" path="res://Assets/golem/attack/0024.png" id="attack_0024"]
+[ext_resource type="Texture2D" uid="uid://p3lmg7vyfdd" path="res://Assets/golem/dead/0000.png" id="dead_0000"]
+[ext_resource type="Texture2D" uid="uid://xaib0iyj2pw8" path="res://Assets/golem/dead/0001.png" id="dead_0001"]
+[ext_resource type="Texture2D" uid="uid://bj0mxfjrd6o2r" path="res://Assets/golem/dead/0002.png" id="dead_0002"]
+[ext_resource type="Texture2D" uid="uid://11vkf6e50w0c" path="res://Assets/golem/dead/0003.png" id="dead_0003"]
+[ext_resource type="Texture2D" uid="uid://5df0cqu3lgml" path="res://Assets/golem/dead/0004.png" id="dead_0004"]
+[ext_resource type="Texture2D" uid="uid://dapldi88ob226" path="res://Assets/golem/dead/0005.png" id="dead_0005"]
+[ext_resource type="Texture2D" uid="uid://u3s24dpab5r0" path="res://Assets/golem/dead/0006.png" id="dead_0006"]
+[ext_resource type="Texture2D" uid="uid://b81d41udno8m6" path="res://Assets/golem/dead/0007.png" id="dead_0007"]
+[ext_resource type="Texture2D" uid="uid://qiqqk82rp5o5" path="res://Assets/golem/dead/0008.png" id="dead_0008"]
+[ext_resource type="Texture2D" uid="uid://bwnyfwa38om2u" path="res://Assets/golem/dead/0009.png" id="dead_0009"]
+[ext_resource type="Texture2D" uid="uid://dkw3xgopm6itg" path="res://Assets/golem/dead/0010.png" id="dead_0010"]
+[ext_resource type="Texture2D" uid="uid://boi55o4wj18dp" path="res://Assets/golem/dead/0011.png" id="dead_0011"]
+[ext_resource type="Texture2D" uid="uid://d0oodc5xej82m" path="res://Assets/golem/dead/0012.png" id="dead_0012"]
+[ext_resource type="Texture2D" uid="uid://dpkc2kdhgexva" path="res://Assets/golem/dead/0013.png" id="dead_0013"]
+[ext_resource type="Texture2D" uid="uid://c7dg7766kkiy2" path="res://Assets/golem/dead/0014.png" id="dead_0014"]
+[ext_resource type="Texture2D" uid="uid://lt5ol46lyl5p" path="res://Assets/golem/dead/0015.png" id="dead_0015"]
+[ext_resource type="Texture2D" uid="uid://iytx7n2lhhp3" path="res://Assets/golem/dead/0016.png" id="dead_0016"]
+[ext_resource type="Texture2D" uid="uid://bjvyttfnkh7jv" path="res://Assets/golem/dead/0017.png" id="dead_0017"]
+[ext_resource type="Texture2D" uid="uid://d0sq78h3wfee4" path="res://Assets/golem/dead/0018.png" id="dead_0018"]
+[ext_resource type="Texture2D" uid="uid://dmytivktjkba8" path="res://Assets/golem/dead/0019.png" id="dead_0019"]
+[ext_resource type="Texture2D" uid="uid://2ksj6foxwfcl" path="res://Assets/golem/dead/0020.png" id="dead_0020"]
+[ext_resource type="Texture2D" uid="uid://b4jmlmitvkx56" path="res://Assets/golem/dead/0021.png" id="dead_0021"]
+[ext_resource type="Texture2D" uid="uid://c8vnawdw4jtsg" path="res://Assets/golem/dead/0022.png" id="dead_0022"]
+[ext_resource type="Texture2D" uid="uid://bd4qb5oypvbpk" path="res://Assets/golem/dead/0023.png" id="dead_0023"]
+[ext_resource type="Texture2D" uid="uid://b5s5yf52gvy7e" path="res://Assets/golem/dead/0024.png" id="dead_0024"]
+[ext_resource type="Texture2D" uid="uid://dqaf6u6xpy1m8" path="res://Assets/golem/idle/0000.png" id="idle_0000"]
+[ext_resource type="Texture2D" uid="uid://bv3gm55hbilc4" path="res://Assets/golem/idle/0001.png" id="idle_0001"]
+[ext_resource type="Texture2D" uid="uid://hpwi4xlp6dna" path="res://Assets/golem/idle/0002.png" id="idle_0002"]
+[ext_resource type="Texture2D" uid="uid://1txn1xx6y8h1" path="res://Assets/golem/idle/0003.png" id="idle_0003"]
+[ext_resource type="Texture2D" uid="uid://0l3b0aq8o02f" path="res://Assets/golem/idle/0004.png" id="idle_0004"]
+[ext_resource type="Texture2D" uid="uid://bp8a0lam36fxu" path="res://Assets/golem/idle/0005.png" id="idle_0005"]
+[ext_resource type="Texture2D" uid="uid://b868sducvvqlj" path="res://Assets/golem/idle/0006.png" id="idle_0006"]
+[ext_resource type="Texture2D" uid="uid://j2h342mo5av1" path="res://Assets/golem/idle/0007.png" id="idle_0007"]
+[ext_resource type="Texture2D" uid="uid://dp6nmkto8kb2k" path="res://Assets/golem/idle/0008.png" id="idle_0008"]
+[ext_resource type="Texture2D" uid="uid://cxkf21wwajct0" path="res://Assets/golem/idle/0009.png" id="idle_0009"]
+[ext_resource type="Texture2D" uid="uid://b6cxedpav67h8" path="res://Assets/golem/idle/0010.png" id="idle_0010"]
+[ext_resource type="Texture2D" uid="uid://bihjkmeykru" path="res://Assets/golem/idle/0011.png" id="idle_0011"]
+[ext_resource type="Texture2D" uid="uid://koon6uty74pf" path="res://Assets/golem/idle/0012.png" id="idle_0012"]
+[ext_resource type="Texture2D" uid="uid://x2ytuok8buh8" path="res://Assets/golem/idle/0013.png" id="idle_0013"]
+[ext_resource type="Texture2D" uid="uid://t2drvgob0tmf" path="res://Assets/golem/idle/0014.png" id="idle_0014"]
+[ext_resource type="Texture2D" uid="uid://ycldye0wedwl" path="res://Assets/golem/idle/0015.png" id="idle_0015"]
+[ext_resource type="Texture2D" uid="uid://b6so7dvtyplbq" path="res://Assets/golem/idle/0016.png" id="idle_0016"]
+[ext_resource type="Texture2D" uid="uid://bd0b4t2q83kur" path="res://Assets/golem/idle/0017.png" id="idle_0017"]
+[ext_resource type="Texture2D" uid="uid://dby50yem07ymk" path="res://Assets/golem/idle/0018.png" id="idle_0018"]
+[ext_resource type="Texture2D" uid="uid://nk7lul6ig7cu" path="res://Assets/golem/idle/0019.png" id="idle_0019"]
+[ext_resource type="Texture2D" uid="uid://cyl7opc70np0c" path="res://Assets/golem/idle/0020.png" id="idle_0020"]
+[ext_resource type="Texture2D" uid="uid://j02g16y3auso" path="res://Assets/golem/idle/0021.png" id="idle_0021"]
+[ext_resource type="Texture2D" uid="uid://dg1xs54mn8bpp" path="res://Assets/golem/idle/0022.png" id="idle_0022"]
+[ext_resource type="Texture2D" uid="uid://cchi7d7omgm1o" path="res://Assets/golem/idle/0023.png" id="idle_0023"]
+[ext_resource type="Texture2D" uid="uid://dbawi6x8m0gt3" path="res://Assets/golem/idle/0024.png" id="idle_0024"]
+[ext_resource type="Texture2D" uid="uid://cbstcoo3ajml1" path="res://Assets/golem/walk/0000.png" id="walk_0000"]
+[ext_resource type="Texture2D" uid="uid://dumuwbwon0dcf" path="res://Assets/golem/walk/0001.png" id="walk_0001"]
+[ext_resource type="Texture2D" uid="uid://b8j0kniaoxw4d" path="res://Assets/golem/walk/0002.png" id="walk_0002"]
+[ext_resource type="Texture2D" uid="uid://k3whxju0j4ng" path="res://Assets/golem/walk/0003.png" id="walk_0003"]
+[ext_resource type="Texture2D" uid="uid://cqd47elh70mwc" path="res://Assets/golem/walk/0004.png" id="walk_0004"]
+[ext_resource type="Texture2D" uid="uid://cglbiqr4jooar" path="res://Assets/golem/walk/0005.png" id="walk_0005"]
+[ext_resource type="Texture2D" uid="uid://j5ontbxis87w" path="res://Assets/golem/walk/0006.png" id="walk_0006"]
+[ext_resource type="Texture2D" uid="uid://ccwgwphdbr5p1" path="res://Assets/golem/walk/0007.png" id="walk_0007"]
+[ext_resource type="Texture2D" uid="uid://dmjuoibnqoiyb" path="res://Assets/golem/walk/0008.png" id="walk_0008"]
+[ext_resource type="Texture2D" uid="uid://k2mk3qa4hsk3" path="res://Assets/golem/walk/0009.png" id="walk_0009"]
+[ext_resource type="Texture2D" uid="uid://djt5d8c8f5hmk" path="res://Assets/golem/walk/0010.png" id="walk_0010"]
+[ext_resource type="Texture2D" uid="uid://dlyna7sq8j62q" path="res://Assets/golem/walk/0011.png" id="walk_0011"]
+[ext_resource type="Texture2D" uid="uid://bau3knaiv17nc" path="res://Assets/golem/walk/0012.png" id="walk_0012"]
+[ext_resource type="Texture2D" uid="uid://dg8niuc7jmy0v" path="res://Assets/golem/walk/0013.png" id="walk_0013"]
+[ext_resource type="Texture2D" uid="uid://dts05vccqe204" path="res://Assets/golem/walk/0014.png" id="walk_0014"]
+[ext_resource type="Texture2D" uid="uid://0anrojobdiuq" path="res://Assets/golem/walk/0015.png" id="walk_0015"]
+[ext_resource type="Texture2D" uid="uid://dkliagbnstvnf" path="res://Assets/golem/walk/0016.png" id="walk_0016"]
+[ext_resource type="Texture2D" uid="uid://cpjhg7vfhmo4f" path="res://Assets/golem/walk/0017.png" id="walk_0017"]
+[ext_resource type="Texture2D" uid="uid://bohvsfc8m7kos" path="res://Assets/golem/walk/0018.png" id="walk_0018"]
+[ext_resource type="Texture2D" uid="uid://s0nplyniq0lc" path="res://Assets/golem/walk/0019.png" id="walk_0019"]
+[ext_resource type="Texture2D" uid="uid://fcpm13r2ob66" path="res://Assets/golem/walk/0020.png" id="walk_0020"]
+[ext_resource type="Texture2D" uid="uid://fb0vd8y8wq4d" path="res://Assets/golem/walk/0021.png" id="walk_0021"]
+[ext_resource type="Texture2D" uid="uid://di07mag7saboe" path="res://Assets/golem/walk/0022.png" id="walk_0022"]
+[ext_resource type="Texture2D" uid="uid://dtqlryi3mnx0j" path="res://Assets/golem/walk/0023.png" id="walk_0023"]
+[ext_resource type="Texture2D" uid="uid://ciagkscoiyge5" path="res://Assets/golem/walk/0024.png" id="walk_0024"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("attack_0000")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0002")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0003")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0004")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0007")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0008")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0009")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0010")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0011")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0012")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0013")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0014")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0015")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0016")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0017")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0018")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0019")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0020")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0021")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0022")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0023")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_0024")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("dead_0000")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0002")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0003")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0004")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0007")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0008")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0009")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0010")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0011")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0012")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0013")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0014")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0015")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0016")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0017")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0018")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0019")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0020")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0021")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0022")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0023")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dead_0024")
+}],
+"loop": false,
+"name": &"dead",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("idle_0000")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0002")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0003")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0004")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0007")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0008")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0009")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0010")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0011")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0012")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0013")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0014")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0015")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0016")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0017")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0018")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0019")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0020")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0021")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0022")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0023")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_0024")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("walk_0000")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0002")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0003")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0004")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0007")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0008")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0009")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0010")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0011")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0012")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0013")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0014")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0015")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0016")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0017")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0018")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0019")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0020")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0021")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0022")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0023")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_0024")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 24.0
+}]
